@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>핵심 공식 빠른 찾기 — 핵심요약</title><style>/* ============ 기본 ============ */
+:root{--ink:#111;--muted:#5b6270;--line:#222;--soft:#eef1f5;--red:#e5383b;--blue:#1f6feb;--grn:#1a9e5a;--org:#f08c00;--pur:#7b3fe4;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","BatangChe",serif;
+  --sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#d9dde3;color:var(--ink);font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;font-size:.86em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em}
+.frac>span:last-child{padding:0 .15em}
+.box{border:1.6px solid var(--red);padding:0 .25em;border-radius:3px}
+b{font-weight:700}
+
+/* ============ 도구 막대 (화면 전용) ============ */
+.toolbar{position:sticky;top:0;z-index:50;background:#20262e;color:#fff;display:flex;gap:8px;align-items:center;padding:8px 14px;flex-wrap:wrap;font-size:14px}
+.toolbar .ttl{font-weight:700;margin-right:auto}
+.toolbar button,.ctrl button{font-family:var(--sans);border:0;border-radius:7px;padding:6px 11px;font-size:13px;cursor:pointer;background:#e9edf2;color:#111}
+.toolbar button.pri{background:#ffd43b}
+.toolbar a{color:#9cc4ff}
+.timer{display:flex;align-items:center;gap:6px;background:#2f3741;border-radius:8px;padding:3px 8px}
+.timer .tv{font:700 18px/1 ui-monospace,Menlo,monospace;min-width:64px;text-align:center}
+.timer.warn .tv{color:#ff6b6b;animation:pulse 1s infinite}
+
+/* ============ A4 시험지 페이지 ============ */
+.sheet{padding:18px 0 40px}
+.page{width:210mm;height:297mm;margin:0 auto 18px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:11mm 11mm 9mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ehead{border:2px solid var(--line);margin-bottom:5mm}
+.ehead .r1{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.ehead .r2{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 10px 6px}
+.ehead .subj{font:800 30px/1 var(--serif);letter-spacing:.5em;padding-left:.5em}
+.ehead .day{font-size:14px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:4px 8px}
+.ehead .r3{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr 1.2fr;border-top:1px solid var(--line);font-size:12px}
+.ehead .r3 div{border-right:1px solid var(--line);padding:5px 7px;height:28px}
+.ehead .r3 div:last-child{border-right:0}
+.notice{font-size:11.5px;line-height:1.55;border:1px dashed #888;padding:5px 9px;margin-bottom:4mm;font-family:var(--serif)}
+.phead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-bottom:1.5px solid var(--line);padding-bottom:3px;margin-bottom:4mm}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;position:relative;min-height:0}
+.cols:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #555}
+.col{overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.pfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid #999;padding-top:3px;margin-top:3mm}
+.fullp{flex:1;min-height:0;overflow:hidden}
+
+/* 문제 */
+.q{font-family:var(--serif);font-size:13.6px;line-height:1.72;margin:0 0 6.5mm;break-inside:avoid}
+.q .qn{font-family:var(--sans);font-weight:800;font-size:15px;margin-right:4px}
+.q .pts{font-family:var(--sans);font-size:11.5px;font-weight:700;margin-left:4px;white-space:nowrap}
+.q .src{font-family:var(--sans);font-size:10px;color:#8a8f98;margin-left:4px}
+.q .fig{text-align:center;margin:5px 0 3px}
+.q .fig svg{width:100%;height:auto}
+.q .cho{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:2px 10px;margin-top:4px}
+.q .cho span{white-space:nowrap}
+.q .cho.c3{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:22px}
+.q .cho.c2{grid-template-columns:1fr 1fr}
+.q .cho.c1 span{white-space:normal}
+.q .cho.c1{grid-template-columns:1fr}
+.q .sub{margin:2px 0 0 4px}
+.q .ansline{margin-top:7px;border-bottom:1px solid #aaa;height:22px;font-size:11px;color:#999;font-family:var(--sans)}
+.q .wbox{border:1px solid #999;height:34mm;margin-top:6px;border-radius:2px;font-size:10.5px;color:#999;padding:3px 6px;font-family:var(--sans)}
+.q .oxbox{display:flex;gap:14px;margin-top:6px;font:800 16px/1 var(--sans)}
+.q .oxbox span{display:inline-grid;place-items:center;width:34px;height:30px;border:1.6px solid #333;border-radius:50%}
+.x .ic{background:#f08c00}
+.xbox{background:#fff8ec;border:1.5px solid #f3cf8f;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.rung{display:inline-block;font:700 10.5px/1 var(--sans);border-radius:999px;padding:3px 7px;margin-right:5px;vertical-align:2px}
+.rung.r1{background:#e7f0ff;color:#1f4fb3}.rung.r2{background:#e6f7ee;color:#11734a}.rung.r3{background:#fff1dc;color:#a35b00}.rung.ch{background:#fde7ea;color:#b4232b}.rung.rd{background:#efe8fd;color:#5a2bbf}
+.secb{font:800 13px/1.3 var(--sans);background:#20262e;color:#fff;padding:5px 9px;margin:0 0 4mm;border-radius:3px;break-after:avoid}
+.secb small{font-weight:500;opacity:.85;margin-left:6px}
+.tbl{border-collapse:collapse;margin:4px auto;font-size:12.5px;font-family:var(--sans)}
+.tbl th,.tbl td{border:1px solid #444;padding:3px 10px;text-align:center}
+.tbl th{background:#f0f2f5}
+.tbl.sl td.lv{text-align:left;letter-spacing:.35em}
+.tbl td.torn{background:repeating-linear-gradient(135deg,#f4f4f4 0 6px,#e3e3e3 6px 12px);min-width:60px;position:relative}
+.tbl td.torn:after{content:"(찢어짐)";font-size:10px;color:#999}
+.tbl td.torn .fillv{position:relative;z-index:2;background:#fff;padding:0 6px;font-weight:800;color:var(--red)}
+.tbl td.torn:has(.fillv.on):after{content:""}
+.tcap{font-size:11px;color:var(--muted);text-align:center}
+.blank12{width:100%;border-collapse:collapse;font-size:12.5px}
+.blank12 th,.blank12 td{border:1px solid #444;padding:5px 7px;vertical-align:top}
+.blank12 td.w{height:15mm}
+.omr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;font-size:12px}
+.omr div{border-bottom:1px solid #999;padding:3px 2px}
+
+/* ============ 해설지 ============ */
+.ans{width:210mm;margin:0 auto;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:12mm 12mm 14mm}
+.ahead{border:2px solid var(--line);text-align:center;padding:8px;margin-bottom:6mm}
+.ahead h1{font:800 22px/1.3 var(--serif);margin:0}
+.ahead p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.akey{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6mm}
+.akey td,.akey th{border:1px solid #555;padding:4px 6px;text-align:center}
+.akey th{background:#f0f2f5}
+.how{background:#f6f8fb;border:1px solid #d6dce4;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:1.6;margin-bottom:6mm}
+.ex{border:1.5px solid #c9d1dc;border-radius:10px;margin:0 0 7mm;break-inside:avoid;overflow:hidden}
+.ex .eh{display:flex;align-items:center;gap:8px;background:#20262e;color:#fff;padding:7px 12px;font-size:13.5px}
+.ex .eh .no{font-weight:800;font-size:16px}
+.ex .eh .tag{background:#3a4350;border-radius:5px;padding:2px 7px;font-size:11.5px}
+.ex .eh .ok{margin-left:auto;background:#ffd43b;color:#111;border-radius:6px;padding:3px 9px;font-weight:800}
+.ex .eb{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;padding:10px 12px}
+.ex .eb.nofig{grid-template-columns:1fr}
+.ex .qtext{margin:10px 12px 0;font-family:var(--serif);font-size:13px;line-height:1.65;background:#fafbfc;border-left:4px solid #c9d1dc;padding:6px 10px}
+.ex .qtext .cho{display:flex;flex-wrap:wrap;gap:4px 16px}
+.blk-t{font:800 13px/1.3 var(--sans);margin:8px 0 4px;display:flex;align-items:center;gap:6px}
+.blk-t .ic{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;color:#fff;font-size:12px}
+.u .ic{background:#1f6feb}.s .ic{background:#1a9e5a}.w .ic{background:#e5383b}.k .ic{background:#7b3fe4}
+.u ul{margin:2px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:6px 8px 6px 34px;margin:4px 0;border-radius:7px;font-size:13px;line-height:1.6;background:#f3f8f5;transition:opacity .4s,transform .4s}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:8px;top:7px;width:19px;height:19px;border-radius:50%;background:var(--grn);color:#fff;font:700 11px/19px var(--sans);text-align:center}
+.steps li .sh{font-weight:800;color:#11734a;margin-right:4px}
+.steps li.hid{opacity:0;transform:translateY(6px);height:0;padding:0 8px 0 34px;margin:0;overflow:hidden}
+.steps li.cur{outline:2px solid var(--grn);background:#e3f4ea}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.ctrl button{padding:5px 10px;font-size:12px}
+.ctrl button.nx{background:#1a9e5a;color:#fff}
+.ctrl .cnt{font-size:11.5px;color:var(--muted);align-self:center;margin-left:4px}
+.wbox2{background:#fff4f4;border:1.5px solid #f3b4b6;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.kbox{background:#f6f1ff;border:1.5px solid #cdb8f7;border-radius:8px;padding:6px 10px;font-size:12.8px;line-height:1.6}
+.kbox .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;display:block;margin:2px 0}
+.kbox .km{color:#5a2bbf}
+.fx{position:sticky;top:60px;align-self:start;text-align:center}
+.fx svg{width:100%;height:auto;background:#fff;border:1px solid #e3e7ed;border-radius:8px}
+.rub{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.rub td,.rub th{border:1px solid #bbb;padding:4px 6px}
+.rub th{background:#f3f4f6}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1.5px solid #cdb8f7;border-radius:10px;padding:8px 10px;break-inside:avoid;background:#fcfaff}
+.card h4{margin:0 0 4px;font-size:14px;color:#5a2bbf}
+.card .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.7}
+.card .why,.card .memo,.card .trap{font-size:12.3px;line-height:1.55;margin-top:4px}
+.card .memo{color:#5a2bbf;font-weight:700}
+.card .trap{color:#b4232b}
+.card svg{width:100%;max-width:220px;height:auto;display:block;margin:4px auto 0}
+h2.ah{font:800 17px/1.3 var(--sans);border-bottom:2px solid #20262e;padding-bottom:4px;margin:8mm 0 4mm}
+
+/* ============ SVG 오버레이 애니메이션 ============ */
+.fg .tl{font-family:var(--serif)}
+.fg .bgw{paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ov{opacity:0;transition:opacity .45s}
+.ov.on{opacity:1}
+.ov.on[data-a="draw"] line,.ov.on[data-a="draw"] path,.ov.on[data-a="draw"] polyline{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.3s ease forwards}
+.ov.on[data-a="pop"]{animation:pop .55s ease}
+.ov.on[data-a="pulse"]{animation:pulse 1.1s ease 2}
+.ov.hlc{display:none}.ov.hlc.on{display:inline;color:var(--red);font-weight:800;background:#ffe3e3;border-radius:3px}
+.ov.hlc.on+.base-under{display:none}
+.blk{transition:transform 1.1s cubic-bezier(.5,.1,.2,1);transform-box:fill-box}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+g.ov[data-a="pop"]{transform-box:fill-box;transform-origin:center}
+
+/* ============ PDF 메뉴 · 안내 창 (화면 전용) ============ */
+.pdfm{position:relative}
+.pdfm .menu{display:none;position:absolute;right:0;top:110%;background:#fff;color:#111;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:6px;min-width:210px;z-index:60}
+.pdfm.open .menu{display:block}
+.pdfm .menu a,.pdfm .menu button{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:6px;color:#111;text-decoration:none;font-size:13px;background:none}
+.pdfm .menu a:hover,.pdfm .menu button:hover{background:#eef1f5}
+.pdfm .menu hr{border:0;border-top:1px solid #e3e7ed;margin:4px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:80}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:12px;padding:18px 20px;max-width:440px;font-size:14px;line-height:1.7}
+.modal .box h3{margin:0 0 8px;font-size:16px}
+.modal .box ol{margin:4px 0 10px;padding-left:20px}
+.modal .box .row{display:flex;gap:8px;justify-content:flex-end}
+.modal .box button{border:0;border-radius:7px;padding:7px 13px;font-size:13px;cursor:pointer;background:#e9edf2}
+.modal .box button.pri{background:#1a9e5a;color:#fff;font-weight:700}
+
+/* ============ 인쇄 (A4) ============ */
+@page{size:A4;margin:0}
+@page sheet{size:A4;margin:0}
+@page ans{size:A4;margin:14mm 12mm 15mm 12mm;
+  @bottom-center{content:"정답 및 해설 · " counter(page);font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}
+@media print{
+  html,body{background:#fff;width:auto}
+  .toolbar,.ctrl,.noprint,.modal{display:none!important}
+  .sheet{padding:0}
+  .page{page:sheet;margin:0;box-shadow:none;break-after:page}
+  .sheet .page:last-child{break-after:auto}
+  .ans-wrap{page:ans;break-before:page}
+  .ans{box-shadow:none;width:auto;margin:0;padding:0}
+  .ahead,h2.ah{break-after:avoid}
+  h2.ah{margin:5mm 0 3mm;font-size:15px}
+  .how{margin-bottom:4mm;font-size:11.5px}
+  /* 해설 카드: 쪽 사이로 이어질 수 있게 하되, 작은 덩어리는 쪼개지 않음 */
+  .ex{break-inside:auto;margin-bottom:4mm;border-width:1.2px}
+  .ex .eh{break-after:avoid;padding:5px 10px;font-size:12.5px}
+  .ex .eb{grid-template-columns:1.5fr 1fr;gap:8px;padding:6px 9px}
+  .exh{break-inside:avoid;break-after:avoid}
+  .ex .qtext{font-size:12.3px;padding:4px 8px;margin:6px 9px 0}
+  .ecol>.blk-t.u,.ecol>.blk-t.u+ul{break-after:avoid}
+  .blk-t{margin:5px 0 3px;font-size:12px;break-after:avoid}
+  .u ul{font-size:12px;line-height:1.5;break-inside:avoid}
+  .steps li{font-size:12px;line-height:1.5;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li:before{top:5px}
+  .wbox2,.kbox{font-size:11.8px;line-height:1.5;padding:4px 8px}
+  .kbox .kf{font-size:12.5px}
+  .fx svg{max-height:62mm}
+  .steps li,.wbox2,.kbox,.xbox,.rub,.card,.akey tr,.fx{break-inside:avoid}
+  .cards{gap:6px}
+  .card{padding:6px 8px}
+  .card .why,.card .memo,.card .trap{font-size:11.5px}
+  .ov{opacity:1!important;animation:none!important;transition:none!important}
+  .ov *{animation:none!important;stroke-dashoffset:0!important}
+  .blk{transition:none!important}
+  .ov.hlc{display:inline}
+  .steps li.hid{opacity:1;transform:none;height:auto;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li.cur{outline:none}
+  .fx{position:static}
+  #scorer select{display:none}
+  body.print-q .ans-wrap{display:none}
+  body.print-a .sheet{display:none}
+  body.print-a .ans-wrap{break-before:auto}
+  a{color:inherit;text-decoration:none}
+}
+</style><style>
+@page{size:A4;margin:14mm 13mm 16mm;
+  @top-left{content:"핵심 공식 빠른 찾기";font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:9pt;color:#666}
+  @top-right{content:"중학교 1학년 수학";font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:9pt;color:#666}
+  @bottom-center{content:counter(page) " / " counter(pages);font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:9pt;color:#666}}
+
+.doc{width:210mm;margin:18px auto 40px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:14mm 13mm 16mm;
+  font-family:var(--sans);font-size:13px;line-height:1.7;color:#111;word-break:keep-all;overflow-wrap:break-word}
+.doc h1{font:800 22px/1.35 var(--serif);margin:0 0 8px;padding-bottom:6px;border-bottom:2.5px solid #20262e}
+.doc h2{font:800 17px/1.35 var(--sans);margin:20px 0 8px;padding-bottom:3px;border-bottom:1.5px solid #20262e}
+.doc h3{font:800 14.5px/1.4 var(--sans);margin:16px 0 6px}
+.doc h4{font:700 13.5px/1.4 var(--sans);margin:12px 0 4px}
+.doc p{margin:6px 0}
+.doc ul,.doc ol{margin:4px 0;padding-left:22px}
+.doc li{margin:2px 0}
+.doc blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid #c9d1dc;background:#f7f9fb;color:#333}
+.doc table{border-collapse:collapse;width:100%;margin:8px 0;font-size:12.3px}
+.doc th,.doc td{border:1px solid #9aa4b0;padding:4px 7px;vertical-align:top;text-align:left}
+.doc th{background:#f0f2f5;font-weight:700}
+.doc code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:#f1f3f6;padding:0 .25em;border-radius:3px;word-break:break-all}
+.doc a{color:#1f4fb3}
+.doc hr{border:0;border-top:1px solid #ccd3dc;margin:14px 0}
+.doc .fig{display:block;text-align:center;margin:10px 0}
+.doc .fig img{display:block;max-width:100%;height:auto;margin:0 auto}
+.doc img.still{display:none}
+.doc details{margin:8px 0;padding:6px 10px;border:1px solid #c9d1dc;border-radius:8px;background:#f8fbf9}
+.doc details summary{cursor:pointer;font-weight:700;color:#11734a}
+.doc details[open]{background:#f3f8f5}
+
+/* 03 — 시험 10분 전 한 장 요약: 글자·여백을 줄여 2쪽 안에 맞춘다 */
+body.compact .doc{font-size:11.5px;line-height:1.5}
+body.compact .doc h1{font-size:17px;margin-bottom:4px;padding-bottom:3px}
+body.compact .doc h2{font-size:13.5px;margin:9px 0 4px;padding-bottom:2px}
+body.compact .doc h3{font-size:12.5px;margin:7px 0 3px}
+body.compact .doc p{margin:3px 0}
+body.compact .doc ul,body.compact .doc ol{margin:2px 0;padding-left:18px}
+body.compact .doc li{margin:1px 0}
+body.compact .doc table{font-size:10.6px;margin:4px 0}
+body.compact .doc th,body.compact .doc td{padding:2px 5px}
+body.compact .doc hr{margin:8px 0}
+body.compact .doc .fig{margin:4px 0}
+body.compact .doc .fig img{max-height:70mm;width:auto;margin:0 auto}
+
+@media print{
+  html,body{background:#fff}
+  .toolbar,.modal{display:none!important}
+  .doc{width:auto;margin:0;padding:0;box-shadow:none}
+  .doc img.anim{display:none!important}
+  .doc img.still{display:block!important}
+  .doc a{color:inherit;text-decoration:none}
+  .doc h1,.doc h2,.doc h3,.doc h4{break-after:avoid;page-break-after:avoid}
+  .doc table,.doc tr,.doc .fig,.doc details,.doc blockquote,.doc li{break-inside:avoid;page-break-inside:avoid}
+  .doc summary{break-after:avoid;page-break-after:avoid}
+  .doc details{break-inside:avoid}
+  body.compact .doc{font-size:9.6pt}
+}
+</style></head><body class="">
+<div class="toolbar"><span class="ttl">핵심 공식 빠른 찾기 · 핵심요약</span><a href="../index.html">목차</a><button data-print="all">🖨 인쇄</button><span class="pdfm"><button class="pri pdf-toggle">📄 PDF ▾</button><div class="menu"><button data-pdfsave="all">💾 지금 화면 → PDF로 저장</button></div></span></div>
+<div class="modal" id="pdf-modal"><div class="box"><h3>PDF로 저장하기</h3>인쇄 창이 열리면 아래처럼 설정한 뒤 [저장]을 누르세요.<ol><li>대상(프린터): <b>PDF로 저장</b></li><li>용지 크기: <b>A4</b> · 여백: <b>기본값</b> · 배율: <b>기본값(100%)</b></li><li>옵션: <b>배경 그래픽</b> 체크 · 머리글과 바닥글 해제</li></ol><div class="row"><button class="cancel">취소</button><button class="pri go">인쇄 창 열기</button></div></div></div>
+<main class="doc">
+<h1 id="핵심-공식-빠른-찾기-언제-어떤-문제에-쓰나">핵심 공식 빠른 찾기 — 언제, 어떤 문제에 쓰나</h1>
+<p><strong>쓰는 때</strong>: 매일 공부할 때 · 문제가 안 풀릴 때 · 시험 전날까지 언제든<br />
+<strong>범위</strong>: Ⅳ. 기본 도형(점·선·면·각, 위치 관계, 평행선의 성질) · Ⅴ. 평면도형과 입체도형 · Ⅵ. 통계<br />
+<strong>함께 보는 자료</strong>: 그림으로 이해하기 → <a href="02_핵심공식_그림으로_이해하기.html"><code>「핵심 공식, 그림으로 이해하기」</code></a> · 시험 10분 전 → <a href="03_시험10분전_핵심요약.html"><code>「시험 10분 전 핵심 요약」</code></a></p>
+<hr />
+<h2 id="사용법-문제가-막힐-때-4단계">사용법 — 문제가 막힐 때 4단계</h2>
+<ol>
+<li>문제에서 <strong>신호 단어</strong>를 찾습니다 (예: "둘레", "지름", "평균이 ○일 때", "찢어진").</li>
+<li>§1 색인표에서 그 단어를 찾아 <strong>쓸 공식</strong>을 확인합니다.</li>
+<li>같은 줄의 <strong>함정</strong>을 읽고 풀이를 시작합니다.</li>
+<li>공식이 왜 그런지 모르겠으면 <a href="02_핵심공식_그림으로_이해하기.html"><code>「핵심 공식, 그림으로 이해하기」</code></a>에서 그림으로 다시 봅니다.</li>
+</ol>
+<p>시험 범위는 같은 공식·같은 함정을 쓰는 문제끼리 묶은 <strong>4가족</strong>입니다. 빨간 상자는 배점이 가장 큰 가족입니다.</p>
+<p><span class="fig"><img class="anim" alt="시험 범위 4가족 지도" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjggMjcyIiB3aWR0aD0iOTY4IiBoZWlnaHQ9IjI3MiI+PHN0eWxlPnRleHR7Zm9udC1mYW1pbHk6J0RNIFNhbnMnLCdBcHBsZSBTRCBHb3RoaWMgTmVvJywnTWFsZ3VuIEdvdGhpYycsc2Fucy1zZXJpZn08L3N0eWxlPjxkZWZzPjxtYXJrZXIgaWQ9ImFyIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iOSIgcmVmWD0iMTEiIHJlZlk9IjQuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMiA0LjUsIDAgOSIgZmlsbD0iIzVBNkY3NyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImFhIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iOSIgcmVmWD0iMTEiIHJlZlk9IjQuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMiA0LjUsIDAgOSIgZmlsbD0iI0ZGMzYyMSIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB3aWR0aD0iOTY4IiBoZWlnaHQ9IjI3MiIgZmlsbD0iI0Y5RjdGNCIvPjxwb2x5bGluZSBwb2ludHM9IjQ4NC4wLDcyIDQ4NC4wLDk2IDEyNC4wLDk2IDEyNC4wLDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cG9seWxpbmUgcG9pbnRzPSI0ODQuMCw3MiA0ODQuMCw5NiAzNjQuMCw5NiAzNjQuMCwxMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHBvbHlsaW5lIHBvaW50cz0iNDg0LjAsNzIgNDg0LjAsOTYgNjA0LjAsOTYgNjA0LjAsMTIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxwb2x5bGluZSBwb2ludHM9IjQ4NC4wLDcyIDQ4NC4wLDk2IDg0NC4wLDk2IDg0NC4wLDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSIzNDQuMCIgeT0iMTYiIHdpZHRoPSIyODAiIGhlaWdodD0iNTYiIHJ4PSIyMCIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjM0NC4wIiB5PSIxNiIgd2lkdGg9IjI4MCIgaGVpZ2h0PSI1NiIgcng9IjIwIiBmaWxsPSIjRUVFREU5IiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDg0LjAiIHk9IjMyLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuq4sOunkOqzoOyCrCDsi5ztl5gg67KU7JyEICgxMDDsoJApPC90ZXh0Pjx0ZXh0IHg9IjQ4NC4wIiB5PSI1Ni4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7ihaMg6riw67O4IOuPhO2YlSDCtyDihaQg7Y+J66m0wrfsnoXssrTrj4TtmJUgwrcg4oWlIO2GteqzhDwvdGV4dD48cmVjdCB4PSIxNi4wIiB5PSIxMjAiIHdpZHRoPSIyMTYiIGhlaWdodD0iMTM2IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjE2LjAiIHk9IjEyMCIgd2lkdGg9IjIxNiIgaGVpZ2h0PSIxMzYiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iMTI0LjAiIHk9IjE0MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7thrXqs4Qg6rCA7KGxIMK3IDI47KCQPC90ZXh0Pjx0ZXh0IHg9IjEyNC4wIiB5PSIxNjQuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+RGF5IDI8L3RleHQ+PHRleHQgeD0iMTI0LjAiIHk9IjE4OC4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7tj4nqt6Ag7Jet7LaU7KCBIMK3IOykkeyVmeqwkjwvdGV4dD48dGV4dCB4PSIxMjQuMCIgeT0iMjEyLjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyDgeuMgOuPhOyImCDCtyDssKLslrTsp4Qg7ZGcPC90ZXh0Pjx0ZXh0IHg9IjEyNC4wIiB5PSIyMzYuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7Z6I7Iqk7Yag6re4656oIMK3IOykhOq4sOyZgCDsno48L3RleHQ+PHJlY3QgeD0iMjU2LjAiIHk9IjEyMCIgd2lkdGg9IjIxNiIgaGVpZ2h0PSIxMzYiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iMjU2LjAiIHk9IjEyMCIgd2lkdGg9IjIxNiIgaGVpZ2h0PSIxMzYiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iMzY0LjAiIHk9IjE0MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7qsIHrj4Qg6rCA7KGxIMK3IDI07KCQPC90ZXh0Pjx0ZXh0IHg9IjM2NC4wIiB5PSIxNjQuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+RGF5IDM8L3RleHQ+PHRleHQgeD0iMzY0LjAiIHk9IjE4OC4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7tj4ntlonshKAgwrcg6rq+7J24IO2Pie2WieyEoDwvdGV4dD48dGV4dCB4PSIzNjQuMCIgeT0iMjEyLjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuuLpOqwge2YlSDrgrTqsIEgwrcg7Jm46rCBPC90ZXh0Pjx0ZXh0IHg9IjM2NC4wIiB5PSIyMzYuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+64yA6rCB7ISgIMK3IOyYpOqwgeuzhDwvdGV4dD48cmVjdCB4PSI0OTYuMCIgeT0iMTIwIiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjEzNiIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSI0OTYuMCIgeT0iMTIwIiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjEzNiIgcng9IjYiIGZpbGw9IiNGQUVDRUIiIHN0cm9rZT0iI0ZGMzYyMSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI2MDQuMCIgeT0iMTQwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPs+AIOqwgOyhsSDCtyAzMOygkDwvdGV4dD48dGV4dCB4PSI2MDQuMCIgeT0iMTY0LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkRheSA0IMK3IDU8L3RleHQ+PHRleHQgeD0iNjA0LjAiIHk9IjE4OC4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7sm5Agwrcg67aA7LGE6ry0ICjCvXJsKTwvdGV4dD48dGV4dCB4PSI2MDQuMCIgeT0iMjEyLjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuybkOq4sOuRpSDCtyDsm5Drv5Qgwrcg6rWsPC90ZXh0Pjx0ZXh0IHg9IjYwNC4wIiB5PSIyMzYuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+67CY6rWsIMK3IOybkOu/lOuMgDwvdGV4dD48cmVjdCB4PSI3MzYuMCIgeT0iMTIwIiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjEzNiIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSI3MzYuMCIgeT0iMTIwIiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjEzNiIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI4NDQuMCIgeT0iMTQwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuqzteqwhCDqsIDsobEgwrcgMTjsoJA8L3RleHQ+PHRleHQgeD0iODQ0LjAiIHk9IjE2NC4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5EYXkgNjwvdGV4dD48dGV4dCB4PSI4NDQuMCIgeT0iMTg4LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuykkeygkCDCtyDqvKzsnbgg7JyE7LmYPC90ZXh0Pjx0ZXh0IHg9Ijg0NC4wIiB5PSIyMTIuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+6rCB6riw65GlIMK3IOqwgeu/lOuMgCDqsJzsiJg8L3RleHQ+PHRleHQgeD0iODQ0LjAiIHk9IjIzNi4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7soJXri6TrqbTssrQgwrcg7ZqM7KCE7LK0PC90ZXh0Pjwvc3ZnPg=="><img class="still" alt="시험 범위 4가족 지도" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjggMjcyIiB3aWR0aD0iOTY4IiBoZWlnaHQ9IjI3MiI+PHN0eWxlPi5vdntvcGFjaXR5OjEhaW1wb3J0YW50O2FuaW1hdGlvbjpub25lIWltcG9ydGFudH0ub3YgKnthbmltYXRpb246bm9uZSFpbXBvcnRhbnQ7c3Ryb2tlLWRhc2hvZmZzZXQ6MCFpbXBvcnRhbnR9dGV4dHtmb250LWZhbWlseTonRE0gU2FucycsJ0FwcGxlIFNEIEdvdGhpYyBOZW8nLCdNYWxndW4gR290aGljJyxzYW5zLXNlcmlmfTwvc3R5bGU+PGRlZnM+PG1hcmtlciBpZD0iYXIiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSIxMSIgcmVmWT0iNC41IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBvbHlnb24gcG9pbnRzPSIwIDAsIDEyIDQuNSwgMCA5IiBmaWxsPSIjNUE2Rjc3Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYWEiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSIxMSIgcmVmWT0iNC41IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBvbHlnb24gcG9pbnRzPSIwIDAsIDEyIDQuNSwgMCA5IiBmaWxsPSIjRkYzNjIxIi8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI5NjgiIGhlaWdodD0iMjcyIiBmaWxsPSIjRjlGN0Y0Ii8+PHBvbHlsaW5lIHBvaW50cz0iNDg0LjAsNzIgNDg0LjAsOTYgMTI0LjAsOTYgMTI0LjAsMTIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxwb2x5bGluZSBwb2ludHM9IjQ4NC4wLDcyIDQ4NC4wLDk2IDM2NC4wLDk2IDM2NC4wLDEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cG9seWxpbmUgcG9pbnRzPSI0ODQuMCw3MiA0ODQuMCw5NiA2MDQuMCw5NiA2MDQuMCwxMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHBvbHlsaW5lIHBvaW50cz0iNDg0LjAsNzIgNDg0LjAsOTYgODQ0LjAsOTYgODQ0LjAsMTIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjM0NC4wIiB5PSIxNiIgd2lkdGg9IjI4MCIgaGVpZ2h0PSI1NiIgcng9IjIwIiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iMzQ0LjAiIHk9IjE2IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjU2IiByeD0iMjAiIGZpbGw9IiNFRUVERTkiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0ODQuMCIgeT0iMzIuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+6riw66eQ6rOg7IKsIOyLnO2XmCDrspTsnIQgKDEwMOygkCk8L3RleHQ+PHRleHQgeD0iNDg0LjAiIHk9IjU2LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuKFoyDquLDrs7gg64+E7ZiVIMK3IOKFpCDtj4nrqbTCt+yeheyytOuPhO2YlSDCtyDihaUg7Ya16rOEPC90ZXh0PjxyZWN0IHg9IjE2LjAiIHk9IjEyMCIgd2lkdGg9IjIxNiIgaGVpZ2h0PSIxMzYiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iMTYuMCIgeT0iMTIwIiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjEzNiIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIxMjQuMCIgeT0iMTQwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPu2GteqzhCDqsIDsobEgwrcgMjjsoJA8L3RleHQ+PHRleHQgeD0iMTI0LjAiIHk9IjE2NC4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5EYXkgMjwvdGV4dD48dGV4dCB4PSIxMjQuMCIgeT0iMTg4LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPu2Pieq3oCDsl63stpTsoIEgwrcg7KSR7JWZ6rCSPC90ZXh0Pjx0ZXh0IHg9IjEyNC4wIiB5PSIyMTIuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7IOB64yA64+E7IiYIMK3IOywouyWtOynhCDtkZw8L3RleHQ+PHRleHQgeD0iMTI0LjAiIHk9IjIzNi4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7tnojsiqTthqDqt7jrnqggwrcg7KSE6riw7JmAIOyejjwvdGV4dD48cmVjdCB4PSIyNTYuMCIgeT0iMTIwIiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjEzNiIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIyNTYuMCIgeT0iMTIwIiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjEzNiIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIzNjQuMCIgeT0iMTQwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuqwgeuPhCDqsIDsobEgwrcgMjTsoJA8L3RleHQ+PHRleHQgeD0iMzY0LjAiIHk9IjE2NC4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5EYXkgMzwvdGV4dD48dGV4dCB4PSIzNjQuMCIgeT0iMTg4LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPu2Pie2WieyEoCDCtyDqur7snbgg7Y+J7ZaJ7ISgPC90ZXh0Pjx0ZXh0IHg9IjM2NC4wIiB5PSIyMTIuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+64uk6rCB7ZiVIOuCtOqwgSDCtyDsmbjqsIE8L3RleHQ+PHRleHQgeD0iMzY0LjAiIHk9IjIzNi4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rjIDqsIHshKAgwrcg7Jik6rCB67OEPC90ZXh0PjxyZWN0IHg9IjQ5Ni4wIiB5PSIxMjAiIHdpZHRoPSIyMTYiIGhlaWdodD0iMTM2IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjQ5Ni4wIiB5PSIxMjAiIHdpZHRoPSIyMTYiIGhlaWdodD0iMTM2IiByeD0iNiIgZmlsbD0iI0ZBRUNFQiIgc3Ryb2tlPSIjRkYzNjIxIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjYwNC4wIiB5PSIxNDAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+z4Ag6rCA7KGxIMK3IDMw7KCQPC90ZXh0Pjx0ZXh0IHg9IjYwNC4wIiB5PSIxNjQuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+RGF5IDQgwrcgNTwvdGV4dD48dGV4dCB4PSI2MDQuMCIgeT0iMTg4LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuybkCDCtyDrtoDssYTqvLQgKMK9cmwpPC90ZXh0Pjx0ZXh0IHg9IjYwNC4wIiB5PSIyMTIuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7JuQ6riw65GlIMK3IOybkOu/lCDCtyDqtaw8L3RleHQ+PHRleHQgeD0iNjA0LjAiIHk9IjIzNi4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rsJjqtawgwrcg7JuQ67+U64yAPC90ZXh0PjxyZWN0IHg9IjczNi4wIiB5PSIxMjAiIHdpZHRoPSIyMTYiIGhlaWdodD0iMTM2IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjczNi4wIiB5PSIxMjAiIHdpZHRoPSIyMTYiIGhlaWdodD0iMTM2IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9Ijg0NC4wIiB5PSIxNDAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+6rO16rCEIOqwgOyhsSDCtyAxOOygkDwvdGV4dD48dGV4dCB4PSI4NDQuMCIgeT0iMTY0LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkRheSA2PC90ZXh0Pjx0ZXh0IHg9Ijg0NC4wIiB5PSIxODguMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7KSR7KCQIMK3IOq8rOyduCDsnITsuZg8L3RleHQ+PHRleHQgeD0iODQ0LjAiIHk9IjIxMi4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7qsIHquLDrkaUgwrcg6rCB67+U64yAIOqwnOyImDwvdGV4dD48dGV4dCB4PSI4NDQuMCIgeT0iMjM2LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuygleuLpOuptOyytCDCtyDtmozsoITssrQ8L3RleHQ+PC9zdmc+"></span></p>
+<hr />
+<h2 id="s1">1. 신호 단어 → 공식 색인</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">문제에 이런 말이 보이면</th>
+<th style="text-align: left;">쓰는 공식</th>
+<th style="text-align: left;">가족</th>
+<th style="text-align: left;">함정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">"중점", "한가운데 점"</td>
+<td style="text-align: left;">AM = MB = AB ÷ 2</td>
+<td style="text-align: left;">공간</td>
+<td style="text-align: left;">구하는 선분(AN? NB?)에 네모</td>
+</tr>
+<tr>
+<td style="text-align: left;">"일직선", "직선 AB 위의 점 O"</td>
+<td style="text-align: left;">평각 = 180° (비 a : b면 180° × a ÷ (a + b))</td>
+<td style="text-align: left;">각도</td>
+<td style="text-align: left;">직각이 끼면 남은 90°를 나눔</td>
+</tr>
+<tr>
+<td style="text-align: left;">"맞꼭지각"</td>
+<td style="text-align: left;">마주 보는 두 각은 같다</td>
+<td style="text-align: left;">각도</td>
+<td style="text-align: left;">x를 구한 뒤 각의 크기를 묻는지 확인</td>
+</tr>
+<tr>
+<td style="text-align: left;">"평행한 두 직선", "동위각", "엇각"</td>
+<td style="text-align: left;">동위각 = 엇각, 동측내각의 합 = 180°</td>
+<td style="text-align: left;">각도</td>
+<td style="text-align: left;">같은지, 합이 180°인지 모양으로 구분</td>
+</tr>
+<tr>
+<td style="text-align: left;">"꺾은선", "지그재그" + 평행선</td>
+<td style="text-align: left;">꺾인 점마다 보조선 → 위 엇각 + 아래 엇각</td>
+<td style="text-align: left;">각도</td>
+<td style="text-align: left;">꺾인 점이 2개면 보조선도 2개</td>
+</tr>
+<tr>
+<td style="text-align: left;">"삼각형의 외각"</td>
+<td style="text-align: left;">한 외각 = 이웃하지 않는 두 내각의 합</td>
+<td style="text-align: left;">각도</td>
+<td style="text-align: left;">이웃한 내각은 더하지 않음</td>
+</tr>
+<tr>
+<td style="text-align: left;">"n각형의 내각의 크기의 합"</td>
+<td style="text-align: left;">180° × (n − 2)</td>
+<td style="text-align: left;">각도</td>
+<td style="text-align: left;">거꾸로 구할 때: 합 ÷ 180 + 2</td>
+</tr>
+<tr>
+<td style="text-align: left;">"외각의 크기의 합"</td>
+<td style="text-align: left;">항상 360°</td>
+<td style="text-align: left;">각도</td>
+<td style="text-align: left;">n과 상관없음</td>
+</tr>
+<tr>
+<td style="text-align: left;">"대각선의 총 개수"</td>
+<td style="text-align: left;">n(n − 3) ÷ 2</td>
+<td style="text-align: left;">각도</td>
+<td style="text-align: left;">÷2를 빠뜨리면 2배</td>
+</tr>
+<tr>
+<td style="text-align: left;">"한 꼭짓점에서 그을 수 있는 대각선"</td>
+<td style="text-align: left;">n − 3</td>
+<td style="text-align: left;">각도</td>
+<td style="text-align: left;">총 개수와 구분</td>
+</tr>
+<tr>
+<td style="text-align: left;">"정n각형의 한 내각 · 한 외각"</td>
+<td style="text-align: left;">한 외각 = 360° ÷ n → 한 내각 = 180° − 외각</td>
+<td style="text-align: left;">각도</td>
+<td style="text-align: left;">외각부터 구하기</td>
+</tr>
+<tr>
+<td style="text-align: left;">"별 모양", "오각별"</td>
+<td style="text-align: left;">다섯 꼭짓점 각의 합 = 180°</td>
+<td style="text-align: left;">각도</td>
+<td style="text-align: left;">540°(오각형)와 혼동 금지</td>
+</tr>
+<tr>
+<td style="text-align: left;">"원의 둘레 · 넓이"</td>
+<td style="text-align: left;">2πr · πr²</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">지름이면 r부터</td>
+</tr>
+<tr>
+<td style="text-align: left;">"부채꼴의 호의 길이 · 넓이" + 중심각</td>
+<td style="text-align: left;">2πr × [x ÷ 360] · πr² × [x ÷ 360]</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">지름이면 r부터</td>
+</tr>
+<tr>
+<td style="text-align: left;">"부채꼴의 넓이" + 호의 길이 (중심각 없음)</td>
+<td style="text-align: left;">S = ½ × r × l</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">지름이면 r부터</td>
+</tr>
+<tr>
+<td style="text-align: left;">"부채꼴의 둘레"</td>
+<td style="text-align: left;">호 + 반지름 2개 (l + 2r)</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">호만 쓰면 오답</td>
+</tr>
+<tr>
+<td style="text-align: left;">"반원의 둘레"</td>
+<td style="text-align: left;">반원의 호(πr) + 지름(2r)</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">지름을 빼먹음</td>
+</tr>
+<tr>
+<td style="text-align: left;">"중심각이 2배"</td>
+<td style="text-align: left;">호 · 넓이는 2배, 현은 2배가 아님</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">현은 정비례하지 않음</td>
+</tr>
+<tr>
+<td style="text-align: left;">"색칠한 부분의 넓이"</td>
+<td style="text-align: left;">큰 도형 − 작은 도형 (나뭇잎 = 사분원 2개 − 정사각형)</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">π는 문자처럼 그대로</td>
+</tr>
+<tr>
+<td style="text-align: left;">"원기둥의 겉넓이 · 부피"</td>
+<td style="text-align: left;">2πr² + 2πr × h · πr² × h</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">밑면은 2개</td>
+</tr>
+<tr>
+<td style="text-align: left;">"원뿔의 겉넓이"</td>
+<td style="text-align: left;">πr² + πrl (l: 모선)</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">모선과 높이 구분</td>
+</tr>
+<tr>
+<td style="text-align: left;">"뿔의 부피" (각뿔 · 원뿔)</td>
+<td style="text-align: left;">⅓ × 밑넓이 × 높이</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">⅓ 빠뜨리면 3배</td>
+</tr>
+<tr>
+<td style="text-align: left;">"원뿔의 전개도", "옆면 부채꼴의 중심각"</td>
+<td style="text-align: left;">360° × (r ÷ l)</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">r(작은 수)가 분자</td>
+</tr>
+<tr>
+<td style="text-align: left;">"구의 겉넓이 · 부피"</td>
+<td style="text-align: left;">4πr² · [4/3]πr³</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">겉넓이는 r², 부피는 r³</td>
+</tr>
+<tr>
+<td style="text-align: left;">"반구의 겉넓이"</td>
+<td style="text-align: left;">3πr² (껍질 2πr² + 단면 πr²)</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">단면 원을 빠뜨림</td>
+</tr>
+<tr>
+<td style="text-align: left;">"붙여 만든 입체의 겉넓이"</td>
+<td style="text-align: left;">보이는 면만 더하기 (맞닿은 면은 빼기)</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">밑면 원을 넣지 않음</td>
+</tr>
+<tr>
+<td style="text-align: left;">"원뿔대의 부피"</td>
+<td style="text-align: left;">큰 원뿔 − 작은 원뿔 (반지름의 비 = 높이의 비)</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">두 원뿔 모두 ⅓</td>
+</tr>
+<tr>
+<td style="text-align: left;">"끈으로 묶은 강아지", "창고 바깥쪽"</td>
+<td style="text-align: left;">¾원 + 모퉁이마다 (끈 − 벽) 반지름의 사분원</td>
+<td style="text-align: left;">π</td>
+<td style="text-align: left;">벽이 끈보다 길면 못 돎</td>
+</tr>
+<tr>
+<td style="text-align: left;">"꼬인 위치"</td>
+<td style="text-align: left;">만나지도 평행하지도 않음 · 직육면체에서 항상 4개</td>
+<td style="text-align: left;">공간</td>
+<td style="text-align: left;">수직(만남)과 혼동</td>
+</tr>
+<tr>
+<td style="text-align: left;">"항상 옳은 것", 공간의 직선 · 평면</td>
+<td style="text-align: left;">직육면체(필통)에 대입해 반례 찾기</td>
+<td style="text-align: left;">공간</td>
+<td style="text-align: left;">평면 그림만 생각하면 놓침</td>
+</tr>
+<tr>
+<td style="text-align: left;">"n각기둥 · n각뿔대의 면 · 모서리 · 꼭짓점"</td>
+<td style="text-align: left;">n + 2 · 3n · 2n</td>
+<td style="text-align: left;">공간</td>
+<td style="text-align: left;">각뿔대 = 각기둥과 같음</td>
+</tr>
+<tr>
+<td style="text-align: left;">"n각뿔의 면 · 모서리 · 꼭짓점"</td>
+<td style="text-align: left;">n + 1 · 2n · n + 1</td>
+<td style="text-align: left;">공간</td>
+<td style="text-align: left;">각뿔대와 혼동</td>
+</tr>
+<tr>
+<td style="text-align: left;">"정다면체"</td>
+<td style="text-align: left;">사(△3) · 육(□3) · 팔(△4) · 십이(⬠3) · 이십(△5)</td>
+<td style="text-align: left;">공간</td>
+<td style="text-align: left;">정팔면체 꼭짓점 6 · 모서리 12</td>
+</tr>
+<tr>
+<td style="text-align: left;">"1회전", "회전축을 포함하는 단면"</td>
+<td style="text-align: left;">원래 도형 + 대칭 (가로 = 반지름 × 2)</td>
+<td style="text-align: left;">공간</td>
+<td style="text-align: left;">가로를 2배로</td>
+</tr>
+<tr>
+<td style="text-align: left;">"회전축에 수직인 단면"</td>
+<td style="text-align: left;">원 (가운데가 빈 회전체는 고리 모양)</td>
+<td style="text-align: left;">공간</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">"평균이 ○일 때 x의 값"</td>
+<td style="text-align: left;">총합 = 평균 × 개수 → x = 총합 − 아는 값의 합</td>
+<td style="text-align: left;">통계</td>
+<td style="text-align: left;">x 다음에 묻는 것 확인</td>
+</tr>
+<tr>
+<td style="text-align: left;">"중앙값"</td>
+<td style="text-align: left;">작은 수부터 정렬 → 가운데 (짝수 개면 두 수의 평균)</td>
+<td style="text-align: left;">통계</td>
+<td style="text-align: left;">정렬 먼저</td>
+</tr>
+<tr>
+<td style="text-align: left;">"최빈값"</td>
+<td style="text-align: left;">가장 많이 나온 값</td>
+<td style="text-align: left;">통계</td>
+<td style="text-align: left;">두 개일 수도 있음</td>
+</tr>
+<tr>
+<td style="text-align: left;">"대푯값으로 적절한 것"</td>
+<td style="text-align: left;">극단값이 있으면 중앙값</td>
+<td style="text-align: left;">통계</td>
+<td style="text-align: left;">이유까지 쓰기</td>
+</tr>
+<tr>
+<td style="text-align: left;">"상대도수"</td>
+<td style="text-align: left;">도수 ÷ 전체 (모두 더하면 1)</td>
+<td style="text-align: left;">통계</td>
+<td style="text-align: left;">나누는 순서</td>
+</tr>
+<tr>
+<td style="text-align: left;">"전체 학생 수" + 도수 · 상대도수</td>
+<td style="text-align: left;">전체 = 도수 ÷ 상대도수</td>
+<td style="text-align: left;">통계</td>
+<td style="text-align: left;">소수 나눗셈: 양쪽 × 10, × 100</td>
+</tr>
+<tr>
+<td style="text-align: left;">"찢어진", "보이지 않는" 도수분포표</td>
+<td style="text-align: left;">도수와 상대도수가 다 보이는 계급으로 전체부터</td>
+<td style="text-align: left;">통계</td>
+<td style="text-align: left;">전체를 모르면 못 풂</td>
+</tr>
+<tr>
+<td style="text-align: left;">"히스토그램의 넓이", "도수분포다각형의 넓이"</td>
+<td style="text-align: left;">계급의 크기 × 도수의 총합 (둘이 같다)</td>
+<td style="text-align: left;">통계</td>
+<td style="text-align: left;">계급의 크기 = 막대 하나의 가로</td>
+</tr>
+<tr>
+<td style="text-align: left;">"줄기와 잎 그림"</td>
+<td style="text-align: left;">잎 개수 = 자료 수, 이미 크기순</td>
+<td style="text-align: left;">통계</td>
+<td style="text-align: left;">같은 잎도 따로 셈</td>
+</tr>
+<tr>
+<td style="text-align: left;">"두 반", "남학생과 여학생" + 상대도수</td>
+<td style="text-align: left;">반마다 도수 = 전체 × 상대도수 → 도수로 비교</td>
+<td style="text-align: left;">통계</td>
+<td style="text-align: left;">상대도수끼리 평균 내면 오답</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s2">2. 가족별 공식 — 언제 쓰고, 어떤 문제를 푸나</h2>
+<p>각 가족마다 <strong>어떤 공식을 고를지 흐름도</strong>와 <strong>공식 카드 표</strong>를 함께 실었습니다. 흐름도의 빨간 상자는 그 가족에서 가장 많이 틀리는 곳입니다.</p>
+<h3 id="2-1-각도-가족-24점-그림-위에-각을-직접-써넣기">2-1. 각도 가족 (24점) — 그림 위에 각을 직접 써넣기</h3>
+<p><span class="fig"><img class="anim" alt="각도 문제 공식 고르기 흐름도" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MTIgNTQwIiB3aWR0aD0iOTEyIiBoZWlnaHQ9IjU0MCI+PHN0eWxlPnRleHR7Zm9udC1mYW1pbHk6J0RNIFNhbnMnLCdBcHBsZSBTRCBHb3RoaWMgTmVvJywnTWFsZ3VuIEdvdGhpYycsc2Fucy1zZXJpZn08L3N0eWxlPjxkZWZzPjxtYXJrZXIgaWQ9ImFyIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iOSIgcmVmWD0iMTEiIHJlZlk9IjQuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMiA0LjUsIDAgOSIgZmlsbD0iIzVBNkY3NyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImFhIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iOSIgcmVmWD0iMTEiIHJlZlk9IjQuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMiA0LjUsIDAgOSIgZmlsbD0iI0ZGMzYyMSIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB3aWR0aD0iOTEyIiBoZWlnaHQ9IjU0MCIgZmlsbD0iI0Y5RjdGNCIvPjxwb2x5bGluZSBwb2ludHM9IjQ1Ni4wLDU2IDQ1Ni4wLDg4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHBvbHlsaW5lIHBvaW50cz0iMzQ2LjAsMTM4LjAgMTQwLjAsMTM4LjAgMTQwLjAsMjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjE4OC41MTk5OTk5OTk5OTk5OCIgeT0iMTI4LjAiIHdpZHRoPSI3NiIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiNGOUY3RjQiLz48dGV4dCB4PSIyMjYuNTE5OTk5OTk5OTk5OTgiIHk9IjEzOS4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7tj4ntlonshKAgMuqwnDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIxNDAuMCwzMjQgMTQwLjAsMzU2IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjEyOC4wIiB5PSIzMzAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiNGOUY3RjQiLz48dGV4dCB4PSIxNDAuMCIgeT0iMzQxIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7smIg8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMjEwLjAsMjc2LjAgMjYwLjAsMjc2LjAgMjYwLjAsNDkwLjAgMjQ0LjAsNDkwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iMjM2LjAiIHk9IjI0OC4wIiB3aWR0aD0iNDgiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iMjU4LjAiIHk9IjI1OS4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7slYTri4jsmKQ8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNDU2LjAsMTg4LjAgNDU2LjAsMjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjQ2NC4wIiB5PSIxOTguMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjQ4OC4wIiB5PSIyMDkuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+64uk6rCB7ZiVPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjQ1Ni4wLDMyNCA0NTYuMCwzNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iNDQ0LjAiIHk9IjMzMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjQ1Ni4wIiB5PSIzNDEiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyYiDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI1MzIuMCwyNzYuMCA2MTIuMCwyNzYuMCA2MTIuMCw0OTAuMCA1OTYuMCw0OTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSI1ODguMCIgeT0iMjQ4LjAiIHdpZHRoPSI0OCIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiNGOUY3RjQiLz48dGV4dCB4PSI2MTAuMCIgeT0iMjU5LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyVhOuLiOyYpDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI1NjYuMCwxMzguMCA3NzIuMCwxMzguMCA3NzIuMCwyMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iNjQxLjQ4IiB5PSIxMjguMCIgd2lkdGg9Ijg4IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjY4NS40OCIgeT0iMTM5LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyCvOqwge2YlSDCtyDrs4Q8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNzcyLjAsMjk2IDc3Mi4wLDMyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSIzNzYuMCIgeT0iMTYiIHdpZHRoPSIxNjAiIGhlaWdodD0iNDAiIHJ4PSIyMCIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjM3Ni4wIiB5PSIxNiIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI0MCIgcng9IjIwIiBmaWxsPSIjRUVFREU5IiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDU2LjAiIHk9IjM2LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuqwgeuPhCDrrLjsoJw8L3RleHQ+PHBvbHlnb24gcG9pbnRzPSI0NTYuMCw4OC4wIDU2Ni4wLDEzOC4wIDQ1Ni4wLDE4OC4wIDM0Ni4wLDEzOC4wIiBmaWxsPSIjRjlGN0Y0Ii8+PHBvbHlnb24gcG9pbnRzPSI0NTYuMCw4OC4wIDU2Ni4wLDEzOC4wIDQ1Ni4wLDE4OC4wIDM0Ni4wLDEzOC4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDU2LjAiIHk9IjEyNy4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7qt7jrprzsl5A8L3RleHQ+PHRleHQgeD0iNDU2LjAiIHk9IjE0OS4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rrLTsl4fsnbQg7J6I64KYPzwvdGV4dD48cG9seWdvbiBwb2ludHM9IjE0MC4wLDIyOC4wIDIxMC4wLDI3Ni4wIDE0MC4wLDMyNC4wIDcwLjAsMjc2LjAiIGZpbGw9IiNGOUY3RjQiLz48cG9seWdvbiBwb2ludHM9IjE0MC4wLDIyOC4wIDIxMC4wLDI3Ni4wIDE0MC4wLDMyNC4wIDcwLjAsMjc2LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIxNDAuMCIgeT0iMjY1LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyEoOydtDwvdGV4dD48dGV4dCB4PSIxNDAuMCIgeT0iMjg3LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuq6vuyYgOuCmD88L3RleHQ+PHJlY3QgeD0iNDQuMCIgeT0iMzU2IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjQ0LjAiIHk9IjM1NiIgd2lkdGg9IjE5MiIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGQUVDRUIiIHN0cm9rZT0iI0ZGMzYyMSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIxNDAuMCIgeT0iMzc4LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuq6vuyduCDsoJDrp4jri6Qg67O07KGw7ISgPC90ZXh0Pjx0ZXh0IHg9IjE0MC4wIiB5PSI0MDIuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7JyEIOyXh+qwgSArIOyVhOuemCDsl4fqsIE8L3RleHQ+PHJlY3QgeD0iMzYuMCIgeT0iNDU2IiB3aWR0aD0iMjA4IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjM2LjAiIHk9IjQ1NiIgd2lkdGg9IjIwOCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIxNDAuMCIgeT0iNDc4LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuuPmeychOqwgSDCtyDsl4fqsIEgPSDqsJnri6Q8L3RleHQ+PHRleHQgeD0iMTQwLjAiIHk9IjUwMi4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rj5nsuKHrgrTqsIHsnZgg7ZWpID0gMTgwwrA8L3RleHQ+PHBvbHlnb24gcG9pbnRzPSI0NTYuMCwyMjguMCA1MzIuMCwyNzYuMCA0NTYuMCwzMjQuMCAzODAuMCwyNzYuMCIgZmlsbD0iI0Y5RjdGNCIvPjxwb2x5Z29uIHBvaW50cz0iNDU2LjAsMjI4LjAgNTMyLjAsMjc2LjAgNDU2LjAsMzI0LjAgMzgwLjAsMjc2LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0NTYuMCIgeT0iMjY1LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuygleuLpOqwge2YlTwvdGV4dD48dGV4dCB4PSI0NTYuMCIgeT0iMjg3LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyduOqwgD88L3RleHQ+PHJlY3QgeD0iMzM0LjAiIHk9IjM1NiIgd2lkdGg9IjI0NCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIzMzQuMCIgeT0iMzU2IiB3aWR0aD0iMjQ0IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQ1Ni4wIiB5PSIzNzguMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7ZWcIOyZuOqwgSA9IDM2MMKwIMO3IG4g66i87KCAPC90ZXh0Pjx0ZXh0IHg9IjQ1Ni4wIiB5PSI0MDIuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7ZWcIOuCtOqwgSA9IDE4MMKwIOKIkiDsmbjqsIE8L3RleHQ+PHJlY3QgeD0iMzE2LjAiIHk9IjQ1NiIgd2lkdGg9IjI4MCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIzMTYuMCIgeT0iNDU2IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQ1Ni4wIiB5PSI0NzguMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+64K06rCB7J2YIO2VqSA9IDE4MMKwIMOXIChuIOKIkiAyKTwvdGV4dD48dGV4dCB4PSI0NTYuMCIgeT0iNTAyLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuuMgOqwgeyEoCA9IG4obiDiiJIgMykgw7cgMjwvdGV4dD48cmVjdCB4PSI2ODQuMCIgeT0iMjI4IiB3aWR0aD0iMTc2IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjY4NC4wIiB5PSIyMjgiIHdpZHRoPSIxNzYiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNzcyLjAiIHk9IjI1MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7sgrzqsIHtmJUg7ZWcIOyZuOqwgTwvdGV4dD48dGV4dCB4PSI3NzIuMCIgeT0iMjc0LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPj0g66i8IOuRkCDrgrTqsIHsnZgg7ZWpPC90ZXh0PjxyZWN0IHg9IjY3Mi4wIiB5PSIzMjgiIHdpZHRoPSIyMDAiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iNjcyLjAiIHk9IjMyOCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI3NzIuMCIgeT0iMzUwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyYpOqwgeuzhCDqvK3sp5PsoJAg6rCBPC90ZXh0Pjx0ZXh0IHg9Ijc3Mi4wIiB5PSIzNzQuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+64uk7ISvIOqwnOydmCDtlakgPSAxODDCsDwvdGV4dD48L3N2Zz4="><img class="still" alt="각도 문제 공식 고르기 흐름도" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MTIgNTQwIiB3aWR0aD0iOTEyIiBoZWlnaHQ9IjU0MCI+PHN0eWxlPi5vdntvcGFjaXR5OjEhaW1wb3J0YW50O2FuaW1hdGlvbjpub25lIWltcG9ydGFudH0ub3YgKnthbmltYXRpb246bm9uZSFpbXBvcnRhbnQ7c3Ryb2tlLWRhc2hvZmZzZXQ6MCFpbXBvcnRhbnR9dGV4dHtmb250LWZhbWlseTonRE0gU2FucycsJ0FwcGxlIFNEIEdvdGhpYyBOZW8nLCdNYWxndW4gR290aGljJyxzYW5zLXNlcmlmfTwvc3R5bGU+PGRlZnM+PG1hcmtlciBpZD0iYXIiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSIxMSIgcmVmWT0iNC41IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBvbHlnb24gcG9pbnRzPSIwIDAsIDEyIDQuNSwgMCA5IiBmaWxsPSIjNUE2Rjc3Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYWEiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSIxMSIgcmVmWT0iNC41IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBvbHlnb24gcG9pbnRzPSIwIDAsIDEyIDQuNSwgMCA5IiBmaWxsPSIjRkYzNjIxIi8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MTIiIGhlaWdodD0iNTQwIiBmaWxsPSIjRjlGN0Y0Ii8+PHBvbHlsaW5lIHBvaW50cz0iNDU2LjAsNTYgNDU2LjAsODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cG9seWxpbmUgcG9pbnRzPSIzNDYuMCwxMzguMCAxNDAuMCwxMzguMCAxNDAuMCwyMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iMTg4LjUxOTk5OTk5OTk5OTk4IiB5PSIxMjguMCIgd2lkdGg9Ijc2IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjIyNi41MTk5OTk5OTk5OTk5OCIgeT0iMTM5LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPu2Pie2WieyEoCAy6rCcPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjE0MC4wLDMyNCAxNDAuMCwzNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iMTI4LjAiIHk9IjMzMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjE0MC4wIiB5PSIzNDEiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyYiDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIyMTAuMCwyNzYuMCAyNjAuMCwyNzYuMCAyNjAuMCw0OTAuMCAyNDQuMCw0OTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSIyMzYuMCIgeT0iMjQ4LjAiIHdpZHRoPSI0OCIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiNGOUY3RjQiLz48dGV4dCB4PSIyNTguMCIgeT0iMjU5LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyVhOuLiOyYpDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI0NTYuMCwxODguMCA0NTYuMCwyMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iNDY0LjAiIHk9IjE5OC4wIiB3aWR0aD0iNDgiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iNDg4LjAiIHk9IjIwOS4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7ri6TqsIHtmJU8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNDU2LjAsMzI0IDQ1Ni4wLDM1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSI0NDQuMCIgeT0iMzMwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iNDU2LjAiIHk9IjM0MSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7JiIPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjUzMi4wLDI3Ni4wIDYxMi4wLDI3Ni4wIDYxMi4wLDQ5MC4wIDU5Ni4wLDQ5MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjU4OC4wIiB5PSIyNDguMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjYxMC4wIiB5PSIyNTkuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7JWE64uI7JikPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjU2Ni4wLDEzOC4wIDc3Mi4wLDEzOC4wIDc3Mi4wLDIyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSI2NDEuNDgiIHk9IjEyOC4wIiB3aWR0aD0iODgiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iNjg1LjQ4IiB5PSIxMzkuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7IK86rCB7ZiVIMK3IOuzhDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI3NzIuMCwyOTYgNzcyLjAsMzI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjM3Ni4wIiB5PSIxNiIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI0MCIgcng9IjIwIiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iMzc2LjAiIHk9IjE2IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjQwIiByeD0iMjAiIGZpbGw9IiNFRUVERTkiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0NTYuMCIgeT0iMzYuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+6rCB64+EIOusuOygnDwvdGV4dD48cG9seWdvbiBwb2ludHM9IjQ1Ni4wLDg4LjAgNTY2LjAsMTM4LjAgNDU2LjAsMTg4LjAgMzQ2LjAsMTM4LjAiIGZpbGw9IiNGOUY3RjQiLz48cG9seWdvbiBwb2ludHM9IjQ1Ni4wLDg4LjAgNTY2LjAsMTM4LjAgNDU2LjAsMTg4LjAgMzQ2LjAsMTM4LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0NTYuMCIgeT0iMTI3LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuq3uOumvOyXkDwvdGV4dD48dGV4dCB4PSI0NTYuMCIgeT0iMTQ5LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuustOyXh+ydtCDsnojrgpg/PC90ZXh0Pjxwb2x5Z29uIHBvaW50cz0iMTQwLjAsMjI4LjAgMjEwLjAsMjc2LjAgMTQwLjAsMzI0LjAgNzAuMCwyNzYuMCIgZmlsbD0iI0Y5RjdGNCIvPjxwb2x5Z29uIHBvaW50cz0iMTQwLjAsMjI4LjAgMjEwLjAsMjc2LjAgMTQwLjAsMzI0LjAgNzAuMCwyNzYuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjE0MC4wIiB5PSIyNjUuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7ISg7J20PC90ZXh0Pjx0ZXh0IHg9IjE0MC4wIiB5PSIyODcuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+6rq+7JiA64KYPzwvdGV4dD48cmVjdCB4PSI0NC4wIiB5PSIzNTYiIHdpZHRoPSIxOTIiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iNDQuMCIgeT0iMzU2IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0ZBRUNFQiIgc3Ryb2tlPSIjRkYzNjIxIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjE0MC4wIiB5PSIzNzguMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+6rq+7J24IOygkOuniOuLpCDrs7TsobDshKA8L3RleHQ+PHRleHQgeD0iMTQwLjAiIHk9IjQwMi4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7snIQg7JeH6rCBICsg7JWE656YIOyXh+qwgTwvdGV4dD48cmVjdCB4PSIzNi4wIiB5PSI0NTYiIHdpZHRoPSIyMDgiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iMzYuMCIgeT0iNDU2IiB3aWR0aD0iMjA4IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjE0MC4wIiB5PSI0NzguMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+64+Z7JyE6rCBIMK3IOyXh+qwgSA9IOqwmeuLpDwvdGV4dD48dGV4dCB4PSIxNDAuMCIgeT0iNTAyLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuuPmey4oeuCtOqwgeydmCDtlakgPSAxODDCsDwvdGV4dD48cG9seWdvbiBwb2ludHM9IjQ1Ni4wLDIyOC4wIDUzMi4wLDI3Ni4wIDQ1Ni4wLDMyNC4wIDM4MC4wLDI3Ni4wIiBmaWxsPSIjRjlGN0Y0Ii8+PHBvbHlnb24gcG9pbnRzPSI0NTYuMCwyMjguMCA1MzIuMCwyNzYuMCA0NTYuMCwzMjQuMCAzODAuMCwyNzYuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQ1Ni4wIiB5PSIyNjUuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7KCV64uk6rCB7ZiVPC90ZXh0Pjx0ZXh0IHg9IjQ1Ni4wIiB5PSIyODcuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7J246rCAPzwvdGV4dD48cmVjdCB4PSIzMzQuMCIgeT0iMzU2IiB3aWR0aD0iMjQ0IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjMzNC4wIiB5PSIzNTYiIHdpZHRoPSIyNDQiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDU2LjAiIHk9IjM3OC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7tlZwg7Jm46rCBID0gMzYwwrAgw7cgbiDrqLzsoIA8L3RleHQ+PHRleHQgeD0iNDU2LjAiIHk9IjQwMi4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7tlZwg64K06rCBID0gMTgwwrAg4oiSIOyZuOqwgTwvdGV4dD48cmVjdCB4PSIzMTYuMCIgeT0iNDU2IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjMxNi4wIiB5PSI0NTYiIHdpZHRoPSIyODAiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDU2LjAiIHk9IjQ3OC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rgrTqsIHsnZgg7ZWpID0gMTgwwrAgw5cgKG4g4oiSIDIpPC90ZXh0Pjx0ZXh0IHg9IjQ1Ni4wIiB5PSI1MDIuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+64yA6rCB7ISgID0gbihuIOKIkiAzKSDDtyAyPC90ZXh0PjxyZWN0IHg9IjY4NC4wIiB5PSIyMjgiIHdpZHRoPSIxNzYiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iNjg0LjAiIHk9IjIyOCIgd2lkdGg9IjE3NiIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI3NzIuMCIgeT0iMjUwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyCvOqwge2YlSDtlZwg7Jm46rCBPC90ZXh0Pjx0ZXh0IHg9Ijc3Mi4wIiB5PSIyNzQuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+PSDrqLwg65GQIOuCtOqwgeydmCDtlak8L3RleHQ+PHJlY3QgeD0iNjcyLjAiIHk9IjMyOCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSI2NzIuMCIgeT0iMzI4IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9Ijc3Mi4wIiB5PSIzNTAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7Jik6rCB67OEIOq8reynk+ygkCDqsIE8L3RleHQ+PHRleHQgeD0iNzcyLjAiIHk9IjM3NC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7ri6TshK8g6rCc7J2YIO2VqSA9IDE4MMKwPC90ZXh0Pjwvc3ZnPg=="></span></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">공식</th>
+<th style="text-align: left;">언제 쓰나</th>
+<th style="text-align: left;">이런 문제 (예시 → 답)</th>
+<th style="text-align: left;">함정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">평각 180° · 비례배분</td>
+<td style="text-align: left;">한 직선 위에서 각을 나눌 때</td>
+<td style="text-align: left;">두 각의 비가 4 : 5 → 큰 각 = 180° × 5 ÷ 9 = <strong>100°</strong></td>
+<td style="text-align: left;">작은 각을 답으로 씀</td>
+</tr>
+<tr>
+<td style="text-align: left;">맞꼭지각은 같다</td>
+<td style="text-align: left;">두 직선이 X자로 만날 때</td>
+<td style="text-align: left;">(2x + 10)° = (4x − 30)° → x = 20 → 각 <strong>50°</strong></td>
+<td style="text-align: left;">x에서 멈춤</td>
+</tr>
+<tr>
+<td style="text-align: left;">동위각 = 엇각 · 동측내각 합 180°</td>
+<td style="text-align: left;">평행선을 한 직선이 지날 때</td>
+<td style="text-align: left;">한 각이 115°일 때 동측내각 = <strong>65°</strong></td>
+<td style="text-align: left;">같다 / 합 180° 혼동</td>
+</tr>
+<tr>
+<td style="text-align: left;">꺾인 평행선</td>
+<td style="text-align: left;">평행선 사이에서 선이 꺾일 때</td>
+<td style="text-align: left;">위 30°, 아래 45° → 꺾인 각 <strong>75°</strong> / 2번 꺾임: 위 25°, 아래 35°, ∠Q = 75° → ∠P = 25° + 40° = <strong>65°</strong></td>
+<td style="text-align: left;">보조선 없이 암산</td>
+</tr>
+<tr>
+<td style="text-align: left;">삼각형의 외각</td>
+<td style="text-align: left;">삼각형 한 변을 늘인 바깥 각</td>
+<td style="text-align: left;">두 내각 50°, 60° → 외각 <strong>110°</strong></td>
+<td style="text-align: left;">이웃한 내각 더함</td>
+</tr>
+<tr>
+<td style="text-align: left;">내각의 합 180°(n − 2)</td>
+<td style="text-align: left;">n각형의 모든 내각</td>
+<td style="text-align: left;">칠각형 → 180° × 5 = <strong>900°</strong></td>
+<td style="text-align: left;">n − 2를 n으로 씀</td>
+</tr>
+<tr>
+<td style="text-align: left;">외각의 합 360°</td>
+<td style="text-align: left;">어떤 다각형이든 외각 전체</td>
+<td style="text-align: left;">십각형의 외각의 합 = <strong>360°</strong></td>
+<td style="text-align: left;">n에 따라 변한다고 착각</td>
+</tr>
+<tr>
+<td style="text-align: left;">대각선 n(n − 3) ÷ 2</td>
+<td style="text-align: left;">대각선의 총 개수</td>
+<td style="text-align: left;">육각형 → 6 × 3 ÷ 2 = <strong>9개</strong></td>
+<td style="text-align: left;">÷2 누락</td>
+</tr>
+<tr>
+<td style="text-align: left;">정다각형: 외각 먼저</td>
+<td style="text-align: left;">정n각형의 한 각, 또는 각에서 n 찾기</td>
+<td style="text-align: left;">정육각형 한 내각 = 180° − 60° = <strong>120°</strong> / 한 외각 24° → <strong>정십오각형</strong></td>
+<td style="text-align: left;">내각부터 구하다 계산 실수</td>
+</tr>
+<tr>
+<td style="text-align: left;">오각별 180°</td>
+<td style="text-align: left;">별 모양 꼭짓점의 각</td>
+<td style="text-align: left;">네 각이 25°, 35°, 40°, 50° → 남은 각 <strong>30°</strong></td>
+<td style="text-align: left;">540°로 계산</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-2-π-가족-30점-지름이면-반지름부터-π는-문자처럼">2-2. π 가족 (30점) — 지름이면 반지름부터, π는 문자처럼</h3>
+<p><span class="fig"><img class="anim" alt="원과 입체 문제 공식 고르기 흐름도" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MTYgNTQwIiB3aWR0aD0iOTE2IiBoZWlnaHQ9IjU0MCI+PHN0eWxlPnRleHR7Zm9udC1mYW1pbHk6J0RNIFNhbnMnLCdBcHBsZSBTRCBHb3RoaWMgTmVvJywnTWFsZ3VuIEdvdGhpYycsc2Fucy1zZXJpZn08L3N0eWxlPjxkZWZzPjxtYXJrZXIgaWQ9ImFyIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iOSIgcmVmWD0iMTEiIHJlZlk9IjQuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMiA0LjUsIDAgOSIgZmlsbD0iIzVBNkY3NyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImFhIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iOSIgcmVmWD0iMTEiIHJlZlk9IjQuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMiA0LjUsIDAgOSIgZmlsbD0iI0ZGMzYyMSIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB3aWR0aD0iOTE2IiBoZWlnaHQ9IjU0MCIgZmlsbD0iI0Y5RjdGNCIvPjxwb2x5bGluZSBwb2ludHM9IjQ1OC4wLDU2IDQ1OC4wLDg4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHBvbHlsaW5lIHBvaW50cz0iMzI0LjAsMTM4LjAgMTQ4LjAsMTM4LjAgMTQ4LjAsMjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjE5Ny45MjAwMDAwMDAwMDAwMiIgeT0iMTI4LjAiIHdpZHRoPSI0OCIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiNGOUY3RjQiLz48dGV4dCB4PSIyMjEuOTIwMDAwMDAwMDAwMDIiIHk9IjEzOS4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rtoDssYTqvLQ8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMTQ4LjAsMzI0IDE0OC4wLDM1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSIxMzYuMCIgeT0iMzMwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iMTQ4LjAiIHk9IjM0MSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7JiIPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjIyNC4wLDI3Ni4wIDI2Ni4wLDI3Ni4wIDI2Ni4wLDQ5MC4wIDI0NC4wLDQ5MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjI0Mi4wIiB5PSIyNDguMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjI2NC4wIiB5PSIyNTkuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7JWE64uI7JikPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjQ1OC4wLDE4OC4wIDQ1OC4wLDIyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSI0NjYuMCIgeT0iMTk4LjAiIHdpZHRoPSI3NiIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiNGOUY3RjQiLz48dGV4dCB4PSI1MDQuMCIgeT0iMjA5LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuq4sOuRpSDCtyDrv5Q8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNDU4LjAsMzI0IDQ1OC4wLDM1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSI0MzQuMCIgeT0iMzMwIiB3aWR0aD0iNDgiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iNDU4LjAiIHk9IjM0MSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+6rKJ64ST7J20PC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjUyOC4wLDI3Ni4wIDYwMC4wLDI3Ni4wIDYwMC4wLDQ5MC4wIDU3NC4wLDQ5MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjU3Ni4wIiB5PSIyNDguMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjU5OC4wIiB5PSIyNTkuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+67aA7ZS8PC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjU5Mi4wLDEzOC4wIDc2OC4wLDEzOC4wIDc2OC4wLDIyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSI2NTYuMDgiIHk9IjEyOC4wIiB3aWR0aD0iNzYiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iNjk0LjA4IiB5PSIxMzkuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+6rWsIMK3IOuwmOq1rDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI3NjguMCwyOTYgNzY4LjAsMzI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjM3OC4wIiB5PSIxNiIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI0MCIgcng9IjIwIiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iMzc4LjAiIHk9IjE2IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjQwIiByeD0iMjAiIGZpbGw9IiNFRUVERTkiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0NTguMCIgeT0iMzYuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7JuQIMK3IOyeheyytCDrrLjsoJw8L3RleHQ+PHBvbHlnb24gcG9pbnRzPSI0NTguMCw4OC4wIDU5Mi4wLDEzOC4wIDQ1OC4wLDE4OC4wIDMyNC4wLDEzOC4wIiBmaWxsPSIjRjlGN0Y0Ii8+PHBvbHlnb24gcG9pbnRzPSI0NTguMCw4OC4wIDU5Mi4wLDEzOC4wIDQ1OC4wLDE4OC4wIDMyNC4wLDEzOC4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDU4LjAiIHk9IjEyNy4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7sp4DrpoTsnbTrqbQgcuu2gO2EsCE8L3RleHQ+PHRleHQgeD0iNDU4LjAiIHk9IjE0OS4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7slrTrlqQg64+E7ZiVPzwvdGV4dD48cG9seWdvbiBwb2ludHM9IjE0OC4wLDIyOC4wIDIyNC4wLDI3Ni4wIDE0OC4wLDMyNC4wIDcyLjAsMjc2LjAiIGZpbGw9IiNGOUY3RjQiLz48cG9seWdvbiBwb2ludHM9IjE0OC4wLDIyOC4wIDIyNC4wLDI3Ni4wIDE0OC4wLDMyNC4wIDcyLjAsMjc2LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIxNDguMCIgeT0iMjY1LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuykkeyLrOqwgeydtDwvdGV4dD48dGV4dCB4PSIxNDguMCIgeT0iMjg3LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyeiOuCmD88L3RleHQ+PHJlY3QgeD0iNDYuMCIgeT0iMzU2IiB3aWR0aD0iMjA0IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjQ2LjAiIHk9IjM1NiIgd2lkdGg9IjIwNCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIxNDguMCIgeT0iMzc4LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuuEk+ydtCA9IM+AcsKyIMOXIHgvMzYwPC90ZXh0Pjx0ZXh0IHg9IjE0OC4wIiB5PSI0MDIuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7Zi4ID0gMs+AciDDlyB4LzM2MDwvdGV4dD48cmVjdCB4PSI1Mi4wIiB5PSI0NTYiIHdpZHRoPSIxOTIiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iNTIuMCIgeT0iNDU2IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjE0OC4wIiB5PSI0NzguMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+64ST7J20ID0gwr0gw5cgciDDlyBsPC90ZXh0Pjx0ZXh0IHg9IjE0OC4wIiB5PSI1MDIuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+65GY66CIID0gbCArIDJyPC90ZXh0Pjxwb2x5Z29uIHBvaW50cz0iNDU4LjAsMjI4LjAgNTI4LjAsMjc2LjAgNDU4LjAsMzI0LjAgMzg4LjAsMjc2LjAiIGZpbGw9IiNGOUY3RjQiLz48cG9seWdvbiBwb2ludHM9IjQ1OC4wLDIyOC4wIDUyOC4wLDI3Ni4wIDQ1OC4wLDMyNC4wIDM4OC4wLDI3Ni4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDU4LjAiIHk9IjI2NS4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7qsonrhJPsnbQ/PC90ZXh0Pjx0ZXh0IHg9IjQ1OC4wIiB5PSIyODcuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+67aA7ZS8PzwvdGV4dD48cmVjdCB4PSIzMzIuMCIgeT0iMzU2IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjMzMi4wIiB5PSIzNTYiIHdpZHRoPSIyNTIiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDU4LjAiIHk9IjM3OC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7quLDrkaU6IOuwkeuEk+ydtCDDlyAyICsg7JiG64ST7J20PC90ZXh0Pjx0ZXh0IHg9IjQ1OC4wIiB5PSI0MDIuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7JuQ67+UOiDPgHLCsiArIM+Acmw8L3RleHQ+PHJlY3QgeD0iMzQyLjAiIHk9IjQ1NiIgd2lkdGg9IjIzMiIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIzNDIuMCIgeT0iNDU2IiB3aWR0aD0iMjMyIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0ZBRUNFQiIgc3Ryb2tlPSIjRkYzNjIxIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQ1OC4wIiB5PSI0NzguMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+6riw65GlOiDrsJHrhJPsnbQgw5cg64aS7J20PC90ZXh0Pjx0ZXh0IHg9IjQ1OC4wIiB5PSI1MDIuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+67+UOiDihZMgw5cg67CR64ST7J20IMOXIOuGkuydtDwvdGV4dD48cmVjdCB4PSI2NjguMCIgeT0iMjI4IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjY2OC4wIiB5PSIyMjgiIHdpZHRoPSIyMDAiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNzY4LjAiIHk9IjI1MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7qtaw6IDTPgHLCsiDCtyA0LzPPgHLCszwvdGV4dD48dGV4dCB4PSI3NjguMCIgeT0iMjc0LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuuwmOq1rDogM8+AcsKyIMK3IOKFlM+AcsKzPC90ZXh0PjxyZWN0IHg9IjYzNi4wIiB5PSIzMjgiIHdpZHRoPSIyNjQiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iNjM2LjAiIHk9IjMyOCIgd2lkdGg9IjI2NCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI3NjguMCIgeT0iMzUwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuu2meyduCDsnoXssrQ6IOqwgOugpOynhCDrqbQg67m86riwPC90ZXh0Pjx0ZXh0IHg9Ijc2OC4wIiB5PSIzNzQuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7JuQ67+U64yAOiDtgbAg7JuQ67+UIOKIkiDsnpHsnYAg7JuQ67+UPC90ZXh0Pjwvc3ZnPg=="><img class="still" alt="원과 입체 문제 공식 고르기 흐름도" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MTYgNTQwIiB3aWR0aD0iOTE2IiBoZWlnaHQ9IjU0MCI+PHN0eWxlPi5vdntvcGFjaXR5OjEhaW1wb3J0YW50O2FuaW1hdGlvbjpub25lIWltcG9ydGFudH0ub3YgKnthbmltYXRpb246bm9uZSFpbXBvcnRhbnQ7c3Ryb2tlLWRhc2hvZmZzZXQ6MCFpbXBvcnRhbnR9dGV4dHtmb250LWZhbWlseTonRE0gU2FucycsJ0FwcGxlIFNEIEdvdGhpYyBOZW8nLCdNYWxndW4gR290aGljJyxzYW5zLXNlcmlmfTwvc3R5bGU+PGRlZnM+PG1hcmtlciBpZD0iYXIiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSIxMSIgcmVmWT0iNC41IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBvbHlnb24gcG9pbnRzPSIwIDAsIDEyIDQuNSwgMCA5IiBmaWxsPSIjNUE2Rjc3Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYWEiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSIxMSIgcmVmWT0iNC41IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBvbHlnb24gcG9pbnRzPSIwIDAsIDEyIDQuNSwgMCA5IiBmaWxsPSIjRkYzNjIxIi8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI5MTYiIGhlaWdodD0iNTQwIiBmaWxsPSIjRjlGN0Y0Ii8+PHBvbHlsaW5lIHBvaW50cz0iNDU4LjAsNTYgNDU4LjAsODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cG9seWxpbmUgcG9pbnRzPSIzMjQuMCwxMzguMCAxNDguMCwxMzguMCAxNDguMCwyMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iMTk3LjkyMDAwMDAwMDAwMDAyIiB5PSIxMjguMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjIyMS45MjAwMDAwMDAwMDAwMiIgeT0iMTM5LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuu2gOyxhOq8tDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIxNDguMCwzMjQgMTQ4LjAsMzU2IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjEzNi4wIiB5PSIzMzAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiNGOUY3RjQiLz48dGV4dCB4PSIxNDguMCIgeT0iMzQxIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7smIg8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMjI0LjAsMjc2LjAgMjY2LjAsMjc2LjAgMjY2LjAsNDkwLjAgMjQ0LjAsNDkwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iMjQyLjAiIHk9IjI0OC4wIiB3aWR0aD0iNDgiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iMjY0LjAiIHk9IjI1OS4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7slYTri4jsmKQ8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNDU4LjAsMTg4LjAgNDU4LjAsMjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjQ2Ni4wIiB5PSIxOTguMCIgd2lkdGg9Ijc2IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjUwNC4wIiB5PSIyMDkuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+6riw65GlIMK3IOu/lDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI0NTguMCwzMjQgNDU4LjAsMzU2IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjQzNC4wIiB5PSIzMzAiIHdpZHRoPSI0OCIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiNGOUY3RjQiLz48dGV4dCB4PSI0NTguMCIgeT0iMzQxIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7qsonrhJPsnbQ8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNTI4LjAsMjc2LjAgNjAwLjAsMjc2LjAgNjAwLjAsNDkwLjAgNTc0LjAsNDkwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iNTc2LjAiIHk9IjI0OC4wIiB3aWR0aD0iNDgiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iNTk4LjAiIHk9IjI1OS4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rtoDtlLw8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNTkyLjAsMTM4LjAgNzY4LjAsMTM4LjAgNzY4LjAsMjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjY1Ni4wOCIgeT0iMTI4LjAiIHdpZHRoPSI3NiIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiNGOUY3RjQiLz48dGV4dCB4PSI2OTQuMDgiIHk9IjEzOS4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7qtawgwrcg67CY6rWsPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9Ijc2OC4wLDI5NiA3NjguMCwzMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iMzc4LjAiIHk9IjE2IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjQwIiByeD0iMjAiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIzNzguMCIgeT0iMTYiIHdpZHRoPSIxNjAiIGhlaWdodD0iNDAiIHJ4PSIyMCIgZmlsbD0iI0VFRURFOSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQ1OC4wIiB5PSIzNi4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7sm5Agwrcg7J6F7LK0IOusuOygnDwvdGV4dD48cG9seWdvbiBwb2ludHM9IjQ1OC4wLDg4LjAgNTkyLjAsMTM4LjAgNDU4LjAsMTg4LjAgMzI0LjAsMTM4LjAiIGZpbGw9IiNGOUY3RjQiLz48cG9seWdvbiBwb2ludHM9IjQ1OC4wLDg4LjAgNTkyLjAsMTM4LjAgNDU4LjAsMTg4LjAgMzI0LjAsMTM4LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0NTguMCIgeT0iMTI3LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyngOumhOydtOuptCBy67aA7YSwITwvdGV4dD48dGV4dCB4PSI0NTguMCIgeT0iMTQ5LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyWtOuWpCDrj4TtmJU/PC90ZXh0Pjxwb2x5Z29uIHBvaW50cz0iMTQ4LjAsMjI4LjAgMjI0LjAsMjc2LjAgMTQ4LjAsMzI0LjAgNzIuMCwyNzYuMCIgZmlsbD0iI0Y5RjdGNCIvPjxwb2x5Z29uIHBvaW50cz0iMTQ4LjAsMjI4LjAgMjI0LjAsMjc2LjAgMTQ4LjAsMzI0LjAgNzIuMCwyNzYuMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjE0OC4wIiB5PSIyNjUuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7KSR7Ius6rCB7J20PC90ZXh0Pjx0ZXh0IHg9IjE0OC4wIiB5PSIyODcuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7J6I64KYPzwvdGV4dD48cmVjdCB4PSI0Ni4wIiB5PSIzNTYiIHdpZHRoPSIyMDQiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iNDYuMCIgeT0iMzU2IiB3aWR0aD0iMjA0IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjE0OC4wIiB5PSIzNzguMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+64ST7J20ID0gz4BywrIgw5cgeC8zNjA8L3RleHQ+PHRleHQgeD0iMTQ4LjAiIHk9IjQwMi4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7tmLggPSAyz4ByIMOXIHgvMzYwPC90ZXh0PjxyZWN0IHg9IjUyLjAiIHk9IjQ1NiIgd2lkdGg9IjE5MiIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSI1Mi4wIiB5PSI0NTYiIHdpZHRoPSIxOTIiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iMTQ4LjAiIHk9IjQ3OC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rhJPsnbQgPSDCvSDDlyByIMOXIGw8L3RleHQ+PHRleHQgeD0iMTQ4LjAiIHk9IjUwMi4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rkZjroIggPSBsICsgMnI8L3RleHQ+PHBvbHlnb24gcG9pbnRzPSI0NTguMCwyMjguMCA1MjguMCwyNzYuMCA0NTguMCwzMjQuMCAzODguMCwyNzYuMCIgZmlsbD0iI0Y5RjdGNCIvPjxwb2x5Z29uIHBvaW50cz0iNDU4LjAsMjI4LjAgNTI4LjAsMjc2LjAgNDU4LjAsMzI0LjAgMzg4LjAsMjc2LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0NTguMCIgeT0iMjY1LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuqyieuEk+ydtD88L3RleHQ+PHRleHQgeD0iNDU4LjAiIHk9IjI4Ny4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rtoDtlLw/PC90ZXh0PjxyZWN0IHg9IjMzMi4wIiB5PSIzNTYiIHdpZHRoPSIyNTIiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iMzMyLjAiIHk9IjM1NiIgd2lkdGg9IjI1MiIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0NTguMCIgeT0iMzc4LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuq4sOuRpTog67CR64ST7J20IMOXIDIgKyDsmIbrhJPsnbQ8L3RleHQ+PHRleHQgeD0iNDU4LjAiIHk9IjQwMi4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7sm5Drv5Q6IM+AcsKyICsgz4BybDwvdGV4dD48cmVjdCB4PSIzNDIuMCIgeT0iNDU2IiB3aWR0aD0iMjMyIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjM0Mi4wIiB5PSI0NTYiIHdpZHRoPSIyMzIiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRkFFQ0VCIiBzdHJva2U9IiNGRjM2MjEiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDU4LjAiIHk9IjQ3OC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7quLDrkaU6IOuwkeuEk+ydtCDDlyDrhpLsnbQ8L3RleHQ+PHRleHQgeD0iNDU4LjAiIHk9IjUwMi4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rv5Q6IOKFkyDDlyDrsJHrhJPsnbQgw5cg64aS7J20PC90ZXh0PjxyZWN0IHg9IjY2OC4wIiB5PSIyMjgiIHdpZHRoPSIyMDAiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iNjY4LjAiIHk9IjIyOCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI3NjguMCIgeT0iMjUwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuq1rDogNM+AcsKyIMK3IDQvM8+AcsKzPC90ZXh0Pjx0ZXh0IHg9Ijc2OC4wIiB5PSIyNzQuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+67CY6rWsOiAzz4BywrIgwrcg4oWUz4BywrM8L3RleHQ+PHJlY3QgeD0iNjM2LjAiIHk9IjMyOCIgd2lkdGg9IjI2NCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSI2MzYuMCIgeT0iMzI4IiB3aWR0aD0iMjY0IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9Ijc2OC4wIiB5PSIzNTAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+67aZ7J24IOyeheyytDog6rCA66Ck7KeEIOuptCDrubzquLA8L3RleHQ+PHRleHQgeD0iNzY4LjAiIHk9IjM3NC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7sm5Drv5TrjIA6IO2BsCDsm5Drv5Qg4oiSIOyekeydgCDsm5Drv5Q8L3RleHQ+PC9zdmc+"></span></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">공식</th>
+<th style="text-align: left;">언제 쓰나</th>
+<th style="text-align: left;">이런 문제 (예시 → 답)</th>
+<th style="text-align: left;">함정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">원 2πr · πr²</td>
+<td style="text-align: left;">원의 둘레, 넓이</td>
+<td style="text-align: left;">지름 10 → 둘레 <strong>10π</strong>, 넓이 <strong>25π</strong></td>
+<td style="text-align: left;">지름을 r에 넣음</td>
+</tr>
+<tr>
+<td style="text-align: left;">부채꼴 (중심각 있음)</td>
+<td style="text-align: left;">중심각이 주어질 때</td>
+<td style="text-align: left;">r 6, 60° → 호 <strong>2π</strong>, 넓이 <strong>6π</strong></td>
+<td style="text-align: left;">x ÷ 360 약분 실수</td>
+</tr>
+<tr>
+<td style="text-align: left;">부채꼴 S = ½rl</td>
+<td style="text-align: left;">중심각 없이 호의 길이가 있을 때</td>
+<td style="text-align: left;">r 8, 호 3π → 넓이 <strong>12π</strong></td>
+<td style="text-align: left;">지름을 그대로 넣음</td>
+</tr>
+<tr>
+<td style="text-align: left;">부채꼴 둘레 l + 2r</td>
+<td style="text-align: left;">"둘레"를 물을 때</td>
+<td style="text-align: left;">r 6, 60° → <strong>(2π + 12)</strong></td>
+<td style="text-align: left;">호만 씀</td>
+</tr>
+<tr>
+<td style="text-align: left;">중심각 정비례</td>
+<td style="text-align: left;">같은 원에서 중심각만 바뀔 때</td>
+<td style="text-align: left;">30°에 호 2 cm → 90°는 <strong>6 cm</strong></td>
+<td style="text-align: left;">현도 비례한다고 착각</td>
+</tr>
+<tr>
+<td style="text-align: left;">색칠한 넓이</td>
+<td style="text-align: left;">모양이 복잡할 때</td>
+<td style="text-align: left;">한 변 6 정사각형 − 내접원 → <strong>(36 − 9π)</strong></td>
+<td style="text-align: left;">36 − 9π를 더 계산</td>
+</tr>
+<tr>
+<td style="text-align: left;">원기둥</td>
+<td style="text-align: left;">기둥 모양 캔</td>
+<td style="text-align: left;">r 2, h 5 → 겉넓이 8π + 20π = <strong>28π</strong>, 부피 <strong>20π</strong></td>
+<td style="text-align: left;">밑면 1개만 더함</td>
+</tr>
+<tr>
+<td style="text-align: left;">원뿔 겉넓이 πr² + πrl</td>
+<td style="text-align: left;">고깔 모양</td>
+<td style="text-align: left;">r 3, 모선 5 → 9π + 15π = <strong>24π</strong></td>
+<td style="text-align: left;">모선 대신 높이</td>
+</tr>
+<tr>
+<td style="text-align: left;">뿔의 부피 ⅓</td>
+<td style="text-align: left;">뾰족한 입체</td>
+<td style="text-align: left;">r 3, 높이 4 → ⅓ × 9π × 4 = <strong>12π</strong></td>
+<td style="text-align: left;">⅓ 누락</td>
+</tr>
+<tr>
+<td style="text-align: left;">원뿔 전개도 중심각</td>
+<td style="text-align: left;">옆면 부채꼴의 각</td>
+<td style="text-align: left;">r 3, 모선 9 → 360° × 3 ÷ 9 = <strong>120°</strong></td>
+<td style="text-align: left;">분자 · 분모 바꿈</td>
+</tr>
+<tr>
+<td style="text-align: left;">구 4πr² · [4/3]πr³</td>
+<td style="text-align: left;">공 모양</td>
+<td style="text-align: left;">r 3 → 겉넓이 <strong>36π cm²</strong>, 부피 <strong>36π cm³</strong> (숫자는 같아도 단위가 다름)</td>
+<td style="text-align: left;">r²와 r³ 혼동</td>
+</tr>
+<tr>
+<td style="text-align: left;">반구 3πr² · [2/3]πr³</td>
+<td style="text-align: left;">반으로 자른 공</td>
+<td style="text-align: left;">r 3 → 겉넓이 <strong>27π</strong>, 부피 <strong>18π</strong></td>
+<td style="text-align: left;">단면 원 누락</td>
+</tr>
+<tr>
+<td style="text-align: left;">붙인 입체</td>
+<td style="text-align: left;">두 입체를 붙였을 때</td>
+<td style="text-align: left;">반구 r 3 + 원뿔(모선 5) → 18π + 15π = <strong>33π</strong></td>
+<td style="text-align: left;">가려진 면을 더함</td>
+</tr>
+<tr>
+<td style="text-align: left;">원뿔대 = 큰 − 작은</td>
+<td style="text-align: left;">꼭대기가 잘린 원뿔</td>
+<td style="text-align: left;">윗면 r 1, 아랫면 r 2, 높이 3 → 8π − π = <strong>7π</strong></td>
+<td style="text-align: left;">작은 원뿔 높이 오류</td>
+</tr>
+<tr>
+<td style="text-align: left;">울타리 끈</td>
+<td style="text-align: left;">창고에 묶인 끈</td>
+<td style="text-align: left;">창고 4 × 2, 끈 6 → 27π + π + 4π = <strong>32π</strong></td>
+<td style="text-align: left;">모퉁이에서 남은 끈</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-3-공간-가족-18점-필통을-들고-확인하기">2-3. 공간 가족 (18점) — 필통을 들고 확인하기</h3>
+<p><span class="fig"><img class="anim" alt="공간 도형 문제 공식 고르기 흐름도" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NTYgNDEyIiB3aWR0aD0iOTU2IiBoZWlnaHQ9IjQxMiI+PHN0eWxlPnRleHR7Zm9udC1mYW1pbHk6J0RNIFNhbnMnLCdBcHBsZSBTRCBHb3RoaWMgTmVvJywnTWFsZ3VuIEdvdGhpYycsc2Fucy1zZXJpZn08L3N0eWxlPjxkZWZzPjxtYXJrZXIgaWQ9ImFyIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iOSIgcmVmWD0iMTEiIHJlZlk9IjQuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMiA0LjUsIDAgOSIgZmlsbD0iIzVBNkY3NyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImFhIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iOSIgcmVmWD0iMTEiIHJlZlk9IjQuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMiA0LjUsIDAgOSIgZmlsbD0iI0ZGMzYyMSIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB3aWR0aD0iOTU2IiBoZWlnaHQ9IjQxMiIgZmlsbD0iI0Y5RjdGNCIvPjxwb2x5bGluZSBwb2ludHM9IjQ3OC4wLDU2IDQ3OC4wLDg4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHBvbHlsaW5lIHBvaW50cz0iNDE2LjAsMTM4LjAgMTYwLjAsMTM4LjAgMTYwLjAsMjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjIwMy41MTk5OTk5OTk5OTk5OCIgeT0iMTI4LjAiIHdpZHRoPSIxMjgiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iMjY3LjUyIiB5PSIxMzkuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+66qo7ISc66asIMK3IOuptOydmCDqtIDqs4Q8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMTYwLjAsMjk2IDE2MC4wLDMyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cG9seWxpbmUgcG9pbnRzPSI0NzguMCwxODguMCA0NzguMCwyMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iNDg2LjAiIHk9IjE5OC4wIiB3aWR0aD0iMTQ4IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjU2MC4wIiB5PSIyMDkuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+66m0IMK3IOuqqOyEnOumrCDCtyDqvK3sp5PsoJA8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNDc4LjAsMjk2IDQ3OC4wLDMyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cG9seWxpbmUgcG9pbnRzPSI1NDAuMCwxMzguMCA3OTYuMCwxMzguMCA3OTYuMCwyMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iNjM4LjQ4IiB5PSIxMjguMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiNGOUY3RjQiLz48dGV4dCB4PSI2ODguNDgiIHk9IjEzOS4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7tmozsoITssrQgwrcg64uo66m0PC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9Ijc5Ni4wLDI5NiA3OTYuMCwzMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iMzk4LjAiIHk9IjE2IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjQwIiByeD0iMjAiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIzOTguMCIgeT0iMTYiIHdpZHRoPSIxNjAiIGhlaWdodD0iNDAiIHJ4PSIyMCIgZmlsbD0iI0VFRURFOSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQ3OC4wIiB5PSIzNi4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7qs7XqsIQg64+E7ZiVIOusuOygnDwvdGV4dD48cG9seWdvbiBwb2ludHM9IjQ3OC4wLDg4LjAgNTQwLjAsMTM4LjAgNDc4LjAsMTg4LjAgNDE2LjAsMTM4LjAiIGZpbGw9IiNGOUY3RjQiLz48cG9seWdvbiBwb2ludHM9IjQ3OC4wLDg4LjAgNTQwLjAsMTM4LjAgNDc4LjAsMTg4LjAgNDE2LjAsMTM4LjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0NzguMCIgeT0iMTI3LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuustOyXh+ydhDwvdGV4dD48dGV4dCB4PSI0NzguMCIgeT0iMTQ5LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuusu+uCmD88L3RleHQ+PHJlY3QgeD0iNDAuMCIgeT0iMjI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjQwLjAiIHk9IjIyOCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIxNjAuMCIgeT0iMjUwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPu2VhO2GtSjsp4HsnKHrqbTssrQp7JeQIOuMgOyehTwvdGV4dD48dGV4dCB4PSIxNjAuMCIgeT0iMjc0LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuuwmOuhgCDtlZjrgpjrqbQgJ+2VreyDgSfsnbQg7JWE64uYPC90ZXh0PjxyZWN0IHg9IjE2LjAiIHk9IjMyOCIgd2lkdGg9IjI4OCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIxNi4wIiB5PSIzMjgiIHdpZHRoPSIyODgiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRkFFQ0VCIiBzdHJva2U9IiNGRjM2MjEiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iMTYwLjAiIHk9IjM1MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7qvKzsnbgg7JyE7LmYID0gMTIg4oiSIDEg4oiSIDQg4oiSIDM8L3RleHQ+PHRleHQgeD0iMTYwLjAiIHk9IjM3NC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj49IO2VreyDgSA06rCcPC90ZXh0PjxyZWN0IHg9IjM1MC4wIiB5PSIyMjgiIHdpZHRoPSIyNTYiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iMzUwLjAiIHk9IjIyOCIgd2lkdGg9IjI1NiIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0NzguMCIgeT0iMjUwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuq4sOuRpSDCtyDrv5TrjIA6IG4rMiwgM24sIDJuPC90ZXh0Pjx0ZXh0IHg9IjQ3OC4wIiB5PSIyNzQuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+67+UOiBuKzEsIDJuLCBuKzE8L3RleHQ+PHJlY3QgeD0iMzM2LjAiIHk9IjMyOCIgd2lkdGg9IjI4NCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIzMzYuMCIgeT0iMzI4IiB3aWR0aD0iMjg0IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQ3OC4wIiB5PSIzNTAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7KCV64uk66m07LK0IDXqsIDsp4A8L3RleHQ+PHRleHQgeD0iNDc4LjAiIHk9IjM3NC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7sgqwgwrcg7JyhIMK3IO2MlCDCtyDsi63snbQgwrcg7J207IutPC90ZXh0PjxyZWN0IHg9IjY4MC4wIiB5PSIyMjgiIHdpZHRoPSIyMzIiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iNjgwLjAiIHk9IjIyOCIgd2lkdGg9IjIzMiIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI3OTYuMCIgeT0iMjUwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuy2leydhCDtj6ztlajtlZwg64uo66m0PC90ZXh0Pjx0ZXh0IHg9Ijc5Ni4wIiB5PSIyNzQuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+PSDsm5Drnpgg64+E7ZiVIMOXIDIgKOuMgOy5rSk8L3RleHQ+PHJlY3QgeD0iNjk4LjAiIHk9IjMyOCIgd2lkdGg9IjE5NiIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSI2OTguMCIgeT0iMzI4IiB3aWR0aD0iMTk2IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9Ijc5Ni4wIiB5PSIzNTAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7LaV7JeQIOyImOyngeyduCDri6jrqbQ8L3RleHQ+PHRleHQgeD0iNzk2LjAiIHk9IjM3NC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj49IOybkCAo67mIIOqzs+ydgCDqs6DrpqwpPC90ZXh0Pjwvc3ZnPg=="><img class="still" alt="공간 도형 문제 공식 고르기 흐름도" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NTYgNDEyIiB3aWR0aD0iOTU2IiBoZWlnaHQ9IjQxMiI+PHN0eWxlPi5vdntvcGFjaXR5OjEhaW1wb3J0YW50O2FuaW1hdGlvbjpub25lIWltcG9ydGFudH0ub3YgKnthbmltYXRpb246bm9uZSFpbXBvcnRhbnQ7c3Ryb2tlLWRhc2hvZmZzZXQ6MCFpbXBvcnRhbnR9dGV4dHtmb250LWZhbWlseTonRE0gU2FucycsJ0FwcGxlIFNEIEdvdGhpYyBOZW8nLCdNYWxndW4gR290aGljJyxzYW5zLXNlcmlmfTwvc3R5bGU+PGRlZnM+PG1hcmtlciBpZD0iYXIiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSIxMSIgcmVmWT0iNC41IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBvbHlnb24gcG9pbnRzPSIwIDAsIDEyIDQuNSwgMCA5IiBmaWxsPSIjNUE2Rjc3Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYWEiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSIxMSIgcmVmWT0iNC41IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBvbHlnb24gcG9pbnRzPSIwIDAsIDEyIDQuNSwgMCA5IiBmaWxsPSIjRkYzNjIxIi8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI5NTYiIGhlaWdodD0iNDEyIiBmaWxsPSIjRjlGN0Y0Ii8+PHBvbHlsaW5lIHBvaW50cz0iNDc4LjAsNTYgNDc4LjAsODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cG9seWxpbmUgcG9pbnRzPSI0MTYuMCwxMzguMCAxNjAuMCwxMzguMCAxNjAuMCwyMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iMjAzLjUxOTk5OTk5OTk5OTk4IiB5PSIxMjguMCIgd2lkdGg9IjEyOCIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiNGOUY3RjQiLz48dGV4dCB4PSIyNjcuNTIiIHk9IjEzOS4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rqqjshJzrpqwgwrcg66m07J2YIOq0gOqzhDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIxNjAuMCwyOTYgMTYwLjAsMzI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxwb2x5bGluZSBwb2ludHM9IjQ3OC4wLDE4OC4wIDQ3OC4wLDIyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSI0ODYuMCIgeT0iMTk4LjAiIHdpZHRoPSIxNDgiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iNTYwLjAiIHk9IjIwOS4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rqbQgwrcg66qo7ISc66asIMK3IOq8reynk+ygkDwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI0NzguMCwyOTYgNDc4LjAsMzI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxwb2x5bGluZSBwb2ludHM9IjU0MC4wLDEzOC4wIDc5Ni4wLDEzOC4wIDc5Ni4wLDIyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSI2MzguNDgiIHk9IjEyOC4wIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjY4OC40OCIgeT0iMTM5LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPu2ajOyghOyytCDCtyDri6jrqbQ8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNzk2LjAsMjk2IDc5Ni4wLDMyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSIzOTguMCIgeT0iMTYiIHdpZHRoPSIxNjAiIGhlaWdodD0iNDAiIHJ4PSIyMCIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjM5OC4wIiB5PSIxNiIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI0MCIgcng9IjIwIiBmaWxsPSIjRUVFREU5IiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDc4LjAiIHk9IjM2LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuqzteqwhCDrj4TtmJUg66y47KCcPC90ZXh0Pjxwb2x5Z29uIHBvaW50cz0iNDc4LjAsODguMCA1NDAuMCwxMzguMCA0NzguMCwxODguMCA0MTYuMCwxMzguMCIgZmlsbD0iI0Y5RjdGNCIvPjxwb2x5Z29uIHBvaW50cz0iNDc4LjAsODguMCA1NDAuMCwxMzguMCA0NzguMCwxODguMCA0MTYuMCwxMzguMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQ3OC4wIiB5PSIxMjcuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+66y07JeH7J2EPC90ZXh0Pjx0ZXh0IHg9IjQ3OC4wIiB5PSIxNDkuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+66y764KYPzwvdGV4dD48cmVjdCB4PSI0MC4wIiB5PSIyMjgiIHdpZHRoPSIyNDAiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iNDAuMCIgeT0iMjI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjE2MC4wIiB5PSIyNTAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7ZWE7Ya1KOyngeycoeuptOyytCnsl5Ag64yA7J6FPC90ZXh0Pjx0ZXh0IHg9IjE2MC4wIiB5PSIyNzQuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+67CY66GAIO2VmOuCmOuptCAn7ZWt7IOBJ+ydtCDslYTri5g8L3RleHQ+PHJlY3QgeD0iMTYuMCIgeT0iMzI4IiB3aWR0aD0iMjg4IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjE2LjAiIHk9IjMyOCIgd2lkdGg9IjI4OCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGQUVDRUIiIHN0cm9rZT0iI0ZGMzYyMSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIxNjAuMCIgeT0iMzUwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuq8rOyduCDsnITsuZggPSAxMiDiiJIgMSDiiJIgNCDiiJIgMzwvdGV4dD48dGV4dCB4PSIxNjAuMCIgeT0iMzc0LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPj0g7ZWt7IOBIDTqsJw8L3RleHQ+PHJlY3QgeD0iMzUwLjAiIHk9IjIyOCIgd2lkdGg9IjI1NiIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIzNTAuMCIgeT0iMjI4IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQ3OC4wIiB5PSIyNTAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+6riw65GlIMK3IOu/lOuMgDogbisyLCAzbiwgMm48L3RleHQ+PHRleHQgeD0iNDc4LjAiIHk9IjI3NC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rv5Q6IG4rMSwgMm4sIG4rMTwvdGV4dD48cmVjdCB4PSIzMzYuMCIgeT0iMzI4IiB3aWR0aD0iMjg0IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjMzNi4wIiB5PSIzMjgiIHdpZHRoPSIyODQiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDc4LjAiIHk9IjM1MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7soJXri6TrqbTssrQgNeqwgOyngDwvdGV4dD48dGV4dCB4PSI0NzguMCIgeT0iMzc0LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyCrCDCtyDsnKEgwrcg7YyUIMK3IOyLreydtCDCtyDsnbTsi608L3RleHQ+PHJlY3QgeD0iNjgwLjAiIHk9IjIyOCIgd2lkdGg9IjIzMiIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSI2ODAuMCIgeT0iMjI4IiB3aWR0aD0iMjMyIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9Ijc5Ni4wIiB5PSIyNTAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7LaV7J2EIO2PrO2VqO2VnCDri6jrqbQ8L3RleHQ+PHRleHQgeD0iNzk2LjAiIHk9IjI3NC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj49IOybkOuemCDrj4TtmJUgw5cgMiAo64yA7LmtKTwvdGV4dD48cmVjdCB4PSI2OTguMCIgeT0iMzI4IiB3aWR0aD0iMTk2IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjY5OC4wIiB5PSIzMjgiIHdpZHRoPSIxOTYiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNzk2LjAiIHk9IjM1MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7stpXsl5Ag7IiY7KeB7J24IOuLqOuptDwvdGV4dD48dGV4dCB4PSI3OTYuMCIgeT0iMzc0LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPj0g7JuQICjruYgg6rOz7J2AIOqzoOumrCk8L3RleHQ+PC9zdmc+"></span></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">공식</th>
+<th style="text-align: left;">언제 쓰나</th>
+<th style="text-align: left;">이런 문제 (예시 → 답)</th>
+<th style="text-align: left;">함정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">중점 ÷ 2</td>
+<td style="text-align: left;">선분을 반으로 나눌 때</td>
+<td style="text-align: left;">AB = 20, M은 중점, N은 MB의 중점 → AN = 10 + 5 = <strong>15</strong></td>
+<td style="text-align: left;">엉뚱한 선분</td>
+</tr>
+<tr>
+<td style="text-align: left;">꼬인 위치 = 12 − 1 − 4 − 3</td>
+<td style="text-align: left;">직육면체 모서리 관계</td>
+<td style="text-align: left;">어떤 모서리든 꼬인 위치 <strong>4개</strong></td>
+<td style="text-align: left;">만나는 모서리를 덜 뺌</td>
+</tr>
+<tr>
+<td style="text-align: left;">공간 성질 반례</td>
+<td style="text-align: left;">"항상 옳은 것"</td>
+<td style="text-align: left;">"한 직선에 수직인 두 직선은 평행" → 직육면체에서 만나는 반례 → <strong>거짓</strong></td>
+<td style="text-align: left;">평면만 생각</td>
+</tr>
+<tr>
+<td style="text-align: left;">각기둥 · 각뿔대 n + 2, 3n, 2n</td>
+<td style="text-align: left;">기둥 · 뿔대의 개수</td>
+<td style="text-align: left;">오각뿔대 → 면 7, 모서리 15, 꼭짓점 <strong>10</strong></td>
+<td style="text-align: left;">각뿔 공식 사용</td>
+</tr>
+<tr>
+<td style="text-align: left;">각뿔 n + 1, 2n, n + 1</td>
+<td style="text-align: left;">뿔의 개수</td>
+<td style="text-align: left;">육각뿔 → 면 7, 모서리 12, 꼭짓점 <strong>7</strong></td>
+<td style="text-align: left;">각뿔대 공식 사용</td>
+</tr>
+<tr>
+<td style="text-align: left;">정다면체 5가지</td>
+<td style="text-align: left;">정다면체 성질</td>
+<td style="text-align: left;">정팔면체 → 정삼각형, 한 꼭짓점에 <strong>4개</strong></td>
+<td style="text-align: left;">정이십면체(5개)와 혼동</td>
+</tr>
+<tr>
+<td style="text-align: left;">회전체 단면 × 2</td>
+<td style="text-align: left;">회전축을 포함해 자를 때</td>
+<td style="text-align: left;">가로 3, 세로 5 직사각형을 세로축으로 회전 → 단면 6 × 5 = <strong>30</strong></td>
+<td style="text-align: left;">가로를 3으로 씀</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-4-통계-가족-28점-정렬과-역추적-3공식">2-4. 통계 가족 (28점) — 정렬과 역추적 3공식</h3>
+<p><span class="fig"><img class="anim" alt="통계 문제 공식 고르기 흐름도" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjQgNDEyIiB3aWR0aD0iODI0IiBoZWlnaHQ9IjQxMiI+PHN0eWxlPnRleHR7Zm9udC1mYW1pbHk6J0RNIFNhbnMnLCdBcHBsZSBTRCBHb3RoaWMgTmVvJywnTWFsZ3VuIEdvdGhpYycsc2Fucy1zZXJpZn08L3N0eWxlPjxkZWZzPjxtYXJrZXIgaWQ9ImFyIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iOSIgcmVmWD0iMTEiIHJlZlk9IjQuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMiA0LjUsIDAgOSIgZmlsbD0iIzVBNkY3NyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImFhIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iOSIgcmVmWD0iMTEiIHJlZlk9IjQuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMiA0LjUsIDAgOSIgZmlsbD0iI0ZGMzYyMSIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB3aWR0aD0iODI0IiBoZWlnaHQ9IjQxMiIgZmlsbD0iI0Y5RjdGNCIvPjxwb2x5bGluZSBwb2ludHM9IjQxMi4wLDU2IDQxMi4wLDg4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHBvbHlsaW5lIHBvaW50cz0iMzQyLjAsMTM4LjAgMTM2LjAsMTM4LjAgMTM2LjAsMjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjE2NC41MTk5OTk5OTk5OTk5OCIgeT0iMTI4LjAiIHdpZHRoPSIxMTYiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iMjIyLjUxOTk5OTk5OTk5OTk4IiB5PSIxMzkuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7Y+J6regIMK3IOuqqOultOuKlCDqsJI8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iMTM2LjAsMjk2IDEzNi4wLDMyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cG9seWxpbmUgcG9pbnRzPSI0MTIuMCwxODguMCA0MTIuMCwyMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iNDIwLjAiIHk9IjE5OC4wIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjQ3Ni4wIiB5PSIyMDkuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7KSR7JWZ6rCSIMK3IOy1nOu5iOqwkjwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI0MTIuMCwyOTYgNDEyLjAsMzI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxwb2x5bGluZSBwb2ludHM9IjQ4Mi4wLDEzOC4wIDY4OC4wLDEzOC4wIDY4OC4wLDIyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSI1MzMuNDgiIHk9IjEyOC4wIiB3aWR0aD0iMTM2IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI0Y5RjdGNCIvPjx0ZXh0IHg9IjYwMS40OCIgeT0iMTM5LjAiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1QTZGNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuuPhOyImCDCtyDsoITssrQgwrcg67mE7JyoPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjY4OC4wLDI5NiA2ODguMCwzMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iMzMyLjAiIHk9IjE2IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjQwIiByeD0iMjAiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIzMzIuMCIgeT0iMTYiIHdpZHRoPSIxNjAiIGhlaWdodD0iNDAiIHJ4PSIyMCIgZmlsbD0iI0VFRURFOSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQxMi4wIiB5PSIzNi4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7thrXqs4Qg66y47KCcPC90ZXh0Pjxwb2x5Z29uIHBvaW50cz0iNDEyLjAsODguMCA0ODIuMCwxMzguMCA0MTIuMCwxODguMCAzNDIuMCwxMzguMCIgZmlsbD0iI0Y5RjdGNCIvPjxwb2x5Z29uIHBvaW50cz0iNDEyLjAsODguMCA0ODIuMCwxMzguMCA0MTIuMCwxODguMCAzNDIuMCwxMzguMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQxMi4wIiB5PSIxMjcuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+66y07JeH7J2EPC90ZXh0Pjx0ZXh0IHg9IjQxMi4wIiB5PSIxNDkuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+6rWs7ZWY64KYPzwvdGV4dD48cmVjdCB4PSIxOC4wIiB5PSIyMjgiIHdpZHRoPSIyMzYiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iMTguMCIgeT0iMjI4IiB3aWR0aD0iMjM2IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjEzNi4wIiB5PSIyNTAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7LSd7ZWpID0g7Y+J6regIMOXIOqwnOyImDwvdGV4dD48dGV4dCB4PSIxMzYuMCIgeT0iMjc0LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPnggPSDstJ3tlakg4oiSIOyVhOuKlCDqsJLsnZgg7ZWpPC90ZXh0PjxyZWN0IHg9IjIyLjAiIHk9IjMyOCIgd2lkdGg9IjIyOCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIyMi4wIiB5PSIzMjgiIHdpZHRoPSIyMjgiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRkFFQ0VCIiBzdHJva2U9IiNGRjM2MjEiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iMTM2LjAiIHk9IjM1MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj547JeQ7IScIOupiOy2lOyngCDrp5DquLA8L3RleHQ+PHRleHQgeD0iMTM2LjAiIHk9IjM3NC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7spJHslZnqsJLsnYQg66y87Jy866m0IOygleugrOq5jOyngDwvdGV4dD48cmVjdCB4PSIyODguMCIgeT0iMjI4IiB3aWR0aD0iMjQ4IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjI4OC4wIiB5PSIyMjgiIHdpZHRoPSIyNDgiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDEyLjAiIHk9IjI1MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7snpHsnYAg7IiY67aA7YSwIOykhCDshLjsmrDquLA8L3RleHQ+PHRleHQgeD0iNDEyLjAiIHk9IjI3NC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7sp53siJgg6rCcOiDqsIDsmrTrjbAg65GQIOyImCDtj4nqt6A8L3RleHQ+PHJlY3QgeD0iMjk2LjAiIHk9IjMyOCIgd2lkdGg9IjIzMiIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIyOTYuMCIgeT0iMzI4IiB3aWR0aD0iMjMyIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQxMi4wIiB5PSIzNTAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7YqA64qUIOqwkijqt7nri6jqsJIp7J20IOyeiOycvOuptDwvdGV4dD48dGV4dCB4PSI0MTIuMCIgeT0iMzc0LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuuMgO2Rr+qwkuydgCDspJHslZnqsJI8L3RleHQ+PHJlY3QgeD0iNTc2LjAiIHk9IjIyOCIgd2lkdGg9IjIyNCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSI1NzYuMCIgeT0iMjI4IiB3aWR0aD0iMjI0IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjY4OC4wIiB5PSIyNTAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+64+E7IiYID0g7KCE7LK0IMOXIOyDgeuMgOuPhOyImDwvdGV4dD48dGV4dCB4PSI2ODguMCIgeT0iMjc0LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyghOyytCA9IOuPhOyImCDDtyDsg4HrjIDrj4TsiJg8L3RleHQ+PHJlY3QgeD0iNTY4LjAiIHk9IjMyOCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSI1NjguMCIgeT0iMzI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMUIzMTM5IiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjY4OC4wIiB5PSIzNTAuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7LCi7Ja07KeEIO2RnDog7KCE7LK067aA7YSwPC90ZXh0Pjx0ZXh0IHg9IjY4OC4wIiB5PSIzNzQuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+65GQIOuwmCDruYTqtZA6IOuPhOyImOuhnCDrsJTqvrjquLA8L3RleHQ+PC9zdmc+"><img class="still" alt="통계 문제 공식 고르기 흐름도" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjQgNDEyIiB3aWR0aD0iODI0IiBoZWlnaHQ9IjQxMiI+PHN0eWxlPi5vdntvcGFjaXR5OjEhaW1wb3J0YW50O2FuaW1hdGlvbjpub25lIWltcG9ydGFudH0ub3YgKnthbmltYXRpb246bm9uZSFpbXBvcnRhbnQ7c3Ryb2tlLWRhc2hvZmZzZXQ6MCFpbXBvcnRhbnR9dGV4dHtmb250LWZhbWlseTonRE0gU2FucycsJ0FwcGxlIFNEIEdvdGhpYyBOZW8nLCdNYWxndW4gR290aGljJyxzYW5zLXNlcmlmfTwvc3R5bGU+PGRlZnM+PG1hcmtlciBpZD0iYXIiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSIxMSIgcmVmWT0iNC41IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBvbHlnb24gcG9pbnRzPSIwIDAsIDEyIDQuNSwgMCA5IiBmaWxsPSIjNUE2Rjc3Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0iYWEiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSIxMSIgcmVmWT0iNC41IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBvbHlnb24gcG9pbnRzPSIwIDAsIDEyIDQuNSwgMCA5IiBmaWxsPSIjRkYzNjIxIi8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI4MjQiIGhlaWdodD0iNDEyIiBmaWxsPSIjRjlGN0Y0Ii8+PHBvbHlsaW5lIHBvaW50cz0iNDEyLjAsNTYgNDEyLjAsODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cG9seWxpbmUgcG9pbnRzPSIzNDIuMCwxMzguMCAxMzYuMCwxMzguMCAxMzYuMCwyMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHJlY3QgeD0iMTY0LjUxOTk5OTk5OTk5OTk4IiB5PSIxMjguMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIyMCIgcng9IjIiIGZpbGw9IiNGOUY3RjQiLz48dGV4dCB4PSIyMjIuNTE5OTk5OTk5OTk5OTgiIHk9IjEzOS4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7tj4nqt6Agwrcg66qo66W064qUIOqwkjwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSIxMzYuMCwyOTYgMTM2LjAsMzI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxwb2x5bGluZSBwb2ludHM9IjQxMi4wLDE4OC4wIDQxMi4wLDIyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSI0MjAuMCIgeT0iMTk4LjAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iNDc2LjAiIHk9IjIwOS4wIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUE2Rjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7spJHslZnqsJIgwrcg7LWc67mI6rCSPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjQxMi4wLDI5NiA0MTIuMCwzMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVBNkY3NyIgc3Ryb2tlLXdpZHRoPSIxLjIiIG1hcmtlci1lbmQ9InVybCgjYXIpIi8+PHBvbHlsaW5lIHBvaW50cz0iNDgyLjAsMTM4LjAgNjg4LjAsMTM4LjAgNjg4LjAsMjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIiBtYXJrZXItZW5kPSJ1cmwoI2FyKSIvPjxyZWN0IHg9IjUzMy40OCIgeT0iMTI4LjAiIHdpZHRoPSIxMzYiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjRjlGN0Y0Ii8+PHRleHQgeD0iNjAxLjQ4IiB5PSIxMzkuMCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVBNkY3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+64+E7IiYIMK3IOyghOyytCDCtyDruYTsnKg8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNjg4LjAsMjk2IDY4OC4wLDMyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUE2Rjc3IiBzdHJva2Utd2lkdGg9IjEuMiIgbWFya2VyLWVuZD0idXJsKCNhcikiLz48cmVjdCB4PSIzMzIuMCIgeT0iMTYiIHdpZHRoPSIxNjAiIGhlaWdodD0iNDAiIHJ4PSIyMCIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjMzMi4wIiB5PSIxNiIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI0MCIgcng9IjIwIiBmaWxsPSIjRUVFREU5IiBzdHJva2U9IiM1QTZGNzciIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDEyLjAiIHk9IjM2LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPu2GteqzhCDrrLjsoJw8L3RleHQ+PHBvbHlnb24gcG9pbnRzPSI0MTIuMCw4OC4wIDQ4Mi4wLDEzOC4wIDQxMi4wLDE4OC4wIDM0Mi4wLDEzOC4wIiBmaWxsPSIjRjlGN0Y0Ii8+PHBvbHlnb24gcG9pbnRzPSI0MTIuMCw4OC4wIDQ4Mi4wLDEzOC4wIDQxMi4wLDE4OC4wIDM0Mi4wLDEzOC4wIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDEyLjAiIHk9IjEyNy4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rrLTsl4fsnYQ8L3RleHQ+PHRleHQgeD0iNDEyLjAiIHk9IjE0OS4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7qtaztlZjrgpg/PC90ZXh0PjxyZWN0IHg9IjE4LjAiIHk9IjIyOCIgd2lkdGg9IjIzNiIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGOUY3RjQiLz48cmVjdCB4PSIxOC4wIiB5PSIyMjgiIHdpZHRoPSIyMzYiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iMTM2LjAiIHk9IjI1MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7stJ3tlakgPSDtj4nqt6Agw5cg6rCc7IiYPC90ZXh0Pjx0ZXh0IHg9IjEzNi4wIiB5PSIyNzQuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+eCA9IOy0ne2VqSDiiJIg7JWE64qUIOqwkuydmCDtlak8L3RleHQ+PHJlY3QgeD0iMjIuMCIgeT0iMzI4IiB3aWR0aD0iMjI4IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjIyLjAiIHk9IjMyOCIgd2lkdGg9IjIyOCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNGQUVDRUIiIHN0cm9rZT0iI0ZGMzYyMSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSIxMzYuMCIgeT0iMzUwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPnjsl5DshJwg66mI7LaU7KeAIOunkOq4sDwvdGV4dD48dGV4dCB4PSIxMzYuMCIgeT0iMzc0LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuykkeyVmeqwkuydhCDrrLzsnLzrqbQg7KCV66Cs6rmM7KeAPC90ZXh0PjxyZWN0IHg9IjI4OC4wIiB5PSIyMjgiIHdpZHRoPSIyNDgiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjRjlGN0Y0Ii8+PHJlY3QgeD0iMjg4LjAiIHk9IjIyOCIgd2lkdGg9IjI0OCIgaGVpZ2h0PSI2OCIgcng9IjYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFCMzEzOSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI0MTIuMCIgeT0iMjUwLjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuyekeydgCDsiJjrtoDthLAg7KSEIOyEuOyasOq4sDwvdGV4dD48dGV4dCB4PSI0MTIuMCIgeT0iMjc0LjAiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxQjMxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPuynneyImCDqsJw6IOqwgOyatOuNsCDrkZAg7IiYIO2Pieq3oDwvdGV4dD48cmVjdCB4PSIyOTYuMCIgeT0iMzI4IiB3aWR0aD0iMjMyIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjI5Ni4wIiB5PSIzMjgiIHdpZHRoPSIyMzIiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNDEyLjAiIHk9IjM1MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7tioDripQg6rCSKOq3ueuLqOqwkinsnbQg7J6I7Jy866m0PC90ZXh0Pjx0ZXh0IHg9IjQxMi4wIiB5PSIzNzQuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+64yA7ZGv6rCS7J2AIOykkeyVmeqwkjwvdGV4dD48cmVjdCB4PSI1NzYuMCIgeT0iMjI4IiB3aWR0aD0iMjI0IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjU3Ni4wIiB5PSIyMjgiIHdpZHRoPSIyMjQiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNjg4LjAiIHk9IjI1MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rj4TsiJggPSDsoITssrQgw5cg7IOB64yA64+E7IiYPC90ZXh0Pjx0ZXh0IHg9IjY4OC4wIiB5PSIyNzQuMCIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzFCMzEzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+7KCE7LK0ID0g64+E7IiYIMO3IOyDgeuMgOuPhOyImDwvdGV4dD48cmVjdCB4PSI1NjguMCIgeT0iMzI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0Y5RjdGNCIvPjxyZWN0IHg9IjU2OC4wIiB5PSIzMjgiIHdpZHRoPSIyNDAiIGhlaWdodD0iNjgiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxQjMxMzkiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNjg4LjAiIHk9IjM1MC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7ssKLslrTsp4Qg7ZGcOiDsoITssrTrtoDthLA8L3RleHQ+PHRleHQgeD0iNjg4LjAiIHk9IjM3NC4wIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUIzMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7rkZAg67CYIOu5hOq1kDog64+E7IiY66GcIOuwlOq+uOq4sDwvdGV4dD48L3N2Zz4="></span></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">공식</th>
+<th style="text-align: left;">언제 쓰나</th>
+<th style="text-align: left;">이런 문제 (예시 → 답)</th>
+<th style="text-align: left;">함정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">총합 = 평균 × 개수</td>
+<td style="text-align: left;">평균으로 모르는 값을 찾을 때</td>
+<td style="text-align: left;">4개 평균 7, 셋이 5 · 6 · 9 → x = 28 − 20 = <strong>8</strong></td>
+<td style="text-align: left;">x 다음 질문 놓침</td>
+</tr>
+<tr>
+<td style="text-align: left;">중앙값</td>
+<td style="text-align: left;">가운데 값을 물을 때</td>
+<td style="text-align: left;">5, 9, 2, 7 → 2, 5, 7, 9 → (5 + 7) ÷ 2 = <strong>6</strong></td>
+<td style="text-align: left;">정렬하지 않음</td>
+</tr>
+<tr>
+<td style="text-align: left;">극단값 → 중앙값</td>
+<td style="text-align: left;">"대푯값으로 적절한 것"</td>
+<td style="text-align: left;">3, 4, 5, 6, 52 → 평균 14, 중앙값 5 → <strong>중앙값</strong></td>
+<td style="text-align: left;">이유를 안 씀</td>
+</tr>
+<tr>
+<td style="text-align: left;">상대도수 3공식</td>
+<td style="text-align: left;">비율 · 도수 · 전체</td>
+<td style="text-align: left;">30명 중 6명 → <strong>0.2</strong> / 도수 9, 상대도수 0.3 → 전체 <strong>30명</strong> / 40명 × 0.15 → <strong>6명</strong></td>
+<td style="text-align: left;">나누는 순서</td>
+</tr>
+<tr>
+<td style="text-align: left;">찢어진 도수분포표</td>
+<td style="text-align: left;">표의 일부가 안 보일 때</td>
+<td style="text-align: left;">도수 5, 상대도수 0.25인 계급 → 전체 <strong>20명</strong>부터</td>
+<td style="text-align: left;">전체를 건너뜀</td>
+</tr>
+<tr>
+<td style="text-align: left;">히스토그램 넓이</td>
+<td style="text-align: left;">직사각형 넓이의 합</td>
+<td style="text-align: left;">계급의 크기 5, 도수의 총합 20 → <strong>100</strong> (도수분포다각형도 100)</td>
+<td style="text-align: left;">계급의 개수를 곱함</td>
+</tr>
+<tr>
+<td style="text-align: left;">줄기와 잎</td>
+<td style="text-align: left;">줄기·잎으로 적힌 자료</td>
+<td style="text-align: left;">줄기 3, 잎 1 · 4 → <strong>31, 34</strong></td>
+<td style="text-align: left;">같은 잎을 한 번만 셈</td>
+</tr>
+<tr>
+<td style="text-align: left;">두 집단 비교</td>
+<td style="text-align: left;">전체 수가 다른 두 반</td>
+<td style="text-align: left;">A반 20명 × 0.3 = 6명, B반 30명 × 0.2 = 6명 → <strong>같다</strong>, 합친 상대도수 12 ÷ 50 = <strong>0.24</strong></td>
+<td style="text-align: left;">0.3과 0.2의 평균 0.25</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s3">3. 거꾸로 문제 — 주어진 것과 구하는 것이 바뀔 때</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">주어진 것</th>
+<th style="text-align: left;">구하는 것</th>
+<th style="text-align: left;">이렇게 거꾸로</th>
+<th style="text-align: left;">예시 → 답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">부채꼴의 넓이 S, 반지름 r</td>
+<td style="text-align: left;">호의 길이 l</td>
+<td style="text-align: left;">l = 2 × S ÷ r</td>
+<td style="text-align: left;">S 12π, r 8 → l = <strong>3π</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">부채꼴의 넓이, 반지름</td>
+<td style="text-align: left;">중심각</td>
+<td style="text-align: left;">넓이 ÷ πr² × 360°</td>
+<td style="text-align: left;">6π ÷ 36π × 360° = <strong>60°</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">정다각형의 한 외각</td>
+<td style="text-align: left;">n (몇 각형)</td>
+<td style="text-align: left;">n = 360° ÷ 외각</td>
+<td style="text-align: left;">외각 24° → <strong>15</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">정다각형의 한 내각</td>
+<td style="text-align: left;">n</td>
+<td style="text-align: left;">외각 = 180° − 내각 → n = 360° ÷ 외각</td>
+<td style="text-align: left;">내각 120° → 외각 60° → <strong>6</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">n각형의 내각의 합</td>
+<td style="text-align: left;">n</td>
+<td style="text-align: left;">n = 합 ÷ 180° + 2</td>
+<td style="text-align: left;">900° → <strong>7</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">한 꼭짓점에서의 대각선 수</td>
+<td style="text-align: left;">n</td>
+<td style="text-align: left;">n = 수 + 3</td>
+<td style="text-align: left;">6개 → <strong>9</strong> (구각형)</td>
+</tr>
+<tr>
+<td style="text-align: left;">평균, 개수</td>
+<td style="text-align: left;">모르는 값 x</td>
+<td style="text-align: left;">평균 × 개수 − 아는 값의 합</td>
+<td style="text-align: left;">위 §2-4 → <strong>8</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">도수, 상대도수</td>
+<td style="text-align: left;">전체</td>
+<td style="text-align: left;">도수 ÷ 상대도수</td>
+<td style="text-align: left;">9 ÷ 0.3 = <strong>30</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">원기둥 밑면의 둘레</td>
+<td style="text-align: left;">반지름</td>
+<td style="text-align: left;">둘레 ÷ 2π</td>
+<td style="text-align: left;">10π → r = <strong>5</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">원뿔대의 두 반지름</td>
+<td style="text-align: left;">잘라 낸 작은 원뿔의 높이</td>
+<td style="text-align: left;">반지름의 비 = 높이의 비 (비례식)</td>
+<td style="text-align: left;">1 : 2 = h : (h + 3) → h = <strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s4">4. 공식 두 개를 잇는 문제 — 단골 연결 패턴</h2>
+<p>5점 문제는 대부분 공식 두 개를 순서대로 씁니다. 첫 공식의 답이 둘째 공식의 재료가 됩니다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">패턴</th>
+<th style="text-align: left;">1단계 공식</th>
+<th style="text-align: left;">2단계 공식</th>
+<th style="text-align: left;">대표 문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">내각의 합 → n → 대각선</td>
+<td style="text-align: left;">180°(n − 2)</td>
+<td style="text-align: left;">n(n − 3) ÷ 2</td>
+<td style="text-align: left;">내각의 합 1260°인 다각형의 대각선 수</td>
+</tr>
+<tr>
+<td style="text-align: left;">지름 → 반지름 → 넓이</td>
+<td style="text-align: left;">r = 지름 ÷ 2</td>
+<td style="text-align: left;">πr² · ½rl · 겉넓이 공식</td>
+<td style="text-align: left;">지름 12, 호 5π인 부채꼴의 넓이</td>
+</tr>
+<tr>
+<td style="text-align: left;">평균 → x → 중앙값</td>
+<td style="text-align: left;">총합 = 평균 × 개수</td>
+<td style="text-align: left;">정렬 → 가운데</td>
+<td style="text-align: left;">평균이 15일 때 중앙값</td>
+</tr>
+<tr>
+<td style="text-align: left;">상대도수 → 전체 → 다른 계급</td>
+<td style="text-align: left;">전체 = 도수 ÷ 상대도수</td>
+<td style="text-align: left;">도수 = 전체 × 상대도수</td>
+<td style="text-align: left;">찢어진 도수분포표</td>
+</tr>
+<tr>
+<td style="text-align: left;">반지름의 비 → 높이 → 부피</td>
+<td style="text-align: left;">비례식</td>
+<td style="text-align: left;">큰 원뿔 − 작은 원뿔</td>
+<td style="text-align: left;">원뿔대의 부피</td>
+</tr>
+<tr>
+<td style="text-align: left;">회전 → 입체 → 단면</td>
+<td style="text-align: left;">어떤 회전체인지</td>
+<td style="text-align: left;">단면 = 도형 × 2</td>
+<td style="text-align: left;">사다리꼴을 회전한 단면의 넓이</td>
+</tr>
+<tr>
+<td style="text-align: left;">보조선 → 엇각 → 꺾인 각</td>
+<td style="text-align: left;">평행 보조선</td>
+<td style="text-align: left;">위 + 아래</td>
+<td style="text-align: left;">2번 꺾인 평행선</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s5">5. 더 연습하려면 — 자료 바로 가기</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">가족</th>
+<th style="text-align: left;">그림으로 이해하기</th>
+<th style="text-align: left;">문제지 (HTML)</th>
+<th style="text-align: left;">15분 오답 세트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">통계</td>
+<td style="text-align: left;"><a href="02_핵심공식_그림으로_이해하기.html"><code>「핵심 공식, 그림으로 이해하기」</code></a> 통계 가족</td>
+<td style="text-align: left;"><a href="../문제풀이/Day2_통계가족.html"><code>../문제풀이/Day2_통계가족.html</code></a></td>
+<td style="text-align: left;"><a href="../문제풀이/보충1_오답유형_15분_7세트.html"><code>「보충 1 · 오답 유형 15분 세트 (문제지)」</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;">각도</td>
+<td style="text-align: left;">같은 문서 각도 가족</td>
+<td style="text-align: left;"><a href="../문제풀이/Day3_각도가족.html"><code>../문제풀이/Day3_각도가족.html</code></a></td>
+<td style="text-align: left;">같은 문서</td>
+</tr>
+<tr>
+<td style="text-align: left;">π (원·부채꼴)</td>
+<td style="text-align: left;">같은 문서 π 가족</td>
+<td style="text-align: left;"><a href="../문제풀이/Day4_원과부채꼴.html"><code>../문제풀이/Day4_원과부채꼴.html</code></a></td>
+<td style="text-align: left;">같은 문서</td>
+</tr>
+<tr>
+<td style="text-align: left;">π (입체)</td>
+<td style="text-align: left;">같은 문서 π 가족</td>
+<td style="text-align: left;"><a href="../문제풀이/Day5_입체겉넓이부피.html"><code>../문제풀이/Day5_입체겉넓이부피.html</code></a></td>
+<td style="text-align: left;">같은 문서</td>
+</tr>
+<tr>
+<td style="text-align: left;">공간</td>
+<td style="text-align: left;">같은 문서 공간 가족</td>
+<td style="text-align: left;"><a href="../문제풀이/Day6_공간가족_5점재도전.html"><code>../문제풀이/Day6_공간가족_5점재도전.html</code></a></td>
+<td style="text-align: left;">같은 문서</td>
+</tr>
+</tbody>
+</table>
+</main>
+<script>window.SHEET_CFG={};</script><script>(function () {
+  "use strict";
+  const CFG = window.SHEET_CFG || {};
+
+  /* ---------- 1. 문제지 A4 2단 배치 ---------- */
+  function paginate() {
+    const flow = document.getElementById("qflow");
+    const sheet = document.getElementById("sheet");
+    if (!flow || !sheet) return;
+    const blocks = Array.from(flow.children);
+    let pageNo = 0, page, cols, ci;
+    function newPage(first) {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      const head = first ? document.getElementById("ehead-tpl").innerHTML
+        : `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div>`;
+      page.innerHTML = head + '<div class="cols"><div class="col"></div><div class="col"></div></div>' +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      cols = page.querySelectorAll(".col");
+      ci = 0;
+    }
+    function newFull() {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      page.innerHTML = `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div><div class="fullp"></div>` +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      return page.querySelector(".fullp");
+    }
+    let first = true;
+    blocks.forEach((b) => {
+      if (b.classList.contains("fullpage")) {
+        const fp = newFull();
+        fp.appendChild(b);
+        page = null;
+        return;
+      }
+      if (!page || !cols) { newPage(first); first = false; }
+      if (b.classList.contains("colbreak") && cols[ci].children.length) { advance(); }
+      if (b.classList.contains("pagebreak") && (cols[0].children.length || cols[1].children.length)) { newPage(false); }
+      let col = cols[ci];
+      col.appendChild(b);
+      if (col.scrollHeight > col.clientHeight + 2 && col.children.length > 1) {
+        col.removeChild(b);
+        const prev = col.lastElementChild;
+        const orphan = prev && prev.classList.contains("secb") && col.children.length > 1 ? prev : null;
+        if (orphan) col.removeChild(orphan);   // 섹션 제목이 단 끝에 홀로 남지 않게 함께 이동
+        advance();
+        if (orphan) cols[ci].appendChild(orphan);
+        cols[ci].appendChild(b);
+      }
+    });
+    function advance() {
+      if (ci === 0) ci = 1; else { newPage(false); }
+    }
+    const pages = sheet.querySelectorAll(".page");
+    pages.forEach((p, i) => { const pn = p.querySelector(".pn"); if (pn) pn.textContent = `${i + 1} / ${pages.length}`; });
+    flow.remove();
+  }
+
+  /* ---------- 2. 해설 단계 재생 ---------- */
+  function setupPlayers() {
+    document.querySelectorAll(".ex").forEach((card) => {
+      const steps = Array.from(card.querySelectorAll(".steps li"));
+      const ovs = Array.from(card.querySelectorAll("[data-s]"));
+      const blks = Array.from(card.querySelectorAll(".blk"));
+      const cnt = card.querySelector(".cnt");
+      const n = steps.length;
+      let k = CFG.openSteps ? n : 0;
+      let timer = null;
+      function render() {
+        steps.forEach((li, i) => { li.classList.toggle("hid", i >= k); li.classList.toggle("cur", i === k - 1); });
+        ovs.forEach((o) => { const on = +o.dataset.s <= k; if (on && !o.classList.contains("on")) { o.classList.add("on"); } else if (!on) o.classList.remove("on"); });
+        const sortOn = ovs.some((o) => o.dataset.a === "sort" && +o.dataset.s <= k);
+        blks.forEach((g) => { g.style.transform = sortOn ? `translateX(${g.dataset.dx}px)` : "translateX(0px)"; });
+        if (cnt) cnt.textContent = `${k} / ${n} 단계`;
+      }
+      card.querySelector(".b-next")?.addEventListener("click", () => { if (k < n) { k++; render(); } });
+      card.querySelector(".b-prev")?.addEventListener("click", () => { if (k > 0) { k--; render(); } });
+      card.querySelector(".b-all")?.addEventListener("click", () => { k = n; render(); });
+      card.querySelector(".b-reset")?.addEventListener("click", () => { k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
+      card.querySelector(".b-play")?.addEventListener("click", () => {
+        if (timer) { clearInterval(timer); timer = null; return; }
+        k = 0; ovs.forEach((o) => o.classList.remove("on")); render();
+        timer = setInterval(() => { if (k >= n) { clearInterval(timer); timer = null; return; } k++; render(); }, 2200);
+      });
+      card._all = () => { k = n; render(); };
+      render();
+    });
+  }
+
+  /* ---------- 3. 인쇄 ---------- */
+  function setupPrint() {
+    const all = () => document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+    document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => {
+      document.body.classList.remove("print-q", "print-a");
+      if (b.dataset.print !== "all") document.body.classList.add("print-" + b.dataset.print);
+      all();
+      setTimeout(() => window.print(), 300);
+    }));
+    window.addEventListener("afterprint", () => document.body.classList.remove("print-q", "print-a"));
+    window.addEventListener("beforeprint", all);
+    document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => {
+      document.getElementById(b.dataset.goto)?.scrollIntoView({ behavior: "smooth" });
+    }));
+  }
+
+  /* ---------- 3-1. PDF 메뉴 · 저장 안내 ---------- */
+  function setupPdf() {
+    const m = document.querySelector(".pdfm"), modal = document.getElementById("pdf-modal");
+    if (!m) return;
+    m.querySelector(".pdf-toggle").addEventListener("click", (e) => { e.stopPropagation(); m.classList.toggle("open"); });
+    document.addEventListener("click", () => m.classList.remove("open"));
+    let kind = "all";
+    m.querySelectorAll("[data-pdfsave]").forEach((b) => b.addEventListener("click", () => { kind = b.dataset.pdfsave; modal.classList.add("show"); }));
+    modal.querySelector(".cancel").addEventListener("click", () => modal.classList.remove("show"));
+    modal.querySelector(".go").addEventListener("click", () => {
+      modal.classList.remove("show");
+      document.body.classList.remove("print-q", "print-a");
+      if (kind !== "all") document.body.classList.add("print-" + kind);
+      document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+      const old = document.title;
+      document.title = old.split(" — ")[0] + (kind === "q" ? " 문제지" : kind === "a" ? " 해설지" : " 전체");
+      setTimeout(() => { window.print(); document.title = old; }, 350);
+    });
+    // 미리 만든 PDF가 없으면(파일로 열었을 때 확인 불가) 링크는 그대로 둔다
+  }
+
+  /* ---------- 4. 타이머 ---------- */
+  function setupTimer() {
+    const box = document.querySelector(".timer");
+    if (!box) return;
+    const tv = box.querySelector(".tv");
+    let total = (+box.dataset.min || 45) * 60, left = total, h = null;
+    const show = () => { const m = Math.floor(left / 60), s = left % 60; tv.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; box.classList.toggle("warn", left <= 300 && left > 0); };
+    box.querySelector(".t-go").addEventListener("click", (e) => {
+      if (h) { clearInterval(h); h = null; e.target.textContent = "시작"; return; }
+      e.target.textContent = "멈춤";
+      h = setInterval(() => { if (left > 0) { left--; show(); } else { clearInterval(h); h = null; tv.textContent = "종료!"; } }, 1000);
+    });
+    box.querySelector(".t-rs").addEventListener("click", () => { clearInterval(h); h = null; left = total; box.querySelector(".t-go").textContent = "시작"; show(); });
+    show();
+  }
+
+  function init() {
+    paginate();
+    setupPlayers();
+    setupPrint();
+    setupPdf();
+    setupTimer();
+    if (window.SHEET_EXTRA) window.SHEET_EXTRA();
+  }
+  const go = () => (document.fonts && document.fonts.ready ? document.fonts.ready.then(init) : init());
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script><script>
+(function () {
+  "use strict";
+  // 인쇄(또는 PDF 저장) 직전에 모든 해설(details)을 펼치고, 끝나면 원래 상태로 돌린다.
+  var saved = [];
+  function openAll() {
+    saved = [];
+    document.querySelectorAll("details").forEach(function (d) { saved.push([d, d.open]); d.open = true; });
+  }
+  function restore() {
+    saved.forEach(function (p) { p[0].open = p[1]; });
+    saved = [];
+  }
+  window.addEventListener("beforeprint", openAll);
+  window.addEventListener("afterprint", restore);
+})();
+</script></body></html>

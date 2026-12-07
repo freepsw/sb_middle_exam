@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>학습가이드 — 수학</title><style>/* ============ 기본 ============ */
+:root{--ink:#111;--muted:#5b6270;--line:#222;--soft:#eef1f5;--red:#e5383b;--blue:#1f6feb;--grn:#1a9e5a;--org:#f08c00;--pur:#7b3fe4;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","BatangChe",serif;
+  --sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#d9dde3;color:var(--ink);font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;font-size:.86em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em}
+.frac>span:last-child{padding:0 .15em}
+.box{border:1.6px solid var(--red);padding:0 .25em;border-radius:3px}
+b{font-weight:700}
+
+/* ============ 도구 막대 (화면 전용) ============ */
+.toolbar{position:sticky;top:0;z-index:50;background:#20262e;color:#fff;display:flex;gap:8px;align-items:center;padding:8px 14px;flex-wrap:wrap;font-size:14px}
+.toolbar .ttl{font-weight:700;margin-right:auto}
+.toolbar button,.ctrl button{font-family:var(--sans);border:0;border-radius:7px;padding:6px 11px;font-size:13px;cursor:pointer;background:#e9edf2;color:#111}
+.toolbar button.pri{background:#ffd43b}
+.toolbar a{color:#9cc4ff}
+.timer{display:flex;align-items:center;gap:6px;background:#2f3741;border-radius:8px;padding:3px 8px}
+.timer .tv{font:700 18px/1 ui-monospace,Menlo,monospace;min-width:64px;text-align:center}
+.timer.warn .tv{color:#ff6b6b;animation:pulse 1s infinite}
+
+/* ============ A4 시험지 페이지 ============ */
+.sheet{padding:18px 0 40px}
+.page{width:210mm;height:297mm;margin:0 auto 18px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:11mm 11mm 9mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ehead{border:2px solid var(--line);margin-bottom:5mm}
+.ehead .r1{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.ehead .r2{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 10px 6px}
+.ehead .subj{font:800 30px/1 var(--serif);letter-spacing:.5em;padding-left:.5em}
+.ehead .day{font-size:14px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:4px 8px}
+.ehead .r3{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr 1.2fr;border-top:1px solid var(--line);font-size:12px}
+.ehead .r3 div{border-right:1px solid var(--line);padding:5px 7px;height:28px}
+.ehead .r3 div:last-child{border-right:0}
+.notice{font-size:11.5px;line-height:1.55;border:1px dashed #888;padding:5px 9px;margin-bottom:4mm;font-family:var(--serif)}
+.phead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-bottom:1.5px solid var(--line);padding-bottom:3px;margin-bottom:4mm}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;position:relative;min-height:0}
+.cols:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #555}
+.col{overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.pfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid #999;padding-top:3px;margin-top:3mm}
+.fullp{flex:1;min-height:0;overflow:hidden}
+
+/* 문제 */
+.q{font-family:var(--serif);font-size:13.6px;line-height:1.72;margin:0 0 6.5mm;break-inside:avoid}
+.q .qn{font-family:var(--sans);font-weight:800;font-size:15px;margin-right:4px}
+.q .pts{font-family:var(--sans);font-size:11.5px;font-weight:700;margin-left:4px;white-space:nowrap}
+.q .src{font-family:var(--sans);font-size:10px;color:#8a8f98;margin-left:4px}
+.q .fig{text-align:center;margin:5px 0 3px}
+.q .fig svg{width:100%;height:auto}
+.q .cho{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:2px 10px;margin-top:4px}
+.q .cho span{white-space:nowrap}
+.q .cho.c3{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:22px}
+.q .cho.c2{grid-template-columns:1fr 1fr}
+.q .cho.c1 span{white-space:normal}
+.q .cho.c1{grid-template-columns:1fr}
+.q .sub{margin:2px 0 0 4px}
+.q .ansline{margin-top:7px;border-bottom:1px solid #aaa;height:22px;font-size:11px;color:#999;font-family:var(--sans)}
+.q .wbox{border:1px solid #999;height:34mm;margin-top:6px;border-radius:2px;font-size:10.5px;color:#999;padding:3px 6px;font-family:var(--sans)}
+.q .oxbox{display:flex;gap:14px;margin-top:6px;font:800 16px/1 var(--sans)}
+.q .oxbox span{display:inline-grid;place-items:center;width:34px;height:30px;border:1.6px solid #333;border-radius:50%}
+.x .ic{background:#f08c00}
+.xbox{background:#fff8ec;border:1.5px solid #f3cf8f;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.rung{display:inline-block;font:700 10.5px/1 var(--sans);border-radius:999px;padding:3px 7px;margin-right:5px;vertical-align:2px}
+.rung.r1{background:#e7f0ff;color:#1f4fb3}.rung.r2{background:#e6f7ee;color:#11734a}.rung.r3{background:#fff1dc;color:#a35b00}.rung.ch{background:#fde7ea;color:#b4232b}.rung.rd{background:#efe8fd;color:#5a2bbf}
+.secb{font:800 13px/1.3 var(--sans);background:#20262e;color:#fff;padding:5px 9px;margin:0 0 4mm;border-radius:3px;break-after:avoid}
+.secb small{font-weight:500;opacity:.85;margin-left:6px}
+.tbl{border-collapse:collapse;margin:4px auto;font-size:12.5px;font-family:var(--sans)}
+.tbl th,.tbl td{border:1px solid #444;padding:3px 10px;text-align:center}
+.tbl th{background:#f0f2f5}
+.tbl.sl td.lv{text-align:left;letter-spacing:.35em}
+.tbl td.torn{background:repeating-linear-gradient(135deg,#f4f4f4 0 6px,#e3e3e3 6px 12px);min-width:60px;position:relative}
+.tbl td.torn:after{content:"(찢어짐)";font-size:10px;color:#999}
+.tbl td.torn .fillv{position:relative;z-index:2;background:#fff;padding:0 6px;font-weight:800;color:var(--red)}
+.tbl td.torn:has(.fillv.on):after{content:""}
+.tcap{font-size:11px;color:var(--muted);text-align:center}
+.blank12{width:100%;border-collapse:collapse;font-size:12.5px}
+.blank12 th,.blank12 td{border:1px solid #444;padding:5px 7px;vertical-align:top}
+.blank12 td.w{height:15mm}
+.omr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;font-size:12px}
+.omr div{border-bottom:1px solid #999;padding:3px 2px}
+
+/* ============ 해설지 ============ */
+.ans{width:210mm;margin:0 auto;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:12mm 12mm 14mm}
+.ahead{border:2px solid var(--line);text-align:center;padding:8px;margin-bottom:6mm}
+.ahead h1{font:800 22px/1.3 var(--serif);margin:0}
+.ahead p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.akey{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6mm}
+.akey td,.akey th{border:1px solid #555;padding:4px 6px;text-align:center}
+.akey th{background:#f0f2f5}
+.how{background:#f6f8fb;border:1px solid #d6dce4;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:1.6;margin-bottom:6mm}
+.ex{border:1.5px solid #c9d1dc;border-radius:10px;margin:0 0 7mm;break-inside:avoid;overflow:hidden}
+.ex .eh{display:flex;align-items:center;gap:8px;background:#20262e;color:#fff;padding:7px 12px;font-size:13.5px}
+.ex .eh .no{font-weight:800;font-size:16px}
+.ex .eh .tag{background:#3a4350;border-radius:5px;padding:2px 7px;font-size:11.5px}
+.ex .eh .ok{margin-left:auto;background:#ffd43b;color:#111;border-radius:6px;padding:3px 9px;font-weight:800}
+.ex .eb{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;padding:10px 12px}
+.ex .eb.nofig{grid-template-columns:1fr}
+.ex .qtext{margin:10px 12px 0;font-family:var(--serif);font-size:13px;line-height:1.65;background:#fafbfc;border-left:4px solid #c9d1dc;padding:6px 10px}
+.ex .qtext .cho{display:flex;flex-wrap:wrap;gap:4px 16px}
+.blk-t{font:800 13px/1.3 var(--sans);margin:8px 0 4px;display:flex;align-items:center;gap:6px}
+.blk-t .ic{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;color:#fff;font-size:12px}
+.u .ic{background:#1f6feb}.s .ic{background:#1a9e5a}.w .ic{background:#e5383b}.k .ic{background:#7b3fe4}
+.u ul{margin:2px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:6px 8px 6px 34px;margin:4px 0;border-radius:7px;font-size:13px;line-height:1.6;background:#f3f8f5;transition:opacity .4s,transform .4s}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:8px;top:7px;width:19px;height:19px;border-radius:50%;background:var(--grn);color:#fff;font:700 11px/19px var(--sans);text-align:center}
+.steps li .sh{font-weight:800;color:#11734a;margin-right:4px}
+.steps li.hid{opacity:0;transform:translateY(6px);height:0;padding:0 8px 0 34px;margin:0;overflow:hidden}
+.steps li.cur{outline:2px solid var(--grn);background:#e3f4ea}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.ctrl button{padding:5px 10px;font-size:12px}
+.ctrl button.nx{background:#1a9e5a;color:#fff}
+.ctrl .cnt{font-size:11.5px;color:var(--muted);align-self:center;margin-left:4px}
+.wbox2{background:#fff4f4;border:1.5px solid #f3b4b6;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.kbox{background:#f6f1ff;border:1.5px solid #cdb8f7;border-radius:8px;padding:6px 10px;font-size:12.8px;line-height:1.6}
+.kbox .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;display:block;margin:2px 0}
+.kbox .km{color:#5a2bbf}
+.fx{position:sticky;top:60px;align-self:start;text-align:center}
+.fx svg{width:100%;height:auto;background:#fff;border:1px solid #e3e7ed;border-radius:8px}
+.rub{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.rub td,.rub th{border:1px solid #bbb;padding:4px 6px}
+.rub th{background:#f3f4f6}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1.5px solid #cdb8f7;border-radius:10px;padding:8px 10px;break-inside:avoid;background:#fcfaff}
+.card h4{margin:0 0 4px;font-size:14px;color:#5a2bbf}
+.card .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.7}
+.card .why,.card .memo,.card .trap{font-size:12.3px;line-height:1.55;margin-top:4px}
+.card .memo{color:#5a2bbf;font-weight:700}
+.card .trap{color:#b4232b}
+.card svg{width:100%;max-width:220px;height:auto;display:block;margin:4px auto 0}
+h2.ah{font:800 17px/1.3 var(--sans);border-bottom:2px solid #20262e;padding-bottom:4px;margin:8mm 0 4mm}
+
+/* ============ SVG 오버레이 애니메이션 ============ */
+.fg .tl{font-family:var(--serif)}
+.fg .bgw{paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ov{opacity:0;transition:opacity .45s}
+.ov.on{opacity:1}
+.ov.on[data-a="draw"] line,.ov.on[data-a="draw"] path,.ov.on[data-a="draw"] polyline{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.3s ease forwards}
+.ov.on[data-a="pop"]{animation:pop .55s ease}
+.ov.on[data-a="pulse"]{animation:pulse 1.1s ease 2}
+.ov.hlc{display:none}.ov.hlc.on{display:inline;color:var(--red);font-weight:800;background:#ffe3e3;border-radius:3px}
+.ov.hlc.on+.base-under{display:none}
+.blk{transition:transform 1.1s cubic-bezier(.5,.1,.2,1);transform-box:fill-box}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+g.ov[data-a="pop"]{transform-box:fill-box;transform-origin:center}
+
+/* ============ PDF 메뉴 · 안내 창 (화면 전용) ============ */
+.pdfm{position:relative}
+.pdfm .menu{display:none;position:absolute;right:0;top:110%;background:#fff;color:#111;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:6px;min-width:210px;z-index:60}
+.pdfm.open .menu{display:block}
+.pdfm .menu a,.pdfm .menu button{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:6px;color:#111;text-decoration:none;font-size:13px;background:none}
+.pdfm .menu a:hover,.pdfm .menu button:hover{background:#eef1f5}
+.pdfm .menu hr{border:0;border-top:1px solid #e3e7ed;margin:4px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:80}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:12px;padding:18px 20px;max-width:440px;font-size:14px;line-height:1.7}
+.modal .box h3{margin:0 0 8px;font-size:16px}
+.modal .box ol{margin:4px 0 10px;padding-left:20px}
+.modal .box .row{display:flex;gap:8px;justify-content:flex-end}
+.modal .box button{border:0;border-radius:7px;padding:7px 13px;font-size:13px;cursor:pointer;background:#e9edf2}
+.modal .box button.pri{background:#1a9e5a;color:#fff;font-weight:700}
+
+/* ============ 인쇄 (A4) ============ */
+@page{size:A4;margin:0}
+@page sheet{size:A4;margin:0}
+@page ans{size:A4;margin:14mm 12mm 15mm 12mm;
+  @bottom-center{content:"정답 및 해설 · " counter(page);font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}
+@media print{
+  html,body{background:#fff;width:auto}
+  .toolbar,.ctrl,.noprint,.modal{display:none!important}
+  .sheet{padding:0}
+  .page{page:sheet;margin:0;box-shadow:none;break-after:page}
+  .sheet .page:last-child{break-after:auto}
+  .ans-wrap{page:ans;break-before:page}
+  .ans{box-shadow:none;width:auto;margin:0;padding:0}
+  .ahead,h2.ah{break-after:avoid}
+  h2.ah{margin:5mm 0 3mm;font-size:15px}
+  .how{margin-bottom:4mm;font-size:11.5px}
+  /* 해설 카드: 쪽 사이로 이어질 수 있게 하되, 작은 덩어리는 쪼개지 않음 */
+  .ex{break-inside:auto;margin-bottom:4mm;border-width:1.2px}
+  .ex .eh{break-after:avoid;padding:5px 10px;font-size:12.5px}
+  .ex .eb{grid-template-columns:1.5fr 1fr;gap:8px;padding:6px 9px}
+  .exh{break-inside:avoid;break-after:avoid}
+  .ex .qtext{font-size:12.3px;padding:4px 8px;margin:6px 9px 0}
+  .ecol>.blk-t.u,.ecol>.blk-t.u+ul{break-after:avoid}
+  .blk-t{margin:5px 0 3px;font-size:12px;break-after:avoid}
+  .u ul{font-size:12px;line-height:1.5;break-inside:avoid}
+  .steps li{font-size:12px;line-height:1.5;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li:before{top:5px}
+  .wbox2,.kbox{font-size:11.8px;line-height:1.5;padding:4px 8px}
+  .kbox .kf{font-size:12.5px}
+  .fx svg{max-height:62mm}
+  .steps li,.wbox2,.kbox,.xbox,.rub,.card,.akey tr,.fx{break-inside:avoid}
+  .cards{gap:6px}
+  .card{padding:6px 8px}
+  .card .why,.card .memo,.card .trap{font-size:11.5px}
+  .ov{opacity:1!important;animation:none!important;transition:none!important}
+  .ov *{animation:none!important;stroke-dashoffset:0!important}
+  .blk{transition:none!important}
+  .ov.hlc{display:inline}
+  .steps li.hid{opacity:1;transform:none;height:auto;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li.cur{outline:none}
+  .fx{position:static}
+  #scorer select{display:none}
+  body.print-q .ans-wrap{display:none}
+  body.print-a .sheet{display:none}
+  body.print-a .ans-wrap{break-before:auto}
+  a{color:inherit;text-decoration:none}
+}
+</style><style>
+@page{size:A4;margin:10mm 11mm 13mm;
+  @top-left{content:"학습가이드";font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:9pt;color:#666}
+  @top-right{content:"중학교 1학년 수학";font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:9pt;color:#666}
+  @bottom-center{content:counter(page) " / " counter(pages);font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:9pt;color:#666}}
+
+.doc{width:210mm;margin:18px auto 40px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:14mm 13mm 16mm;
+  font-family:var(--sans);font-size:13px;line-height:1.7;color:#111;word-break:keep-all;overflow-wrap:break-word}
+.doc h1{font:800 22px/1.35 var(--serif);margin:0 0 8px;padding-bottom:6px;border-bottom:2.5px solid #20262e}
+.doc h2{font:800 17px/1.35 var(--sans);margin:20px 0 8px;padding-bottom:3px;border-bottom:1.5px solid #20262e}
+.doc h3{font:800 14.5px/1.4 var(--sans);margin:16px 0 6px}
+.doc h4{font:700 13.5px/1.4 var(--sans);margin:12px 0 4px}
+.doc p{margin:6px 0}
+.doc ul,.doc ol{margin:4px 0;padding-left:22px}
+.doc li{margin:2px 0}
+.doc blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid #c9d1dc;background:#f7f9fb;color:#333}
+.doc table{border-collapse:collapse;width:100%;margin:8px 0;font-size:12.3px}
+.doc th,.doc td{border:1px solid #9aa4b0;padding:4px 7px;vertical-align:top;text-align:left}
+.doc th{background:#f0f2f5;font-weight:700}
+.doc code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:#f1f3f6;padding:0 .25em;border-radius:3px;word-break:break-all}
+.doc a{color:#1f4fb3}
+.doc hr{border:0;border-top:1px solid #ccd3dc;margin:14px 0}
+.doc .fig{display:block;text-align:center;margin:10px 0}
+.doc .fig img{display:block;max-width:100%;height:auto;margin:0 auto}
+.doc img.still{display:none}
+.doc details{margin:8px 0;padding:6px 10px;border:1px solid #c9d1dc;border-radius:8px;background:#f8fbf9}
+.doc details summary{cursor:pointer;font-weight:700;color:#11734a}
+.doc details[open]{background:#f3f8f5}
+
+/* 03 — 시험 10분 전 한 장 요약: 글자·여백을 줄여 2쪽 안에 맞춘다 */
+body.compact .doc{font-size:11.5px;line-height:1.5}
+body.compact .doc h1{font-size:17px;margin-bottom:4px;padding-bottom:3px}
+body.compact .doc h2{font-size:13.5px;margin:9px 0 4px;padding-bottom:2px}
+body.compact .doc h3{font-size:12.5px;margin:7px 0 3px}
+body.compact .doc p{margin:3px 0}
+body.compact .doc ul,body.compact .doc ol{margin:2px 0;padding-left:18px}
+body.compact .doc li{margin:1px 0}
+body.compact .doc table{font-size:10.6px;margin:4px 0}
+body.compact .doc th,body.compact .doc td{padding:2px 5px}
+body.compact .doc hr{margin:8px 0}
+body.compact .doc .fig{margin:4px 0}
+body.compact .doc .fig img{max-height:70mm;width:auto;margin:0 auto}
+
+@media print{
+  html,body{background:#fff}
+  .toolbar,.modal{display:none!important}
+  .doc{width:auto;margin:0;padding:0;box-shadow:none}
+  .doc img.anim{display:none!important}
+  .doc img.still{display:block!important}
+  .doc a{color:inherit;text-decoration:none}
+  .doc h1,.doc h2,.doc h3,.doc h4{break-after:avoid;page-break-after:avoid}
+  .doc table,.doc tr,.doc .fig,.doc details,.doc blockquote,.doc li{break-inside:avoid;page-break-inside:avoid}
+  .doc summary{break-after:avoid;page-break-after:avoid}
+  .doc details{break-inside:avoid}
+  body.compact .doc{font-size:9.6pt}
+}
+</style></head><body class="compact">
+<div class="toolbar"><span class="ttl">학습가이드 · 수학</span><a href="index.html">목차</a><button data-print="all">🖨 인쇄</button><span class="pdfm"><button class="pri pdf-toggle">📄 PDF ▾</button><div class="menu"><button data-pdfsave="all">💾 지금 화면 → PDF로 저장</button></div></span></div>
+<div class="modal" id="pdf-modal"><div class="box"><h3>PDF로 저장하기</h3>인쇄 창이 열리면 아래처럼 설정한 뒤 [저장]을 누르세요.<ol><li>대상(프린터): <b>PDF로 저장</b></li><li>용지 크기: <b>A4</b> · 여백: <b>기본값</b> · 배율: <b>기본값(100%)</b></li><li>옵션: <b>배경 그래픽</b> 체크 · 머리글과 바닥글 해제</li></ol><div class="row"><button class="cancel">취소</button><button class="pri go">인쇄 창 열기</button></div></div></div>
+<main class="doc">
+<h1 id="하루-1장-체크리스트-오늘-열-파일-인쇄할-쪽-체크-칸">수학 학습가이드 — 하루 1장 체크리스트 · 자료 사용법</h1>
+<p><strong>쓰는 법</strong>: 날마다 이 표 한 줄만 보고 시작합니다. 인쇄는 <strong>문제지 쪽만</strong> 하고, 해설지는 화면에서 '다음 단계 ▶'로 엽니다.<br />
+<strong>파일 위치</strong>: 날짜별 문제지 · 시험 전날 · 보충 문제는 <code>문제풀이</code> 폴더, 핵심 요약은 <code>핵심요약</code> 폴더에 있습니다.<br />
+<strong>쪽 번호</strong>: 파일의 '🖨 문제지 인쇄'를 눌렀을 때 나오는 쪽 번호입니다. 인쇄 창의 '페이지'에 그대로 적으면 됩니다.</p>
+<hr />
+<h2 id="s1">1. Day 1–7 (하루 45분)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">날</th>
+<th style="text-align: left;">열 파일</th>
+<th style="text-align: left;">오늘 할 것</th>
+<th style="text-align: left;">인쇄할 쪽 (문제지)</th>
+<th style="text-align: left;">건너뛰어도 되는 쪽</th>
+<th style="text-align: center;">체크</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Day 1 (D-8)</td>
+<td style="text-align: left;"><code>Day1_진단평가_전범위기본16문항.html</code></td>
+<td style="text-align: left;">진단 16문항 (25분) → 채점 · A/B/C 분류 → 공식 0회차</td>
+<td style="text-align: left;">1–4쪽</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">Day 2 (D-7)</td>
+<td style="text-align: left;"><code>Day2_통계가족.html</code></td>
+<td style="text-align: left;">통계 가족</td>
+<td style="text-align: left;">1–5쪽</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">Day 3 (D-6)</td>
+<td style="text-align: left;"><code>Day3_각도가족.html</code></td>
+<td style="text-align: left;">각도 가족</td>
+<td style="text-align: left;">1–5쪽</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">Day 4 (D-5)</td>
+<td style="text-align: left;"><code>Day4_원과부채꼴.html</code></td>
+<td style="text-align: left;">원 · 부채꼴</td>
+<td style="text-align: left;">1–4쪽</td>
+<td style="text-align: left;">5쪽</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">Day 5 (D-4)</td>
+<td style="text-align: left;"><code>Day5_입체겉넓이부피.html</code></td>
+<td style="text-align: left;">입체 겉넓이 · 부피</td>
+<td style="text-align: left;">1–5쪽</td>
+<td style="text-align: left;">6쪽</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">Day 6 (D-3)</td>
+<td style="text-align: left;"><code>Day6_공간가족_5점재도전.html</code></td>
+<td style="text-align: left;">공간 가족 + 5점 재도전(하나만) + 오답 대청소</td>
+<td style="text-align: left;">1–3쪽 + 고른 재도전 세트 쪽 (아래 표)</td>
+<td style="text-align: left;">4쪽</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">Day 7 (D-2)</td>
+<td style="text-align: left;"><code>Day7_실전리허설_20문항.html</code></td>
+<td style="text-align: left;">실전 리허설 30분</td>
+<td style="text-align: left;">1–5쪽</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: center;">☐</td>
+</tr>
+</tbody>
+</table>
+<p>Day 6 — 5점 재도전은 <strong>한 세트만</strong> 고르고 그 쪽만 인쇄합니다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">재도전 세트</th>
+<th style="text-align: left;">쪽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">재도전 A · 각도 5점</td>
+<td style="text-align: left;">5쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">재도전 B · 상대도수 비교</td>
+<td style="text-align: left;">6쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">재도전 C · 대푯값 종합</td>
+<td style="text-align: left;">7쪽</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s2">2. 시험 전날 (4시간)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">교시</th>
+<th style="text-align: left;">열 파일</th>
+<th style="text-align: left;">인쇄할 쪽</th>
+<th style="text-align: center;">체크</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1교시</td>
+<td style="text-align: left;"><code>Day8_시험전날_1교시_실전모의고사_24문항.html</code></td>
+<td style="text-align: left;">전체 1–8쪽 (공식 백지 · 모의고사 · 답안 칸)</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">2교시</td>
+<td style="text-align: left;"><code>Day8_시험전날_2교시_채점분석_재풀이.html</code></td>
+<td style="text-align: left;">채점지 1쪽 (화면 채점기를 쓰면 인쇄 생략)</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">3교시</td>
+<td style="text-align: left;"><code>Day8_시험전날_3교시_쌍둥이보강_뼈대카드.html</code></td>
+<td style="text-align: left;">틀린 [M] 번호의 쪽만 (아래 표) + 뼈대 카드 13쪽</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">4교시</td>
+<td style="text-align: left;"><code>Day8_시험전날_4교시_마무리_시험장리허설.html</code></td>
+<td style="text-align: left;">1–2, 5쪽 (공식 백지 · 서술형 다시 쓰기 · 시험장 루틴 · 아침 카드). 데일리 6 다시 풀기는 고른 세트 쪽만</td>
+<td style="text-align: center;">☐</td>
+</tr>
+</tbody>
+</table>
+<p>3교시 — [M]에서 틀린 번호의 쌍둥이 쪽만 인쇄합니다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">[M] 번호 · 유형</th>
+<th style="text-align: left;">쪽</th>
+<th style="text-align: left;">[M] 번호 · 유형</th>
+<th style="text-align: left;">쪽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">[M]1번 · 중점</td>
+<td style="text-align: left;">1쪽</td>
+<td style="text-align: left;">[M]2번 · 공간 위치 관계</td>
+<td style="text-align: left;">1쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">[M]3번 · 엇각 방정식 → 각의 크기</td>
+<td style="text-align: left;">2쪽</td>
+<td style="text-align: left;">[M]4번 · 평각 나누기</td>
+<td style="text-align: left;">2쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">[M]5번 · 각뿔 · 각뿔대 개수</td>
+<td style="text-align: left;">3쪽</td>
+<td style="text-align: left;">[M]6번 · 대각선 총 개수</td>
+<td style="text-align: left;">3쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">[M]7번 · 정다각형 내각 · 외각</td>
+<td style="text-align: left;">3쪽</td>
+<td style="text-align: left;">[M]8번 · 부채꼴 ½rl (지름)</td>
+<td style="text-align: left;">3쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">[M]9번 · 색칠한 넓이</td>
+<td style="text-align: left;">4쪽</td>
+<td style="text-align: left;">[M]10번 · 정다면체</td>
+<td style="text-align: left;">4쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">[M]11번 · 회전체 단면</td>
+<td style="text-align: left;">5쪽</td>
+<td style="text-align: left;">[M]12번 · 원기둥 겉넓이</td>
+<td style="text-align: left;">5쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">[M]13번 · 원뿔 겉넓이 (지름)</td>
+<td style="text-align: left;">6쪽</td>
+<td style="text-align: left;">[M]14번 · 반구 겉넓이</td>
+<td style="text-align: left;">6쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">[M]15번 · 평균 · 중앙값 · 최빈값</td>
+<td style="text-align: left;">7쪽</td>
+<td style="text-align: left;">[M]16번 · 상대도수로 전체 → 도수</td>
+<td style="text-align: left;">7쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">[M]17번 · 찢어진 도수분포표</td>
+<td style="text-align: left;">7쪽</td>
+<td style="text-align: left;">[M]18번 · 극단값과 대푯값</td>
+<td style="text-align: left;">8쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">[M]19번 · 2번 꺾인 평행선</td>
+<td style="text-align: left;">8쪽</td>
+<td style="text-align: left;">[M]20번 · 자료 추가 · 모르는 값 → 중앙값</td>
+<td style="text-align: left;">9쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">[M]21번 · 오각별</td>
+<td style="text-align: left;">9쪽</td>
+<td style="text-align: left;">[M]22번 · 울타리 끈 (후순위)</td>
+<td style="text-align: left;">10쪽</td>
+</tr>
+<tr>
+<td style="text-align: left;">[M]23번 · 원뿔대 부피 (후순위)</td>
+<td style="text-align: left;">11쪽</td>
+<td style="text-align: left;">[M]24번 · 두 집단 상대도수</td>
+<td style="text-align: left;">12쪽</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s3">3. 선택 자료 — 여유 있는 날에만</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">자료</th>
+<th style="text-align: left;">열 파일</th>
+<th style="text-align: left;">언제</th>
+<th style="text-align: left;">하루 시간</th>
+<th style="text-align: left;">체크 (Day 2 · 3 · 4 · 5 · 6 · 7)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">오답 15분 세트</td>
+<td style="text-align: left;"><code>문제풀이/보충1_오답유형_15분_7세트.html</code></td>
+<td style="text-align: left;">Day 2–7 중 여유 있는 날, ④ 1세트 + ③ 일부 대신 (세트는 1번부터 차례로)</td>
+<td style="text-align: left;">15분</td>
+<td style="text-align: left;">☐ ☐ ☐ ☐ ☐ ☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">계산 5분 드릴</td>
+<td style="text-align: left;"><code>문제풀이/보충3_계산실수방지_5분드릴.html</code></td>
+<td style="text-align: left;">등교 전 등 루틴 밖</td>
+<td style="text-align: left;">5분</td>
+<td style="text-align: left;">☐ ☐ ☐ ☐ ☐ ☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">개념 OX 30문항</td>
+<td style="text-align: left;"><code>문제풀이/보충4_개념OX퀴즈_30문항.html</code></td>
+<td style="text-align: left;">Day 7 루틴 뒤 한 번</td>
+<td style="text-align: left;">10분</td>
+<td style="text-align: left;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">공식 빠른 찾기 · 그림 가이드</td>
+<td style="text-align: left;"><code>핵심요약/01_…</code> · <code>02_…</code></td>
+<td style="text-align: left;">공식이 안 떠오를 때만</td>
+<td style="text-align: left;">1–5분</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">서술형 6유형</td>
+<td style="text-align: left;"><code>문제풀이/보충2_서술형_6유형.html</code></td>
+<td style="text-align: left;">Day 3 · 5 · 6 서술형 사다리 때, 시험 전날 4교시</td>
+<td style="text-align: left;">10–15분</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s4">4. 시험 당일</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">할 것</th>
+<th style="text-align: left;">열 파일</th>
+<th style="text-align: center;">체크</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">아침 카드 5분 + 10분 전 요약</td>
+<td style="text-align: left;"><code>핵심요약/03_시험10분전_핵심요약.html</code> (인쇄 2쪽)</td>
+<td style="text-align: center;">☐</td>
+</tr>
+</tbody>
+</table>
+<p>하루를 빠졌거나 밀렸을 때는 계획서 §3 '하루를 빠졌거나 밀렸을 때'를 따릅니다. 밀린 날에는 선택 자료를 하지 않습니다.</p>
+<hr />
+
+<h2 id="g1">5. 자료 한눈에</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">자료</th>
+<th style="text-align: left;">언제</th>
+<th style="text-align: left;">시간</th>
+<th style="text-align: left;">어떻게</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="핵심요약/01_핵심공식_언제쓰나_빠른찾기.html"><code>「핵심 공식 빠른 찾기」</code></a></td>
+<td style="text-align: left;">매일 공부 중 · 문제가 막힐 때</td>
+<td style="text-align: left;">1–3분</td>
+<td style="text-align: left;">문제의 신호 단어로 색인표를 찾고, 흐름도로 공식을 고른다</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="핵심요약/02_핵심공식_그림으로_이해하기.html"><code>「핵심 공식, 그림으로 이해하기」</code></a></td>
+<td style="text-align: left;">공식이 왜 그런지 모를 때 · 처음 배우는 날</td>
+<td style="text-align: left;">5–10분</td>
+<td style="text-align: left;">움직이는 그림을 먼저 보고, 쉬운 예제부터 푼다</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="핵심요약/03_시험10분전_핵심요약.html"><code>「시험 10분 전 핵심 요약」</code></a></td>
+<td style="text-align: left;">시험 당일 시험 시작 10분 전</td>
+<td style="text-align: left;">10분</td>
+<td style="text-align: left;">함정 → 공식 가리고 떠올리기 → 시간 배분 → 마음 다잡기</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="문제풀이/보충1_오답유형_15분_7세트.html"><code>「보충 1 · 오답 유형 15분 세트 (문제지)」</code></a></td>
+<td style="text-align: left;">Day 2–7 중 여유 있는 날 (선택)</td>
+<td style="text-align: left;">15분</td>
+<td style="text-align: left;">5문항 10분 풀이 + 5분 채점 · 처방</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="문제풀이/보충1_오답유형_15분_7세트.html"><code>「보충 1 · 오답 유형 15분 세트 (해설지)」</code></a></td>
+<td style="text-align: left;">오답 세트를 푼 직후</td>
+<td style="text-align: left;">위 15분 안</td>
+<td style="text-align: left;">문제 이해 → 단계별 풀이 → 틀렸다면 여기! → 핵심 공식</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="문제풀이/보충2_서술형_6유형.html"><code>「보충 2 · 서술형 답안 쓰기 6유형」</code></a></td>
+<td style="text-align: left;">서술형 문제를 연습할 때 · 시험 전날 4교시 '서술형 다시 쓰기'</td>
+<td style="text-align: left;">10–15분</td>
+<td style="text-align: left;">4줄 형식(식 → 대입 → 계산 → 답·단위)과 6유형 모범 답안 · 감점 사례 · 문장 틀</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="문제풀이/보충3_계산실수방지_5분드릴.html"><code>「보충 3 · 계산 실수 방지 5분 드릴」</code></a></td>
+<td style="text-align: left;">매일 (Day 1–7) 공부 시작 전 몸풀기</td>
+<td style="text-align: left;">5분</td>
+<td style="text-align: left;">소수 나눗셈 · 약분 · π 계산 · 이항 · 비례식 6문항, 틀린 칸은 '실수 포인트'만 다시 읽기</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="문제풀이/보충4_개념OX퀴즈_30문항.html"><code>「보충 4 · 개념 OX 퀴즈 30문항」</code></a></td>
+<td style="text-align: left;">Day 6 대청소 전 또는 시험 전날</td>
+<td style="text-align: left;">10분</td>
+<td style="text-align: left;">3초 안에 O/X → 틀린 번호만 이유와 반례 읽기 → 다시 볼 절로 이동</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#s1"><code>「하루 1장 체크리스트 (이 문서 1–4절)」</code></a></td>
+<td style="text-align: left;">매일 시작 전 (인쇄해서 책상 앞에)</td>
+<td style="text-align: left;">1분</td>
+<td style="text-align: left;">오늘 열 파일 · 인쇄할 쪽 · 체크 칸을 한 줄로 확인</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="g2">6. 하루 공부에 끼워 넣는 법</h2>
+<p>하루 학습 시간 40–50분을 넘기지 않도록, 오답 세트는 <strong>Day 2–7 중 여유 있는 날에만</strong> 넣고 ④ 사다리 1세트와 ③ 쉬운 확보 일부를 바꿉니다. ① 공식 백지 · ② 데일리 6 · ⑤ 오답 처방은 어떤 경우에도 줄이지 않습니다. Day 1(진단 날)과 시험 전날에는 넣지 않습니다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">블록</th>
+<th style="text-align: left;">원래 45분 루틴</th>
+<th style="text-align: left;">오답 세트를 넣은 날</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">① 공식 백지 12</td>
+<td style="text-align: left;">4분</td>
+<td style="text-align: left;">4분</td>
+</tr>
+<tr>
+<td style="text-align: left;">② 데일리 6</td>
+<td style="text-align: left;">6분</td>
+<td style="text-align: left;">6분</td>
+</tr>
+<tr>
+<td style="text-align: left;">③ 쉬운 확보</td>
+<td style="text-align: left;">10분</td>
+<td style="text-align: left;">6분 (2–3문항)</td>
+</tr>
+<tr>
+<td style="text-align: left;">④ 유사문제 사다리</td>
+<td style="text-align: left;">17분 (2세트)</td>
+<td style="text-align: left;">9분 (1세트)</td>
+</tr>
+<tr>
+<td style="text-align: left;">⑤ 오답 처방 + 어제 오답</td>
+<td style="text-align: left;">8분</td>
+<td style="text-align: left;">8분 (그대로)</td>
+</tr>
+<tr>
+<td style="text-align: left;">15분 오답 세트</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">15분</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>합계</strong></td>
+<td style="text-align: left;"><strong>45분</strong></td>
+<td style="text-align: left;"><strong>48분</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>시간이 남는 날에는 루틴을 그대로 하고 오답 세트를 따로 15분 합니다(등교 전 · 자기 전).</li>
+<li>시험 전날에는 오답 세트를 새로 풀지 않고 4시간 플랜대로만 합니다.</li>
+<li>5분 계산 드릴(07)은 등교 전에 따로 하거나, 그날 ③ 쉬운 확보를 한 문항 줄여 시작 전에 넣습니다. 하루 합계가 50분을 넘지 않게 합니다.</li>
+</ul>
+<hr />
+<h2 id="g3">7. 문제가 막힐 때 — 찾아보는 순서</h2>
+<ol>
+<li><strong>01 빠른 찾기</strong>: 문제의 신호 단어(예: "둘레", "평균이 ○일 때", "찢어진")로 공식과 함정을 찾습니다.</li>
+<li><strong>02 그림으로 이해하기</strong>: 공식이 와닿지 않으면 그 절의 그림을 보고 쉬운 예제 하나를 풉니다.</li>
+<li><strong>그날 HTML 해설지</strong>: 원래 문제로 돌아가 해설에서 '다음 단계 ▶'를 한 번만 눌러 1단계만 보고 다시 풉니다.</li>
+</ol>
+<hr />
+</main>
+<script>window.SHEET_CFG={};</script><script>(function () {
+  "use strict";
+  const CFG = window.SHEET_CFG || {};
+
+  /* ---------- 1. 문제지 A4 2단 배치 ---------- */
+  function paginate() {
+    const flow = document.getElementById("qflow");
+    const sheet = document.getElementById("sheet");
+    if (!flow || !sheet) return;
+    const blocks = Array.from(flow.children);
+    let pageNo = 0, page, cols, ci;
+    function newPage(first) {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      const head = first ? document.getElementById("ehead-tpl").innerHTML
+        : `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div>`;
+      page.innerHTML = head + '<div class="cols"><div class="col"></div><div class="col"></div></div>' +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      cols = page.querySelectorAll(".col");
+      ci = 0;
+    }
+    function newFull() {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      page.innerHTML = `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div><div class="fullp"></div>` +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      return page.querySelector(".fullp");
+    }
+    let first = true;
+    blocks.forEach((b) => {
+      if (b.classList.contains("fullpage")) {
+        const fp = newFull();
+        fp.appendChild(b);
+        page = null;
+        return;
+      }
+      if (!page || !cols) { newPage(first); first = false; }
+      if (b.classList.contains("colbreak") && cols[ci].children.length) { advance(); }
+      if (b.classList.contains("pagebreak") && (cols[0].children.length || cols[1].children.length)) { newPage(false); }
+      let col = cols[ci];
+      col.appendChild(b);
+      if (col.scrollHeight > col.clientHeight + 2 && col.children.length > 1) {
+        col.removeChild(b);
+        const prev = col.lastElementChild;
+        const orphan = prev && prev.classList.contains("secb") && col.children.length > 1 ? prev : null;
+        if (orphan) col.removeChild(orphan);   // 섹션 제목이 단 끝에 홀로 남지 않게 함께 이동
+        advance();
+        if (orphan) cols[ci].appendChild(orphan);
+        cols[ci].appendChild(b);
+      }
+    });
+    function advance() {
+      if (ci === 0) ci = 1; else { newPage(false); }
+    }
+    const pages = sheet.querySelectorAll(".page");
+    pages.forEach((p, i) => { const pn = p.querySelector(".pn"); if (pn) pn.textContent = `${i + 1} / ${pages.length}`; });
+    flow.remove();
+  }
+
+  /* ---------- 2. 해설 단계 재생 ---------- */
+  function setupPlayers() {
+    document.querySelectorAll(".ex").forEach((card) => {
+      const steps = Array.from(card.querySelectorAll(".steps li"));
+      const ovs = Array.from(card.querySelectorAll("[data-s]"));
+      const blks = Array.from(card.querySelectorAll(".blk"));
+      const cnt = card.querySelector(".cnt");
+      const n = steps.length;
+      let k = CFG.openSteps ? n : 0;
+      let timer = null;
+      function render() {
+        steps.forEach((li, i) => { li.classList.toggle("hid", i >= k); li.classList.toggle("cur", i === k - 1); });
+        ovs.forEach((o) => { const on = +o.dataset.s <= k; if (on && !o.classList.contains("on")) { o.classList.add("on"); } else if (!on) o.classList.remove("on"); });
+        const sortOn = ovs.some((o) => o.dataset.a === "sort" && +o.dataset.s <= k);
+        blks.forEach((g) => { g.style.transform = sortOn ? `translateX(${g.dataset.dx}px)` : "translateX(0px)"; });
+        if (cnt) cnt.textContent = `${k} / ${n} 단계`;
+      }
+      card.querySelector(".b-next")?.addEventListener("click", () => { if (k < n) { k++; render(); } });
+      card.querySelector(".b-prev")?.addEventListener("click", () => { if (k > 0) { k--; render(); } });
+      card.querySelector(".b-all")?.addEventListener("click", () => { k = n; render(); });
+      card.querySelector(".b-reset")?.addEventListener("click", () => { k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
+      card.querySelector(".b-play")?.addEventListener("click", () => {
+        if (timer) { clearInterval(timer); timer = null; return; }
+        k = 0; ovs.forEach((o) => o.classList.remove("on")); render();
+        timer = setInterval(() => { if (k >= n) { clearInterval(timer); timer = null; return; } k++; render(); }, 2200);
+      });
+      card._all = () => { k = n; render(); };
+      render();
+    });
+  }
+
+  /* ---------- 3. 인쇄 ---------- */
+  function setupPrint() {
+    const all = () => document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+    document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => {
+      document.body.classList.remove("print-q", "print-a");
+      if (b.dataset.print !== "all") document.body.classList.add("print-" + b.dataset.print);
+      all();
+      setTimeout(() => window.print(), 300);
+    }));
+    window.addEventListener("afterprint", () => document.body.classList.remove("print-q", "print-a"));
+    window.addEventListener("beforeprint", all);
+    document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => {
+      document.getElementById(b.dataset.goto)?.scrollIntoView({ behavior: "smooth" });
+    }));
+  }
+
+  /* ---------- 3-1. PDF 메뉴 · 저장 안내 ---------- */
+  function setupPdf() {
+    const m = document.querySelector(".pdfm"), modal = document.getElementById("pdf-modal");
+    if (!m) return;
+    m.querySelector(".pdf-toggle").addEventListener("click", (e) => { e.stopPropagation(); m.classList.toggle("open"); });
+    document.addEventListener("click", () => m.classList.remove("open"));
+    let kind = "all";
+    m.querySelectorAll("[data-pdfsave]").forEach((b) => b.addEventListener("click", () => { kind = b.dataset.pdfsave; modal.classList.add("show"); }));
+    modal.querySelector(".cancel").addEventListener("click", () => modal.classList.remove("show"));
+    modal.querySelector(".go").addEventListener("click", () => {
+      modal.classList.remove("show");
+      document.body.classList.remove("print-q", "print-a");
+      if (kind !== "all") document.body.classList.add("print-" + kind);
+      document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+      const old = document.title;
+      document.title = old.split(" — ")[0] + (kind === "q" ? " 문제지" : kind === "a" ? " 해설지" : " 전체");
+      setTimeout(() => { window.print(); document.title = old; }, 350);
+    });
+    // 미리 만든 PDF가 없으면(파일로 열었을 때 확인 불가) 링크는 그대로 둔다
+  }
+
+  /* ---------- 4. 타이머 ---------- */
+  function setupTimer() {
+    const box = document.querySelector(".timer");
+    if (!box) return;
+    const tv = box.querySelector(".tv");
+    let total = (+box.dataset.min || 45) * 60, left = total, h = null;
+    const show = () => { const m = Math.floor(left / 60), s = left % 60; tv.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; box.classList.toggle("warn", left <= 300 && left > 0); };
+    box.querySelector(".t-go").addEventListener("click", (e) => {
+      if (h) { clearInterval(h); h = null; e.target.textContent = "시작"; return; }
+      e.target.textContent = "멈춤";
+      h = setInterval(() => { if (left > 0) { left--; show(); } else { clearInterval(h); h = null; tv.textContent = "종료!"; } }, 1000);
+    });
+    box.querySelector(".t-rs").addEventListener("click", () => { clearInterval(h); h = null; left = total; box.querySelector(".t-go").textContent = "시작"; show(); });
+    show();
+  }
+
+  function init() {
+    paginate();
+    setupPlayers();
+    setupPrint();
+    setupPdf();
+    setupTimer();
+    if (window.SHEET_EXTRA) window.SHEET_EXTRA();
+  }
+  const go = () => (document.fonts && document.fonts.ready ? document.fonts.ready.then(init) : init());
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script><script>
+(function () {
+  "use strict";
+  // 인쇄(또는 PDF 저장) 직전에 모든 해설(details)을 펼치고, 끝나면 원래 상태로 돌린다.
+  var saved = [];
+  function openAll() {
+    saved = [];
+    document.querySelectorAll("details").forEach(function (d) { saved.push([d, d.open]); d.open = true; });
+  }
+  function restore() {
+    saved.forEach(function (p) { p[0].open = p[1]; });
+    saved = [];
+  }
+  window.addEventListener("beforeprint", openAll);
+  window.addEventListener("afterprint", restore);
+})();
+</script></body></html>
