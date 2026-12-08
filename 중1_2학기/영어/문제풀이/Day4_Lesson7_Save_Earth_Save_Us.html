@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 4 · Lesson 7 Save Earth, Save Us — make + 목적어 + 형용사 · that — 문제지 · 정답 해설</title><style>/* ============ 기본 ============ */
+:root{--ink:#111;--muted:#5b6270;--line:#222;--soft:#eef1f5;--red:#e5383b;--blue:#1f6feb;--grn:#1a9e5a;--org:#f08c00;--pur:#7b3fe4;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","BatangChe",serif;
+  --sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#d9dde3;color:var(--ink);font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;font-size:.86em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em}
+.frac>span:last-child{padding:0 .15em}
+.box{border:1.6px solid var(--red);padding:0 .25em;border-radius:3px}
+b{font-weight:700}
+
+/* ============ 도구 막대 (화면 전용) ============ */
+.toolbar{position:sticky;top:0;z-index:50;background:#20262e;color:#fff;display:flex;gap:8px;align-items:center;padding:8px 14px;flex-wrap:wrap;font-size:14px}
+.toolbar .ttl{font-weight:700;margin-right:auto}
+.toolbar button,.ctrl button{font-family:var(--sans);border:0;border-radius:7px;padding:6px 11px;font-size:13px;cursor:pointer;background:#e9edf2;color:#111}
+.toolbar button.pri{background:#ffd43b}
+.toolbar a{color:#9cc4ff}
+.timer{display:flex;align-items:center;gap:6px;background:#2f3741;border-radius:8px;padding:3px 8px}
+.timer .tv{font:700 18px/1 ui-monospace,Menlo,monospace;min-width:64px;text-align:center}
+.timer.warn .tv{color:#ff6b6b;animation:pulse 1s infinite}
+
+/* ============ A4 시험지 페이지 ============ */
+.sheet{padding:18px 0 40px}
+.page{width:210mm;height:297mm;margin:0 auto 18px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:11mm 11mm 9mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ehead{border:2px solid var(--line);margin-bottom:5mm}
+.ehead .r1{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.ehead .r2{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 10px 6px}
+.ehead .subj{font:800 30px/1 var(--serif);letter-spacing:.5em;padding-left:.5em}
+.ehead .day{font-size:14px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:4px 8px}
+.ehead .r3{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr 1.2fr;border-top:1px solid var(--line);font-size:12px}
+.ehead .r3 div{border-right:1px solid var(--line);padding:5px 7px;height:28px}
+.ehead .r3 div:last-child{border-right:0}
+.notice{font-size:11.5px;line-height:1.55;border:1px dashed #888;padding:5px 9px;margin-bottom:4mm;font-family:var(--serif)}
+.phead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-bottom:1.5px solid var(--line);padding-bottom:3px;margin-bottom:4mm}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;position:relative;min-height:0}
+.cols:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #555}
+.col{overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.pfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid #999;padding-top:3px;margin-top:3mm}
+.fullp{flex:1;min-height:0;overflow:hidden}
+
+/* 문제 */
+.q{font-family:var(--serif);font-size:13.6px;line-height:1.72;margin:0 0 6.5mm;break-inside:avoid}
+.q .qn{font-family:var(--sans);font-weight:800;font-size:15px;margin-right:4px}
+.q .pts{font-family:var(--sans);font-size:11.5px;font-weight:700;margin-left:4px;white-space:nowrap}
+.q .src{font-family:var(--sans);font-size:10px;color:#8a8f98;margin-left:4px}
+.q .fig{text-align:center;margin:5px 0 3px}
+.q .fig svg{width:100%;height:auto}
+.q .cho{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:2px 10px;margin-top:4px}
+.q .cho span{white-space:nowrap}
+.q .cho.c3{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:22px}
+.q .cho.c2{grid-template-columns:1fr 1fr}
+.q .cho.c1 span{white-space:normal}
+.q .cho.c1{grid-template-columns:1fr}
+.q .sub{margin:2px 0 0 4px}
+.q .ansline{margin-top:7px;border-bottom:1px solid #aaa;height:22px;font-size:11px;color:#999;font-family:var(--sans)}
+.q .wbox{border:1px solid #999;height:34mm;margin-top:6px;border-radius:2px;font-size:10.5px;color:#999;padding:3px 6px;font-family:var(--sans)}
+.q .oxbox{display:flex;gap:14px;margin-top:6px;font:800 16px/1 var(--sans)}
+.q .oxbox span{display:inline-grid;place-items:center;width:34px;height:30px;border:1.6px solid #333;border-radius:50%}
+.x .ic{background:#f08c00}
+.xbox{background:#fff8ec;border:1.5px solid #f3cf8f;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.rung{display:inline-block;font:700 10.5px/1 var(--sans);border-radius:999px;padding:3px 7px;margin-right:5px;vertical-align:2px}
+.rung.r1{background:#e7f0ff;color:#1f4fb3}.rung.r2{background:#e6f7ee;color:#11734a}.rung.r3{background:#fff1dc;color:#a35b00}.rung.ch{background:#fde7ea;color:#b4232b}.rung.rd{background:#efe8fd;color:#5a2bbf}
+.secb{font:800 13px/1.3 var(--sans);background:#20262e;color:#fff;padding:5px 9px;margin:0 0 4mm;border-radius:3px;break-after:avoid}
+.secb small{font-weight:500;opacity:.85;margin-left:6px}
+.tbl{border-collapse:collapse;margin:4px auto;font-size:12.5px;font-family:var(--sans)}
+.tbl th,.tbl td{border:1px solid #444;padding:3px 10px;text-align:center}
+.tbl th{background:#f0f2f5}
+.tbl.sl td.lv{text-align:left;letter-spacing:.35em}
+.tbl td.torn{background:repeating-linear-gradient(135deg,#f4f4f4 0 6px,#e3e3e3 6px 12px);min-width:60px;position:relative}
+.tbl td.torn:after{content:"(찢어짐)";font-size:10px;color:#999}
+.tbl td.torn .fillv{position:relative;z-index:2;background:#fff;padding:0 6px;font-weight:800;color:var(--red)}
+.tbl td.torn:has(.fillv.on):after{content:""}
+.tcap{font-size:11px;color:var(--muted);text-align:center}
+.blank12{width:100%;border-collapse:collapse;font-size:12.5px}
+.blank12 th,.blank12 td{border:1px solid #444;padding:5px 7px;vertical-align:top}
+.blank12 td.w{height:15mm}
+.omr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;font-size:12px}
+.omr div{border-bottom:1px solid #999;padding:3px 2px}
+
+/* ============ 해설지 ============ */
+.ans{width:210mm;margin:0 auto;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:12mm 12mm 14mm}
+.ahead{border:2px solid var(--line);text-align:center;padding:8px;margin-bottom:6mm}
+.ahead h1{font:800 22px/1.3 var(--serif);margin:0}
+.ahead p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.akey{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6mm}
+.akey td,.akey th{border:1px solid #555;padding:4px 6px;text-align:center}
+.akey th{background:#f0f2f5}
+.how{background:#f6f8fb;border:1px solid #d6dce4;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:1.6;margin-bottom:6mm}
+.ex{border:1.5px solid #c9d1dc;border-radius:10px;margin:0 0 7mm;break-inside:avoid;overflow:hidden}
+.ex .eh{display:flex;align-items:center;gap:8px;background:#20262e;color:#fff;padding:7px 12px;font-size:13.5px}
+.ex .eh .no{font-weight:800;font-size:16px}
+.ex .eh .tag{background:#3a4350;border-radius:5px;padding:2px 7px;font-size:11.5px}
+.ex .eh .ok{margin-left:auto;background:#ffd43b;color:#111;border-radius:6px;padding:3px 9px;font-weight:800}
+.ex .eb{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;padding:10px 12px}
+.ex .eb.nofig{grid-template-columns:1fr}
+.ex .qtext{margin:10px 12px 0;font-family:var(--serif);font-size:13px;line-height:1.65;background:#fafbfc;border-left:4px solid #c9d1dc;padding:6px 10px}
+.ex .qtext .cho{display:flex;flex-wrap:wrap;gap:4px 16px}
+.blk-t{font:800 13px/1.3 var(--sans);margin:8px 0 4px;display:flex;align-items:center;gap:6px}
+.blk-t .ic{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;color:#fff;font-size:12px}
+.u .ic{background:#1f6feb}.s .ic{background:#1a9e5a}.w .ic{background:#e5383b}.k .ic{background:#7b3fe4}
+.u ul{margin:2px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:6px 8px 6px 34px;margin:4px 0;border-radius:7px;font-size:13px;line-height:1.6;background:#f3f8f5;transition:opacity .4s,transform .4s}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:8px;top:7px;width:19px;height:19px;border-radius:50%;background:var(--grn);color:#fff;font:700 11px/19px var(--sans);text-align:center}
+.steps li .sh{font-weight:800;color:#11734a;margin-right:4px}
+.steps li.hid{opacity:0;transform:translateY(6px);height:0;padding:0 8px 0 34px;margin:0;overflow:hidden}
+.steps li.cur{outline:2px solid var(--grn);background:#e3f4ea}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.ctrl button{padding:5px 10px;font-size:12px}
+.ctrl button.nx{background:#1a9e5a;color:#fff}
+.ctrl .cnt{font-size:11.5px;color:var(--muted);align-self:center;margin-left:4px}
+.wbox2{background:#fff4f4;border:1.5px solid #f3b4b6;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.kbox{background:#f6f1ff;border:1.5px solid #cdb8f7;border-radius:8px;padding:6px 10px;font-size:12.8px;line-height:1.6}
+.kbox .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;display:block;margin:2px 0}
+.kbox .km{color:#5a2bbf}
+.fx{position:sticky;top:60px;align-self:start;text-align:center}
+.fx svg{width:100%;height:auto;background:#fff;border:1px solid #e3e7ed;border-radius:8px}
+.rub{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.rub td,.rub th{border:1px solid #bbb;padding:4px 6px}
+.rub th{background:#f3f4f6}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1.5px solid #cdb8f7;border-radius:10px;padding:8px 10px;break-inside:avoid;background:#fcfaff}
+.card h4{margin:0 0 4px;font-size:14px;color:#5a2bbf}
+.card .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.7}
+.card .why,.card .memo,.card .trap{font-size:12.3px;line-height:1.55;margin-top:4px}
+.card .memo{color:#5a2bbf;font-weight:700}
+.card .trap{color:#b4232b}
+.card svg{width:100%;max-width:220px;height:auto;display:block;margin:4px auto 0}
+h2.ah{font:800 17px/1.3 var(--sans);border-bottom:2px solid #20262e;padding-bottom:4px;margin:8mm 0 4mm}
+
+/* ============ SVG 오버레이 애니메이션 ============ */
+.fg .tl{font-family:var(--serif)}
+.fg .bgw{paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ov{opacity:0;transition:opacity .45s}
+.ov.on{opacity:1}
+.ov.on[data-a="draw"] line,.ov.on[data-a="draw"] path,.ov.on[data-a="draw"] polyline{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.3s ease forwards}
+.ov.on[data-a="pop"]{animation:pop .55s ease}
+.ov.on[data-a="pulse"]{animation:pulse 1.1s ease 2}
+.ov.hlc{display:none}.ov.hlc.on{display:inline;color:var(--red);font-weight:800;background:#ffe3e3;border-radius:3px}
+.ov.hlc.on+.base-under{display:none}
+.blk{transition:transform 1.1s cubic-bezier(.5,.1,.2,1);transform-box:fill-box}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+g.ov[data-a="pop"]{transform-box:fill-box;transform-origin:center}
+
+/* ============ PDF 메뉴 · 안내 창 (화면 전용) ============ */
+.pdfm{position:relative}
+.pdfm .menu{display:none;position:absolute;right:0;top:110%;background:#fff;color:#111;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:6px;min-width:210px;z-index:60}
+.pdfm.open .menu{display:block}
+.pdfm .menu a,.pdfm .menu button{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:6px;color:#111;text-decoration:none;font-size:13px;background:none}
+.pdfm .menu a:hover,.pdfm .menu button:hover{background:#eef1f5}
+.pdfm .menu hr{border:0;border-top:1px solid #e3e7ed;margin:4px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:80}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:12px;padding:18px 20px;max-width:440px;font-size:14px;line-height:1.7}
+.modal .box h3{margin:0 0 8px;font-size:16px}
+.modal .box ol{margin:4px 0 10px;padding-left:20px}
+.modal .box .row{display:flex;gap:8px;justify-content:flex-end}
+.modal .box button{border:0;border-radius:7px;padding:7px 13px;font-size:13px;cursor:pointer;background:#e9edf2}
+.modal .box button.pri{background:#1a9e5a;color:#fff;font-weight:700}
+
+/* ============ 인쇄 (A4) ============ */
+@page{size:A4;margin:0}
+@page sheet{size:A4;margin:0}
+@page ans{size:A4;margin:14mm 12mm 15mm 12mm;
+  @bottom-center{content:"정답 및 해설 · " counter(page);font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}
+@media print{
+  html,body{background:#fff;width:auto}
+  .toolbar,.ctrl,.noprint,.modal{display:none!important}
+  .sheet{padding:0}
+  .page{page:sheet;margin:0;box-shadow:none;break-after:page}
+  .sheet .page:last-child{break-after:auto}
+  .ans-wrap{page:ans;break-before:page}
+  .ans{box-shadow:none;width:auto;margin:0;padding:0}
+  .ahead,h2.ah{break-after:avoid}
+  h2.ah{margin:5mm 0 3mm;font-size:15px}
+  .how{margin-bottom:4mm;font-size:11.5px}
+  /* 해설 카드: 쪽 사이로 이어질 수 있게 하되, 작은 덩어리는 쪼개지 않음 */
+  .ex{break-inside:auto;margin-bottom:4mm;border-width:1.2px}
+  .ex .eh{break-after:avoid;padding:5px 10px;font-size:12.5px}
+  .ex .eb{grid-template-columns:1.5fr 1fr;gap:8px;padding:6px 9px}
+  .exh{break-inside:avoid;break-after:avoid}
+  .ex .qtext{font-size:12.3px;padding:4px 8px;margin:6px 9px 0}
+  .ecol>.blk-t.u,.ecol>.blk-t.u+ul{break-after:avoid}
+  .blk-t{margin:5px 0 3px;font-size:12px;break-after:avoid}
+  .u ul{font-size:12px;line-height:1.5;break-inside:avoid}
+  .steps li{font-size:12px;line-height:1.5;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li:before{top:5px}
+  .wbox2,.kbox{font-size:11.8px;line-height:1.5;padding:4px 8px}
+  .kbox .kf{font-size:12.5px}
+  .fx svg{max-height:62mm}
+  .steps li,.wbox2,.kbox,.xbox,.rub,.card,.akey tr,.fx{break-inside:avoid}
+  .cards{gap:6px}
+  .card{padding:6px 8px}
+  .card .why,.card .memo,.card .trap{font-size:11.5px}
+  .ov{opacity:1!important;animation:none!important;transition:none!important}
+  .ov *{animation:none!important;stroke-dashoffset:0!important}
+  .blk{transition:none!important}
+  .ov.hlc{display:inline}
+  .steps li.hid{opacity:1;transform:none;height:auto;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li.cur{outline:none}
+  .fx{position:static}
+  #scorer select{display:none}
+  body.print-q .ans-wrap{display:none}
+  body.print-a .sheet{display:none}
+  body.print-a .ans-wrap{break-before:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+.bogi{border:1.3px solid #333;border-radius:3px;margin:6px 0 4px;padding:9px 10px 6px;position:relative;font-size:13px;line-height:1.7}
+.bogi .bl{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;font:800 12px/1 var(--sans);letter-spacing:.3em}
+.ex .bogi{background:#fff}
+.jaryo{border:1px solid #888;background:#fafafa;margin:6px 0 4px;padding:7px 10px;font-size:12.8px;line-height:1.65}
+.jaryo .bl{display:block;font:800 11.5px/1.2 var(--sans);color:#333;margin-bottom:3px}
+.dtab{border-collapse:collapse;margin:4px auto;font:12px/1.45 var(--sans);width:100%}
+.dtab th,.dtab td{border:1px solid #777;padding:3px 6px;text-align:center;vertical-align:middle}
+.dtab th{background:#eef1f5}
+.dtab caption{caption-side:top;font-weight:700;font-size:11.5px;margin-bottom:2px;text-align:left}
+.dtm{display:block;color:#d62828;font-weight:800;font-size:11px}
+.fx .dtab{background:#fff}
+.jimun{border:1.2px solid #555;margin:6px 0 4px;padding:8px 11px;font-size:13px;line-height:1.78;text-align:justify;background:#fff}
+.jimun p{margin:0 0 4px;text-indent:.8em}
+.psg{margin:0 0 4mm}
+.psg .ph{font-family:var(--sans);font-weight:800;font-size:13px;margin-bottom:3px}
+.psg-a{border:1px dashed #7a8794;border-radius:6px;padding:6px 10px;margin:6px 0 10px;background:#fbfcfe;font-size:13px;line-height:1.7}
+.psg-a summary{font-weight:800;cursor:pointer;font-family:var(--sans)}
+@media print{.psg-a details{display:block}.psg-a details>*{display:block}}
+u{text-decoration-thickness:1.4px;text-underline-offset:2px}
+.en,.jimun,.dlg{font-family:"Times New Roman","Georgia",var(--serif)}
+.q .jimun,.q .dlg,.q .cho{font-size:14px}
+.jimun{text-align:left}
+.dlg{border:1.2px solid #555;margin:6px 0 4px;padding:6px 10px;font-size:13.6px;line-height:1.62;background:#fff;display:grid;grid-template-columns:auto 1fr;column-gap:7px}
+.dlg .sp{font-weight:700;white-space:nowrap}
+.dlg .ln{min-width:0}
+.dlg .full{grid-column:1 / span 2}
+.blank{display:inline-block;min-width:3.4em;border-bottom:1.3px solid #222;text-align:center;line-height:1.15;padding:0 2px;font-family:var(--sans);font-size:.86em;font-weight:700;vertical-align:baseline}
+.ex .dlg{background:#fff}
+</style>
+<style>@page ans{@top-left{content:"Day 4 · Lesson 7 Save Earth, Save Us — make + 목적어 + 형용사 · that · 정답 및 해설";font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}@top-right{content:"중학교 1학년 영어";font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}</style></head>
+<body>
+<div class="toolbar"><span class="ttl">Day 4 · Lesson 7 Save Earth, Save Us — make + 목적어 + 형용사 · that · 쉬운 확보 3 · 쌍둥이 2쌍 · 복합 1 (25분)</span>
+<button data-goto="sheet">문제지</button><button data-goto="answers">정답·해설</button>
+<button data-print="q">🖨 문제지 인쇄</button><button data-print="a">🖨 해설지 인쇄</button><button data-print="all">🖨 전체 인쇄</button>
+<span class="pdfm"><button class="pri pdf-toggle">📄 PDF ▾</button><div class="menu">
+<button data-pdfsave="q">💾 지금 화면 → 문제지 PDF로 저장</button><button data-pdfsave="a">💾 지금 화면 → 해설지 PDF로 저장</button><button data-pdfsave="all">💾 지금 화면 → 전체 PDF로 저장</button></div></span>
+<span class="timer" data-min="25">⏱ <span class="tv"></span><button class="t-go">시작</button><button class="t-rs">↺</button></span><a href="../index.html">목차</a></div>
+<div class="modal" id="pdf-modal"><div class="box"><h3>PDF로 저장하기</h3>인쇄 창이 열리면 아래처럼 설정한 뒤 [저장]을 누르세요.
+<ol><li>대상(프린터): <b>PDF로 저장</b></li><li>용지 크기: <b>A4</b> · 여백: <b>기본값</b> · 배율: <b>기본값(100%)</b></li><li>옵션: <b>배경 그래픽</b> 체크 · 머리글과 바닥글 해제</li></ol>
+<div class="row"><button class="cancel">취소</button><button class="pri go">인쇄 창 열기</button></div></div></div>
+<template id="ehead-tpl"><div class="ehead"><div class="r1"><span>2026학년도 2학기 기말고사 대비 · 중학교 1학년 · 영어 (NE능률 · 김기택) Lesson 4–7</span><span>D-5 · 25분</span></div>
+<div class="r2"><span class="subj">영어</span><span class="day">Day 4 · Lesson 7 Save Earth, Save Us — make + 목적어 + 형용사 · that</span></div>
+<div class="r3"><div>1학년</div><div>&nbsp;&nbsp;반</div><div>&nbsp;&nbsp;번</div><div>이름</div><div>시간</div><div>점수</div></div></div>
+<div class="notice">※ 오늘 25분 루틴: ① 핵심 개념 12 (3분, 매일 같은 내용) → ② 쉬운 확보 3문항 (3분, 다 맞히기) → ③ 쌍둥이 2쌍 (8분: 기출 원형을 풀고 채점 → 틀리면 해설 ① 문제 이해만 읽고 쌍둥이) → ④ 복합 1문항 (3분, 3단계 소거법) → ⑤ 채점 · 틀린 문제의 '틀렸다면 여기!' 읽기 (8분). 모든 문제: 질문의 부정어에 동그라미 → 빈칸 앞뒤의 동사 · 명사 확인 → 선택지 · ⓐ–ⓔ마다 O/X.</div></template>
+<div class="sheet" id="sheet"></div>
+<div id="qflow" style="position:absolute;left:-9999px;top:0;width:90mm"><div class="fullpage"><div class="secb">① 매일 같은 3분 — 핵심 개념 12<small>가리고 말하기 → 막힌 번호만 보기</small></div><table class="blank12"><tr><th>번호</th><th>단원</th><th>묻는 것</th><th>내가 쓴 답 (보지 않고)</th></tr><tr><td style="text-align:center;width:11mm">1</td><td style="width:24mm;text-align:center">4과</td><td style="width:56mm">should 문장의 모양 (긍정 · 부정)</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">2</td><td style="width:24mm;text-align:center">4과</td><td style="width:56mm">to부정사를 목적어로 쓰는 동사</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">3</td><td style="width:24mm;text-align:center">4과</td><td style="width:56mm">접속사 when</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">4</td><td style="width:24mm;text-align:center">5과</td><td style="width:56mm">재귀대명사 8개</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">5</td><td style="width:24mm;text-align:center">5과</td><td style="width:56mm">재귀 용법 vs 강조 용법</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">6</td><td style="width:24mm;text-align:center">5과</td><td style="width:56mm">목적을 나타내는 to부정사</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">7</td><td style="width:24mm;text-align:center">6과</td><td style="width:56mm">감각동사 뒤에 오는 말</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">8</td><td style="width:24mm;text-align:center">6과</td><td style="width:56mm">because vs because of</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">9</td><td style="width:24mm;text-align:center">7과</td><td style="width:56mm">make + 목적어 + ?</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">10</td><td style="width:24mm;text-align:center">7과</td><td style="width:56mm">접속사 that</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">11</td><td style="width:24mm;text-align:center">4 · 5과 표현</td><td style="width:56mm">경고 · 충고 / 의견 묻기</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">12</td><td style="width:24mm;text-align:center">6 · 7과 표현</td><td style="width:56mm">제안 / 알고 있는지 묻기 / 예시</td><td class="w" style="height:12.2mm"></td></tr></table><div class="secb" style="margin-top:4mm">함정 7종 — 모든 문제의 마지막 3초 검사</div><div style="font-size:12px;line-height:1.75;border:1px solid #444;padding:5px 8px"><b>① 부정 질문</b> '어색한 · 틀린 · 일치하지 않는 · 나머지와 다른'에 동그라미 · <b>② 개수 고르기</b> ⓐ–ⓔ 문장마다 O/X 먼저, 다 적고 개수 세기 · <b>③ 동사 모양</b> should · can · will · to 뒤는 동사원형 (should runs X · to goes X · want going X) · <b>④ -ly 함정</b> 감각동사 뒤 · make + 목적어 뒤는 형용사 (smells deliciously X · makes me sadly X) · <b>⑤ 짝 바꿔치기</b> because ↔ because of · look ↔ look like · him ↔ himself · 목적어 to ↔ 목적 to · <b>⑥ 겉모습 함정</b> 같은 that · to · when도 쓰임이 다르다 — that book(지시) vs think that(접속사) · go to school(전치사) vs want to go · <b>⑦ 본문 근거</b> 일치 문제는 근거 문장에 손가락 — never · always · only · all 같은 극단어와 숫자 바꿔치기 의심</div></div><div class="secb">② 쉬운 확보 — 공식 하나로 바로 맞히는 문제<small>1문항 1분 · 실수 0개가 목표</small></div><div class="q" id="q1"><span class="qn">1.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>다음 빈칸에 들어갈 말로 가장 알맞은 것은?<div class="jaryo">Saving water every day makes the Earth <span class="blank"></span>.</div><span class="src">7과 Save Earth, Save Us · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 54.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><text class="tl" x="69.7" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">주어</text><rect x="4.0" y="18.0" width="131.4" height="30.0" rx="6" stroke="#1f6feb" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="69.7" y="33.0" font-size="9.7" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Saving water every day</text><text class="tl" x="141.4" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="167.8" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">동사</text><rect x="147.3" y="18.0" width="40.9" height="30.0" rx="6" stroke="#e5383b" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="167.8" y="33.0" font-size="9.7" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">makes</text><text class="tl" x="194.2" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="230.9" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#1a9e5a" style="font-weight:700;">목적어</text><rect x="200.2" y="18.0" width="61.4" height="30.0" rx="6" stroke="#1a9e5a" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="230.9" y="33.0" font-size="9.7" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">the Earth</text><text class="tl" x="267.5" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="299.7" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#f08c00" style="font-weight:700;">형용사</text><rect x="273.5" y="18.0" width="52.5" height="30.0" rx="6" stroke="#f08c00" stroke-width="1.6" fill="#fff" fill-opacity="1" stroke-dasharray="5 3"/></svg></div><div class="cho c2"><span>① healthily</span><span>② healthy</span><span>③ health</span><span>④ to be healthy</span><span>⑤ healthiness</span></div></div><div class="q" id="q2"><span class="qn">2.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>다음 문장에서 접속사 <b>that</b>이 들어갈 가장 알맞은 곳은?<div class="jaryo">Olivia ⓐ and ⓑ Nari ⓒ believe ⓓ we ⓔ can save the Earth.</div>(뜻: 올리비아와 나리는 우리가 지구를 지킬 수 있다고 믿는다)<span class="src">7과 Save Earth, Save Us · 기출유형</span><div class="cho "><span>① ⓐ</span><span>② ⓑ</span><span>③ ⓒ</span><span>④ ⓓ</span><span>⑤ ⓔ</span></div></div><div class="q" id="q3"><span class="qn">3.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>다음 포스터를 보고, 나눈 대화의 빈칸에 들어갈 말로 가장 알맞은 것은?<span class="src">7과 Save Earth, Save Us · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 178.6" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="2.0" y="2.0" width="326.0" height="174.6" rx="8" stroke="#1f6feb" stroke-width="2.2" fill="#fffdf6" fill-opacity="1"/><rect x="2.0" y="2.0" width="326.0" height="46.0" rx="8" stroke="#1f6feb" stroke-width="0" fill="#1f6feb" fill-opacity="1"/><rect x="2.0" y="38.0" width="326.0" height="10.0" rx="0" stroke="#1f6feb" stroke-width="0" fill="#1f6feb" fill-opacity="1"/><text class="tl" x="165.0" y="18.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#fff" style="font-weight:700;">Earth Day Fair</text><text class="tl" x="165.0" y="34.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#fff" style="">Let's Protect Our Planet</text><circle cx="26.0" cy="25.0" r="15.0" stroke="#fff" stroke-width="0" fill="#fff" fill-opacity="0.9"/><g transform="translate(26.0,25.0) scale(0.620)"><circle cx="0.0" cy="0.0" r="15.0" stroke="#111" stroke-width="1.4" fill="#60a5fa" fill-opacity="1"/><path class="" d="M-9,-9 C-4,-12 2,-8 -1,-3 C-4,2 -10,0 -12,-4 Z" stroke="none" stroke-width="0" fill="#4ade80" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><path class="" d="M3,3 C8,0 13,4 9,10 C6,13 2,10 3,3 Z" stroke="none" stroke-width="0" fill="#4ade80" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/></g><circle cx="304.0" cy="25.0" r="15.0" stroke="#fff" stroke-width="0" fill="#fff" fill-opacity="0.9"/><g transform="translate(304.0,25.0) scale(0.620)"><line class="" x1="0.0" y1="-12.0" x2="-8.2" y2="-3.1" stroke="#1a9e5a" stroke-width="3" stroke-linecap="round"/><polygon class="" points="-9.7,-5.6 -12.0,1.0 -5.5,-1.7" stroke="#1a9e5a" stroke-width="1" fill="#1a9e5a" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="-10.4" y1="6.0" x2="1.4" y2="8.6" stroke="#1a9e5a" stroke-width="3" stroke-linecap="round"/><polygon class="" points="0.0,11.2 6.9,9.8 1.3,5.7" stroke="#1a9e5a" stroke-width="1" fill="#1a9e5a" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="10.4" y1="6.0" x2="6.8" y2="-5.5" stroke="#1a9e5a" stroke-width="3" stroke-linecap="round"/><polygon class="" points="9.7,-5.6 5.1,-10.9 4.3,-3.9" stroke="#1a9e5a" stroke-width="1" fill="#1a9e5a" fill-opacity="1" stroke-linejoin="round"/></g><text class="tl" x="12.0" y="62.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">When</text><text class="tl" x="57.0" y="62.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Saturday, 10:00 a.m. – 1:00 p.m.</text><text class="tl" x="12.0" y="85.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">Where</text><text class="tl" x="57.0" y="85.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Town Square</text><line class="" x1="12.0" y1="100.6" x2="318.0" y2="100.6" stroke="#c9d3dd" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/><text class="tl" x="14.0" y="114.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f4fb3" style="font-weight:700;">10:00 a.m.</text><text class="tl" x="70.0" y="114.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Recycling Game Show</text><text class="tl" x="14.0" y="135.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f4fb3" style="font-weight:700;">11:00 a.m.</text><text class="tl" x="70.0" y="135.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Make Your Own Reusable Bag</text><text class="tl" x="12.0" y="160.1" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#555" style="">* Please bring your own water bottle.</text></svg></div><div class="dlg"><span class="sp">Nari:</span><span class="ln">Do you know about the Earth Day Fair?</span><span class="sp">Ethan:</span><span class="ln"><span class="blank"></span></span><span class="sp">Nari:</span><span class="ln">It's a fair for the Earth. There are many fun games.</span></div><div class="cho c1"><span>① No, I don't. What is it?</span><span>② I'd love to.</span><span>③ Okay, I will do it.</span><span>④ Sorry, I'm busy today.</span><span>⑤ Can you show me the way?</span></div></div><div class="secb">③ 쌍둥이 ① — 기출 원형 → 쌍둥이<small>원형을 틀렸다면 해설 ①만 읽고 쌍둥이로</small></div><div class="q" id="q4"><span class="qn">4.</span><span class="rung r3">기출 원형</span>다음 [보기]의 밑줄 친 that과 쓰임이 <b>같은</b> 것은?<div class="bogi"><span class="bl">보기</span>I think <u>that</u> we should recycle more paper.</div><span class="src">7과 Save Earth, Save Us · 기출유형</span><div class="cho c1"><span>① Look at <u>that</u> sign on the wall.</span><span>② <u>That</u> is my reusable bag.</span><span>③ Who is <u>that</u> boy over there?</span><span>④ Is <u>that</u> your water bottle?</span><span>⑤ Ethan thinks <u>that</u> we can protect the forest.</span></div></div><div class="q" id="q5"><span class="qn">5.</span><span class="rung r2">쌍둥이 · 같은 개념 다른 자료</span>다음 중 밑줄 친 that의 쓰임이 나머지 넷과 <b>다른</b> 것은?<span class="src">7과 Save Earth, Save Us · 기출유형</span><div class="cho c1"><span>① I know <u>that</u> plastic takes a long time to break down.</span><span>② Do you think <u>that</u> the event is fun?</span><span>③ Look at <u>that</u> bin over there.</span><span>④ We are sure <u>that</u> the fair will be great.</span><span>⑤ Nari hopes <u>that</u> more people will join.</span></div></div><div class="secb">③ 쌍둥이 ② — 기출 원형 → 쌍둥이<small>같은 문법, 다른 문장 · 자료</small></div><div class="q" id="q6"><span class="qn">6.</span><span class="rung r3">기출 원형</span>다음 글을 읽고, 글의 내용과 <b>일치하지 않는</b> 것은?<div class="jimun"><p>Meet three environmental superheroes!</p><p>Recycle Wizard saves resources by recycling. Recycling 1,000 kg of paper saves about 19 trees and 29,000 L of water. Recycle Wizard also puts each item in the right bin.</p><p>Fashion Clever knows that some clothes can take more than 200 years to break down. So Fashion Clever buys fewer clothes and wears them for a long time. We can make old clothes into new items.</p><p>Water Saver takes short showers. Water Saver turns off the tap while brushing teeth. Water Saver always checks that every tap is off.</p></div><span class="src">7과 Save Earth, Save Us · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 128.9" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="6.0" y="4.0" width="102.0" height="119.0" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#fff" fill-opacity="1"/><text class="tl" x="11.0" y="13.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(A)</text><g transform="translate(57.0,45.0) scale(1.150)"><line class="" x1="0.0" y1="-12.0" x2="-8.2" y2="-3.1" stroke="#1a9e5a" stroke-width="3" stroke-linecap="round"/><polygon class="" points="-9.7,-5.6 -12.0,1.0 -5.5,-1.7" stroke="#1a9e5a" stroke-width="1" fill="#1a9e5a" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="-10.4" y1="6.0" x2="1.4" y2="8.6" stroke="#1a9e5a" stroke-width="3" stroke-linecap="round"/><polygon class="" points="0.0,11.2 6.9,9.8 1.3,5.7" stroke="#1a9e5a" stroke-width="1" fill="#1a9e5a" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="10.4" y1="6.0" x2="6.8" y2="-5.5" stroke="#1a9e5a" stroke-width="3" stroke-linecap="round"/><polygon class="" points="9.7,-5.6 5.1,-10.9 4.3,-3.9" stroke="#1a9e5a" stroke-width="1" fill="#1a9e5a" fill-opacity="1" stroke-linejoin="round"/></g><text class="tl" x="57.0" y="78.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">Recycle Wizard</text><text class="tl" x="57.0" y="91.9" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">recycles paper</text><rect x="114.0" y="4.0" width="102.0" height="119.0" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#fff" fill-opacity="1"/><text class="tl" x="119.0" y="13.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(B)</text><g transform="translate(165.0,45.0) scale(1.150)"><path class="" d="M-6,-14 L-16,-8 L-12,-1 L-8,-4 L-8,15 L8,15 L8,-4 L12,-1 L16,-8 L6,-14 C4,-10 -4,-10 -6,-14 Z" stroke="#111" stroke-width="1.4" fill="#a5b4fc" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/></g><text class="tl" x="165.0" y="78.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">Fashion Clever</text><text class="tl" x="165.0" y="91.9" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">wears clothes</text><text class="tl" x="165.0" y="105.7" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">longer</text><rect x="222.0" y="4.0" width="102.0" height="119.0" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#fff" fill-opacity="1"/><text class="tl" x="227.0" y="13.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(C)</text><g transform="translate(273.0,45.0) scale(1.150)"><path class="" d="M-16,-10 L4,-10 C10,-10 12,-6 12,0 L12,4 L6,4 L6,0 C6,-3 4,-4 2,-4 L-16,-4 Z" stroke="#111" stroke-width="1.4" fill="#9ca3af" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><rect x="-6.0" y="-15.0" width="6.0" height="5.0" rx="0" stroke="#111" stroke-width="1.2" fill="#6b7280" fill-opacity="1"/><path class="" d="M9.0,7.6 C11.6,11.0 11.6,14.6 9.0,14.6 C6.4,14.6 6.4,11.0 9.0,7.6 Z" stroke="#3b82c4" stroke-width="1" fill="#3b82c4" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/></g><text class="tl" x="273.0" y="78.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">Water Saver</text><text class="tl" x="273.0" y="91.9" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">checks every</text><text class="tl" x="273.0" y="105.7" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">tap</text></svg></div><div class="cho c1"><span>① Recycle Wizard puts each item in the right bin.</span><span>② Recycling 1,000 kg of paper saves about 19 trees.</span><span>③ Fashion Clever buys fewer clothes and wears them for a long time.</span><span>④ Recycling 1,000 kg of paper saves about 29,000 trees.</span><span>⑤ Water Saver checks that every tap is off.</span></div></div><div class="q" id="q7"><span class="qn">7.</span><span class="rung r2">쌍둥이 · 같은 개념 다른 자료</span>다음 그림의 물건을 알맞은 분리수거함에 넣으려고 한다. 바르게 설명한 것은?<span class="src">7과 Save Earth, Save Us · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 144.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><text class="tl" x="66.0" y="9.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Items</text><text class="tl" x="264.0" y="9.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Bins</text><rect x="4.0" y="24.0" width="124.0" height="22.0" rx="5" stroke="#8a96a3" stroke-width="1" fill="#fffdf3" fill-opacity="1"/><g transform="translate(16.0,35.0) scale(0.450)"><path class="" d="M-4,-16 L4,-16 L4,-10 C10,-6 10,-2 10,4 L10,15 L-10,15 L-10,4 C-10,-2 -10,-6 -4,-10 Z" stroke="#111" stroke-width="1.4" fill="#bae6fd" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><rect x="-10.0" y="2.0" width="20.0" height="6.0" rx="0" stroke="none" stroke-width="0" fill="#38bdf8" fill-opacity="1"/></g><text class="tl" x="28.0" y="35.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">ⓐ plastic bottle</text><circle cx="128.0" cy="35.0" r="3.2" fill="#111"/><rect x="4.0" y="54.0" width="124.0" height="22.0" rx="5" stroke="#8a96a3" stroke-width="1" fill="#fffdf3" fill-opacity="1"/><g transform="translate(16.0,65.0) scale(0.450)"><path class="" d="M0,-8 C-6,-12 -12,-12 -16,-10 L-16,12 C-12,10 -6,10 0,14 Z" stroke="#111" stroke-width="1.4" fill="#dbeafe" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><path class="" d="M0,-8 C6,-12 12,-12 16,-10 L16,12 C12,10 6,10 0,14 Z" stroke="#111" stroke-width="1.4" fill="#dbeafe" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/></g><text class="tl" x="28.0" y="65.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">ⓑ old newspaper</text><circle cx="128.0" cy="65.0" r="3.2" fill="#111"/><rect x="4.0" y="84.0" width="124.0" height="22.0" rx="5" stroke="#8a96a3" stroke-width="1" fill="#fffdf3" fill-opacity="1"/><g transform="translate(16.0,95.0) scale(0.450)"><path class="" d="M-4,-16 L4,-16 L4,-10 C10,-6 10,-2 10,4 L10,15 L-10,15 L-10,4 C-10,-2 -10,-6 -4,-10 Z" stroke="#111" stroke-width="1.4" fill="#bae6fd" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><rect x="-10.0" y="2.0" width="20.0" height="6.0" rx="0" stroke="none" stroke-width="0" fill="#38bdf8" fill-opacity="1"/></g><text class="tl" x="28.0" y="95.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">ⓒ glass jar</text><circle cx="128.0" cy="95.0" r="3.2" fill="#111"/><rect x="4.0" y="114.0" width="124.0" height="22.0" rx="5" stroke="#8a96a3" stroke-width="1" fill="#fffdf3" fill-opacity="1"/><g transform="translate(16.0,125.0) scale(0.450)"><ellipse cx="0.0" cy="6.0" rx="16.0" ry="6.0" stroke="#111" stroke-width="1.4" fill="#fff" fill-opacity="1"/><path class="" d="M-11,4 C-9,-8 9,-8 11,4 Z" stroke="#111" stroke-width="1.2" fill="#b45309" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-4.0" cy="-2.0" r="2.0" stroke="none" stroke-width="0" fill="#fbbf24" fill-opacity="1"/><circle cx="4.0" cy="-1.0" r="2.0" stroke="none" stroke-width="0" fill="#16a34a" fill-opacity="1"/></g><text class="tl" x="28.0" y="125.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">ⓓ banana peel</text><circle cx="128.0" cy="125.0" r="3.2" fill="#111"/><rect x="202.0" y="24.0" width="124.0" height="22.0" rx="5" stroke="#5a6672" stroke-width="1" fill="#f4f7fb" fill-opacity="1"/><text class="tl" x="210.0" y="35.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">1. Plastic</text><circle cx="202.0" cy="35.0" r="3.2" fill="#111"/><rect x="202.0" y="54.0" width="124.0" height="22.0" rx="5" stroke="#5a6672" stroke-width="1" fill="#f4f7fb" fill-opacity="1"/><text class="tl" x="210.0" y="65.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">2. Paper</text><circle cx="202.0" cy="65.0" r="3.2" fill="#111"/><rect x="202.0" y="84.0" width="124.0" height="22.0" rx="5" stroke="#5a6672" stroke-width="1" fill="#f4f7fb" fill-opacity="1"/><text class="tl" x="210.0" y="95.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">3. Glass</text><circle cx="202.0" cy="95.0" r="3.2" fill="#111"/><rect x="202.0" y="114.0" width="124.0" height="22.0" rx="5" stroke="#5a6672" stroke-width="1" fill="#f4f7fb" fill-opacity="1"/><text class="tl" x="210.0" y="125.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">4. Food waste</text><circle cx="202.0" cy="125.0" r="3.2" fill="#111"/></svg></div><div class="cho c1"><span>① A banana peel goes into the food waste bin.</span><span>② A plastic bottle goes into the paper bin.</span><span>③ An old newspaper goes into the glass bin.</span><span>④ A glass jar goes into the plastic bin.</span><span>⑤ A plastic bottle goes into the food waste bin.</span></div></div><div class="secb">④ 복합 — 개수 고르기 · 조건 영작 3단계 소거법<small>동그라미 → O/X → 다 적고 고르기</small></div><div class="q" id="q8"><span class="qn">8.</span><span class="rung ch">복합 · 3단계 소거법</span>다음 중 어법상 <b>올바른</b> 문장은 몇 개인가?<div class="bogi"><span class="bl">보기</span>ⓐ Plastic bags make the sea dirty.<br>ⓑ Recycling makes our town cleanly.<br>ⓒ I hope that we can save water every day.<br>ⓓ We should not to waste paper.<br>ⓔ Did you know that paper comes from trees?</div><span class="src">7과 Save Earth, Save Us · 기출유형</span><div class="cho "><span>① 1개</span><span>② 2개</span><span>③ 3개</span><span>④ 4개</span><span>⑤ 5개</span></div></div></div>
+<div class="ans-wrap" id="answers"><div class="ans">
+<div class="ahead"><h1>Day 4 · Lesson 7 Save Earth, Save Us — make + 목적어 + 형용사 · that · 정답 및 해설</h1><p>쉬운 확보 3 · 쌍둥이 2쌍 · 복합 1 (25분)</p></div>
+<div class="how">각 문제는 ① 문제 이해 → ② 단계별 풀이(‘다음 단계 ▶’를 눌러 한 단계씩, 그림도 함께 움직임) → ③ 틀렸다면 여기! → ④ 핵심 개념 순서입니다. 먼저 스스로 풀고, 막히면 한 단계만 열어 본 뒤 다시 풀어 보세요.</div>
+<h2 class="ah">한눈에 보는 정답표</h2><table class="akey"><tr><th>번호</th><th>정답</th><th>번호</th><th>정답</th><th>번호</th><th>정답</th><th>번호</th><th>정답</th></tr><tr><td><a href="#a1">1</a></td><td>② healthy</td><td><a href="#a2">2</a></td><td>④ ⓓ</td><td><a href="#a3">3</a></td><td>①</td><td><a href="#a4">4</a></td><td>⑤</td></tr><tr><td><a href="#a5">5</a></td><td>③</td><td><a href="#a6">6</a></td><td>④</td><td><a href="#a7">7</a></td><td>①</td><td><a href="#a8">8</a></td><td>③ 3개</td></tr></table>
+<h2 class="ah">② 쉬운 확보 — 공식 하나로 바로 맞히는 문제</h2><div class="ex" id="a1"><div class="exh">
+<div class="eh"><span class="no">1번</span><span class="tag">make + 목적어 + 형용사 (빈칸)</span><span class="tag">7과 Save Earth, Save Us · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ② healthy</span></div>
+<div class="qtext">다음 빈칸에 들어갈 말로 가장 알맞은 것은?<div class="jaryo">Saving water every day makes the Earth <span class="blank"></span>.</div><div class="cho"><span>① healthily</span><span>② healthy</span><span>③ health</span><span>④ to be healthy</span><span>⑤ healthiness</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 매일 물을 아끼면 지구가 어떻게 되는지 말하는 문장 — 동사 makes 뒤에 목적어 the Earth</li><li>묻는 것: make + 목적어 + <span class="box">형용사</span> 자리에 들어갈 알맞은 낱말</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">목적어 찾기</span>makes(만들다) 바로 뒤의 <b>the Earth</b>가 목적어다 → 빈칸은 지구가 '어떤 상태가 되는지'를 나타내는 자리</li><li><span class="sh">공식 대입</span>make + 목적어 + 형용사 = ~을 …하게 만들다 → the Earth = <b>healthy</b>(지구가 건강하다). 목적어와 형용사는 짝으로 본다</li><li><span class="sh">오답 소거</span>① healthily(-ly 부사, 동작을 꾸밈) ✗ · ③ health(명사) ✗ · ④ to be healthy(to 부정사) ✗ · ⑤ healthiness(명사) ✗ → 정답 ②</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①을 골랐다면 우리말 '건강하게 만든다'의 '-게'를 부사로 옮긴 것입니다(함정 ④ -ly 함정). make 뒤 빈칸은 <b>목적어의 상태</b>를 나타내는 형용사예요. ④는 make 뒤에 to를 끼운 실수입니다. 외우는 요령은 '목적어 = 형용사'(the Earth = healthy) 한 쌍입니다. makes me sadly처럼 -ly를 붙이는 오답도 같은 함정이에요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>make + 목적어 + 형용사 — ~을 …하게 만들다</b><span class="kf"><b>make + 목적어 + 형용사</b> — It <b>makes me sad</b>. / They want to <b>make the world clean</b>.</span><span class="kf">부사(-ly)는 X: makes me <b>sadly</b> X · make Earth <b>cleanly</b> X</span><span class="kf">형용사 자리는 목적어의 <b>상태</b>: me = sad (내가 슬프다) · old clothes = useful (헌 옷이 쓸모 있다)</span><span class="km">외우는 법 · '목적어 = 형용사 (me = sad)'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 70.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><text class="tl" x="69.7" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">주어</text><rect x="4.0" y="18.0" width="131.4" height="30.0" rx="6" stroke="#1f6feb" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="69.7" y="33.0" font-size="9.7" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Saving water every day</text><text class="tl" x="141.4" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="167.8" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">동사</text><rect x="147.3" y="18.0" width="40.9" height="30.0" rx="6" stroke="#e5383b" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="167.8" y="33.0" font-size="9.7" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">makes</text><text class="tl" x="194.2" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="230.9" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#1a9e5a" style="font-weight:700;">목적어</text><rect x="200.2" y="18.0" width="61.4" height="30.0" rx="6" stroke="#1a9e5a" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="230.9" y="33.0" font-size="9.7" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">the Earth</text><text class="tl" x="267.5" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="299.7" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#f08c00" style="font-weight:700;">형용사</text><rect x="273.5" y="18.0" width="52.5" height="30.0" rx="6" stroke="#f08c00" stroke-width="1.6" fill="#fff" fill-opacity="1" stroke-dasharray="5 3"/><g class="ov" data-s="2" data-a="pop"><text class="tl" x="299.7" y="33.0" font-size="9.7" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">healthy</text></g></svg></div></div></div><div class="ex" id="a2"><div class="exh">
+<div class="eh"><span class="no">2번</span><span class="tag">접속사 that이 들어갈 위치</span><span class="tag">7과 Save Earth, Save Us · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ④ ⓓ</span></div>
+<div class="qtext">다음 문장에서 접속사 <b>that</b>이 들어갈 가장 알맞은 곳은?<div class="jaryo">Olivia ⓐ and ⓑ Nari ⓒ believe ⓓ we ⓔ can save the Earth.</div>(뜻: 올리비아와 나리는 우리가 지구를 지킬 수 있다고 믿는다)<div class="cho"><span>① ⓐ</span><span>② ⓑ</span><span>③ ⓒ</span><span>④ ⓓ</span><span>⑤ ⓔ</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: Olivia and Nari believe we can save the Earth. — 빈칸 표시 ⓐ–ⓔ 다섯 곳 (뜻: 두 사람은 우리가 지구를 지킬 수 있다고 믿는다)</li><li>묻는 것: 접속사 that을 넣어 '~라고'가 되는 <span class="box">가장 알맞은 자리</span></li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">that 뒤 구조 보기</span>접속사 <b>that</b> 뒤에는 <b>주어 + 동사</b> 전체 문장(we can save the Earth)이 온다 → that은 그 문장 바로 앞에 놓인다</li><li><span class="sh">동사 뒤 자리 찾기</span><b>believe</b>(믿다) + that + 주어 + 동사: 믿는 <b>내용</b>이 시작되는 곳 = believe 바로 뒤, we 바로 앞 = ⓓ ✔</li><li><span class="sh">나머지 소거</span>ⓐ · ⓑ는 주어(Olivia · and · Nari) 사이라 that이 올 자리가 아님 ✗ · ⓒ는 동사 앞이라 ✗ · ⓔ는 주어 we와 동사 can 사이를 끊음 ✗ → 정답 ④ ⓓ</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">ⓒ를 골랐다면 that을 <b>동사 앞</b>에 둔 것입니다. that은 믿다 · 알다 같은 동사 <b>뒤</b>에 붙어 '~라고'를 만듭니다. ⓔ를 골랐다면 we와 can 사이를 끊어 주어와 동사 덩어리를 깨뜨린 것입니다(함정 ⑥). 외우는 요령: 'believe ⓓ we' — 동사 바로 뒤에 that, 그 뒤는 주어 + 동사.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>접속사 that — ~라는 것을 · ~라고</b><span class="kf"><b>think · know · believe · hope · say + (that) + 주어 + 동사</b> — I think <b>(that)</b> we should save water.</span><span class="kf"><b>be sure that</b> ~ (~라고 확신하다) · <b>make sure that</b> ~ (반드시 ~하도록 하다) · Did you know <b>that</b> ~?</span><span class="kf">접속사 that은 <b>생략할 수 있다</b> / 지시 that(저것 · 저)과 구별: <b>that</b> sign (저 표지판) · <b>That</b> is my bag.</span><span class="km">외우는 법 · 'think · know · hope 뒤 that = ~라는 것(생략 OK)'</span></div></div>
+</div></div></div><div class="ex" id="a3"><div class="exh">
+<div class="eh"><span class="no">3번</span><span class="tag">행사 포스터 + 알고 있는지 묻는 대화 (빈칸)</span><span class="tag">7과 Save Earth, Save Us · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ①</span></div>
+<div class="qtext">다음 포스터를 보고, 나눈 대화의 빈칸에 들어갈 말로 가장 알맞은 것은?<div class="dlg"><span class="sp">Nari:</span><span class="ln">Do you know about the Earth Day Fair?</span><span class="sp">Ethan:</span><span class="ln"><span class="blank"></span></span><span class="sp">Nari:</span><span class="ln">It's a fair for the Earth. There are many fun games.</span></div><div class="cho"><span>① No, I don't. What is it?</span><span>② I'd love to.</span><span>③ Okay, I will do it.</span><span>④ Sorry, I'm busy today.</span><span>⑤ Can you show me the way?</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 지구의 날 행사 포스터 · Nari가 Ethan에게 행사를 알고 있는지 물음 → Ethan의 빈칸 → Nari가 행사 설명</li><li>묻는 것: <span class="box">Do you know about ~?</span>에 알맞은 대답 — 빈칸 다음 Nari의 말과 이어지는 것</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">질문 먼저 읽기</span>Nari가 <b>Do you know about ~?</b>(~를 알고 있니?)로 물었다 → 대답은 <b>Yes, I do. / No, I don't.</b> 둘 중 하나의 짝이어야 한다</li><li><span class="sh">포스터 · 대화 대조</span>Ethan이 행사를 모르는 상황이라면 <b>No, I don't.</b> 뒤에 'What is it?'(무엇인지)으로 묻는 것이 자연스럽다 → 다음 Nari 말 'It's a fair for the Earth.'(지구를 위한 행사야)와 이어진다 → ① ✔</li><li><span class="sh">오답 소거</span>② I'd love to.(초대나 제안에 대한 대답) ✗ · ③ Okay, I will do it.(충고에 대한 대답) ✗ · ④ Sorry, I'm busy today.(제안 거절) ✗ · ⑤ Can you show me the way?(길 묻기) ✗ → 정답 ①</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②를 골랐다면 '~를 알고 있니?'라는 질문을 초대 · 제안으로 읽은 것입니다. 'Do you know about ~?'에는 <b>Yes, I do. / No, I don't.</b>로 답해요(Yes, I know.는 어색합니다). 'I'd love to.'는 'Why don't we ~?' 같은 제안에 대한 대답입니다. 외우는 요령: 질문의 do → 대답의 do / don't 짝을 소리 내어 두 번 읽으세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>7과 표현 — 알고 있는지 묻기 · 예시 들기</b><span class="kf"><b>Do you know about</b> ~? → <b>Yes, I do.</b> / <b>No, I don't.</b> (알고 있는지 묻기)</span><span class="kf"><b>What can we do to</b> + 동사원형 ~? → We can ~. <b>For example,</b> we can take quick showers.</span><span class="kf">제안 · 동의: <b>Why don't we</b> take part in the event? → <b>That sounds good.</b> / That's a great idea.</span><span class="km">외우는 법 · 'Do you know about → Yes, I do → For example'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 218.6" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="2.0" y="2.0" width="326.0" height="214.6" rx="8" stroke="#1f6feb" stroke-width="2.2" fill="#fffdf6" fill-opacity="1"/><rect x="2.0" y="2.0" width="326.0" height="46.0" rx="8" stroke="#1f6feb" stroke-width="0" fill="#1f6feb" fill-opacity="1"/><rect x="2.0" y="38.0" width="326.0" height="10.0" rx="0" stroke="#1f6feb" stroke-width="0" fill="#1f6feb" fill-opacity="1"/><text class="tl" x="165.0" y="18.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#fff" style="font-weight:700;">Earth Day Fair</text><text class="tl" x="165.0" y="34.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#fff" style="">Let's Protect Our Planet</text><circle cx="26.0" cy="25.0" r="15.0" stroke="#fff" stroke-width="0" fill="#fff" fill-opacity="0.9"/><g transform="translate(26.0,25.0) scale(0.620)"><circle cx="0.0" cy="0.0" r="15.0" stroke="#111" stroke-width="1.4" fill="#60a5fa" fill-opacity="1"/><path class="" d="M-9,-9 C-4,-12 2,-8 -1,-3 C-4,2 -10,0 -12,-4 Z" stroke="none" stroke-width="0" fill="#4ade80" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><path class="" d="M3,3 C8,0 13,4 9,10 C6,13 2,10 3,3 Z" stroke="none" stroke-width="0" fill="#4ade80" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/></g><circle cx="304.0" cy="25.0" r="15.0" stroke="#fff" stroke-width="0" fill="#fff" fill-opacity="0.9"/><g transform="translate(304.0,25.0) scale(0.620)"><line class="" x1="0.0" y1="-12.0" x2="-8.2" y2="-3.1" stroke="#1a9e5a" stroke-width="3" stroke-linecap="round"/><polygon class="" points="-9.7,-5.6 -12.0,1.0 -5.5,-1.7" stroke="#1a9e5a" stroke-width="1" fill="#1a9e5a" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="-10.4" y1="6.0" x2="1.4" y2="8.6" stroke="#1a9e5a" stroke-width="3" stroke-linecap="round"/><polygon class="" points="0.0,11.2 6.9,9.8 1.3,5.7" stroke="#1a9e5a" stroke-width="1" fill="#1a9e5a" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="10.4" y1="6.0" x2="6.8" y2="-5.5" stroke="#1a9e5a" stroke-width="3" stroke-linecap="round"/><polygon class="" points="9.7,-5.6 5.1,-10.9 4.3,-3.9" stroke="#1a9e5a" stroke-width="1" fill="#1a9e5a" fill-opacity="1" stroke-linejoin="round"/></g><text class="tl" x="12.0" y="62.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">When</text><text class="tl" x="57.0" y="62.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Saturday, 10:00 a.m. – 1:00 p.m.</text><text class="tl" x="12.0" y="95.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">Where</text><text class="tl" x="57.0" y="95.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Town Square</text><line class="" x1="12.0" y1="120.6" x2="318.0" y2="120.6" stroke="#c9d3dd" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/><text class="tl" x="14.0" y="134.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f4fb3" style="font-weight:700;">10:00 a.m.</text><text class="tl" x="70.0" y="134.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Recycling Game Show</text><text class="tl" x="14.0" y="165.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f4fb3" style="font-weight:700;">11:00 a.m.</text><text class="tl" x="70.0" y="165.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Make Your Own Reusable Bag</text><text class="tl" x="12.0" y="200.1" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#555" style="">* Please bring your own water bottle.</text><g class="ov" data-s="2" data-a="pop"><rect x="8.0" y="124.6" width="314.0" height="19.3" rx="5" stroke="#e5383b" stroke-width="2" fill="none" fill-opacity="1"/><rect x="224.2" y="142.8" width="97.8" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="229.2" y="150.9" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">행사 내용을 묻는다</text></g></svg></div></div></div><h2 class="ah">③ 쌍둥이 ① — 기출 원형 → 쌍둥이</h2><div class="ex" id="a4"><div class="exh">
+<div class="eh"><span class="no">4번</span><span class="tag">접속사 that의 쓰임 (같은 것)</span><span class="tag">7과 Save Earth, Save Us · 기출유형</span><span class="tag">기출 원형</span><span class="ok">정답 ⑤</span></div>
+<div class="qtext">다음 [보기]의 밑줄 친 that과 쓰임이 <b>같은</b> 것은?<div class="bogi"><span class="bl">보기</span>I think <u>that</u> we should recycle more paper.</div><div class="cho"><span>① Look at <u>that</u> sign on the wall.</span><span>② <u>That</u> is my reusable bag.</span><span>③ Who is <u>that</u> boy over there?</span><span>④ Is <u>that</u> your water bottle?</span><span>⑤ Ethan thinks <u>that</u> we can protect the forest.</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: [보기] I think that we should recycle more paper. — that 뒤에 we(주어) + should(동사)가 있다</li><li>묻는 것: [보기]와 같은 <span class="box">접속사 that</span>(~라고)을 고르기</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">[보기] 쓰임 정하기</span>think 뒤의 that 다음에 <b>주어 + 동사</b>(we should recycle)가 온다 → 생각하는 내용을 잇는 접속사 '~라고'</li><li><span class="sh">선택지 분류</span>① that sign · ③ that boy → that이 <b>명사 앞</b>(지시 that: 저 ~) ✗ · ② That is my ~ · ④ Is that your ~? → '저것'을 가리키는 지시 that(대명사) ✗</li><li><span class="sh">정답 고르기</span>⑤ thinks <b>that</b> we can ~ → thinks 뒤에 주어 + 동사가 이어진다 → 접속사 that ✔ → 정답 ⑤</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①–④ 중 하나를 골랐다면 that을 '저 ~'로 해석한 것입니다(함정 ⑥ 겉모습 함정). 구별 기준은 간단합니다. that 바로 뒤에 <b>명사</b>가 오거나 that이 문장의 <b>주어 대명사</b>(That is ~)면 지시 that, that 뒤에 <b>주어 + 동사 문장 전체</b>가 오면 접속사 that입니다. 'that 뒤를 보라'로 외우세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>접속사 that — ~라는 것을 · ~라고</b><span class="kf"><b>think · know · believe · hope · say + (that) + 주어 + 동사</b> — I think <b>(that)</b> we should save water.</span><span class="kf"><b>be sure that</b> ~ (~라고 확신하다) · <b>make sure that</b> ~ (반드시 ~하도록 하다) · Did you know <b>that</b> ~?</span><span class="kf">접속사 that은 <b>생략할 수 있다</b> / 지시 that(저것 · 저)과 구별: <b>that</b> sign (저 표지판) · <b>That</b> is my bag.</span><span class="km">외우는 법 · 'think · know · hope 뒤 that = ~라는 것(생략 OK)'</span></div></div>
+</div></div></div><div class="ex" id="a5"><div class="exh">
+<div class="eh"><span class="no">5번</span><span class="tag">접속사 that과 지시 that (다른 것)</span><span class="tag">7과 Save Earth, Save Us · 기출유형</span><span class="tag">쌍둥이 · 같은 개념 다른 자료</span><span class="ok">정답 ③</span></div>
+<div class="qtext">다음 중 밑줄 친 that의 쓰임이 나머지 넷과 <b>다른</b> 것은?<div class="cho"><span>① I know <u>that</u> plastic takes a long time to break down.</span><span>② Do you think <u>that</u> the event is fun?</span><span>③ Look at <u>that</u> bin over there.</span><span>④ We are sure <u>that</u> the fair will be great.</span><span>⑤ Nari hopes <u>that</u> more people will join.</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 밑줄 친 that이 있는 다섯 문장 — ①②④⑤는 that 뒤에 주어 + 동사가 온다</li><li>묻는 것: 나머지 넷과 <span class="box">쓰임이 다른</span> that 한 개 — 'that 뒤'를 본다</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">that 뒤 확인</span>① that plastic takes ✔ · ② that the event is ✔ · ④ that the fair will ✔ · ⑤ that more people will ✔ → 모두 <b>주어 + 동사</b>가 이어지는 접속사 that</li><li><span class="sh">③ 확인</span>③ that <b>bin</b>(that 바로 뒤에 명사) → '저 쓰레기통' 뜻의 지시 형용사 ✗ 접속사가 아님</li><li><span class="sh">정답</span>나머지 넷은 접속사, ③만 지시 that → 정답 ③</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①②④⑤ 중 하나를 골랐다면 that을 모두 '~라고'로만 읽은 것입니다. 우리말로 '~라는 것'이 자연스러우면 접속사, '저 ~'로 명사를 꾸미면 지시 that입니다. 접속사 that은 빼도 뜻이 통하지만(I know plastic takes…), 지시 that은 빼면 문장이 깨집니다(Look at bin over there ✗). 겉모습이 같다고 같은 쓰임으로 보지 마세요(함정 ⑥).</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>접속사 that — ~라는 것을 · ~라고</b><span class="kf"><b>think · know · believe · hope · say + (that) + 주어 + 동사</b> — I think <b>(that)</b> we should save water.</span><span class="kf"><b>be sure that</b> ~ (~라고 확신하다) · <b>make sure that</b> ~ (반드시 ~하도록 하다) · Did you know <b>that</b> ~?</span><span class="kf">접속사 that은 <b>생략할 수 있다</b> / 지시 that(저것 · 저)과 구별: <b>that</b> sign (저 표지판) · <b>That</b> is my bag.</span><span class="km">외우는 법 · 'think · know · hope 뒤 that = ~라는 것(생략 OK)'</span></div></div>
+</div></div></div><h2 class="ah">③ 쌍둥이 ② — 기출 원형 → 쌍둥이</h2><div class="ex" id="a6"><div class="exh">
+<div class="eh"><span class="no">6번</span><span class="tag">세 슈퍼히어로 글 — 내용 불일치</span><span class="tag">7과 Save Earth, Save Us · 기출유형</span><span class="tag">기출 원형</span><span class="ok">정답 ④</span></div>
+<div class="qtext">다음 글을 읽고, 글의 내용과 <b>일치하지 않는</b> 것은?<div class="jimun"><p>Meet three environmental superheroes!</p><p>Recycle Wizard saves resources by recycling. Recycling 1,000 kg of paper saves about 19 trees and 29,000 L of water. Recycle Wizard also puts each item in the right bin.</p><p>Fashion Clever knows that some clothes can take more than 200 years to break down. So Fashion Clever buys fewer clothes and wears them for a long time. We can make old clothes into new items.</p><p>Water Saver takes short showers. Water Saver turns off the tap while brushing teeth. Water Saver always checks that every tap is off.</p></div><div class="cho"><span>① Recycle Wizard puts each item in the right bin.</span><span>② Recycling 1,000 kg of paper saves about 19 trees.</span><span>③ Fashion Clever buys fewer clothes and wears them for a long time.</span><span>④ Recycling 1,000 kg of paper saves about 29,000 trees.</span><span>⑤ Water Saver checks that every tap is off.</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 세 슈퍼히어로(Recycle Wizard · Fashion Clever · Water Saver)의 활동과 숫자가 나온 글</li><li>묻는 것: 글의 내용과 <span class="box">일치하지 않는</span> 문장 — 틀린 한 개를 찾는다</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">질문 먼저 읽기</span>'일치하지 않는'이니 다섯 문장 중 <b>글과 다른 것 한 개</b>를 찾는다. 숫자 · 인물 이름이 바뀌었는지 근거 문장을 확인한다</li><li><span class="sh">근거 대조</span>Recycle Wizard 문단: 종이 1,000 kg 재활용 → <b>19 trees</b>(나무 19그루) · <b>29,000 L of water</b>(물 29,000 L) → ② ✔ 일치 · ① ✔ 일치</li><li><span class="sh">숫자 바꿔치기 확인 → 정답</span>④는 29,000을 <b>나무 수</b>로 바꿨다 ✗(글은 29,000 L of water, 나무는 19그루) → 정답 ④ · ③ ✔ 일치 · ⑤ ✔ 일치</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②나 ④를 헷갈렸다면 숫자와 '무엇의 숫자인지'를 함께 확인하지 않은 것입니다(함정 ⑤ 짝 바꿔치기 · 함정 ⑦ 숫자 바꿔치기). 글에서 19는 <b>나무 그루 수</b>, 29,000은 <b>물(L)</b>입니다. 'Recycle Wizard = 19 trees · 29,000 L of water'를 한 쌍으로 외우고, 다섯 문장을 하나씩 글과 대조하세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>7과 본문 — 환경 슈퍼히어로 (교과서 내용)</b><span class="kf"><b>Recycle Wizard</b>: 재활용으로 자원을 아낀다 — 종이 <b>1,000 kg</b> 재활용 → 나무 약 <b>19그루</b> · 물 <b>29,000 L</b> 절약, 쓰레기는 알맞은 통에</span><span class="kf"><b>Fashion Clever</b>: 어떤 옷은 분해되는 데 <b>200년이 넘게</b> 걸린다 → 옷을 덜 사고 오래 입고, 헌 옷으로 새 물건 만들기</span><span class="kf"><b>Water Saver</b>: 물을 아낀다 — 짧게 샤워 · 이 닦을 때 물 잠그기 · <b>수도꼭지를 꼭 잠그기</b>(make sure that ~)</span><span class="km">외우는 법 · '재활용 = 19그루 · 패션 = 200년 · 물 = 짧은 샤워'</span></div><div><b>본문 · 대화 일치 문제</b><span class="kf"><b>질문 먼저</b> 읽고 무엇을 찾는지 정한다 → 본문에서 그 낱말(숫자 · 이름 · 장소)에 밑줄</span><span class="kf">선택지마다 '본문의 어느 문장이 근거인가?'를 손가락으로 짚는다 — 짚을 곳이 없으면 X</span><span class="kf"><b>never · always · only · all · every</b> 같은 극단어와 <b>숫자 · 순서 바꿔치기</b>를 의심한다</span><span class="km">외우는 법 · '질문 → 밑줄 → 손가락'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 146.9" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="6.0" y="4.0" width="102.0" height="119.0" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#fff" fill-opacity="1"/><text class="tl" x="11.0" y="13.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(A)</text><g transform="translate(57.0,45.0) scale(1.150)"><line class="" x1="0.0" y1="-12.0" x2="-8.2" y2="-3.1" stroke="#1a9e5a" stroke-width="3" stroke-linecap="round"/><polygon class="" points="-9.7,-5.6 -12.0,1.0 -5.5,-1.7" stroke="#1a9e5a" stroke-width="1" fill="#1a9e5a" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="-10.4" y1="6.0" x2="1.4" y2="8.6" stroke="#1a9e5a" stroke-width="3" stroke-linecap="round"/><polygon class="" points="0.0,11.2 6.9,9.8 1.3,5.7" stroke="#1a9e5a" stroke-width="1" fill="#1a9e5a" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="10.4" y1="6.0" x2="6.8" y2="-5.5" stroke="#1a9e5a" stroke-width="3" stroke-linecap="round"/><polygon class="" points="9.7,-5.6 5.1,-10.9 4.3,-3.9" stroke="#1a9e5a" stroke-width="1" fill="#1a9e5a" fill-opacity="1" stroke-linejoin="round"/></g><text class="tl" x="57.0" y="78.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">Recycle Wizard</text><text class="tl" x="57.0" y="91.9" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">recycles paper</text><rect x="114.0" y="4.0" width="102.0" height="119.0" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#fff" fill-opacity="1"/><text class="tl" x="119.0" y="13.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(B)</text><g transform="translate(165.0,45.0) scale(1.150)"><path class="" d="M-6,-14 L-16,-8 L-12,-1 L-8,-4 L-8,15 L8,15 L8,-4 L12,-1 L16,-8 L6,-14 C4,-10 -4,-10 -6,-14 Z" stroke="#111" stroke-width="1.4" fill="#a5b4fc" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/></g><text class="tl" x="165.0" y="78.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">Fashion Clever</text><text class="tl" x="165.0" y="91.9" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">wears clothes</text><text class="tl" x="165.0" y="105.7" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">longer</text><rect x="222.0" y="4.0" width="102.0" height="119.0" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#fff" fill-opacity="1"/><text class="tl" x="227.0" y="13.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(C)</text><g transform="translate(273.0,45.0) scale(1.150)"><path class="" d="M-16,-10 L4,-10 C10,-10 12,-6 12,0 L12,4 L6,4 L6,0 C6,-3 4,-4 2,-4 L-16,-4 Z" stroke="#111" stroke-width="1.4" fill="#9ca3af" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><rect x="-6.0" y="-15.0" width="6.0" height="5.0" rx="0" stroke="#111" stroke-width="1.2" fill="#6b7280" fill-opacity="1"/><path class="" d="M9.0,7.6 C11.6,11.0 11.6,14.6 9.0,14.6 C6.4,14.6 6.4,11.0 9.0,7.6 Z" stroke="#3b82c4" stroke-width="1" fill="#3b82c4" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/></g><text class="tl" x="273.0" y="78.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">Water Saver</text><text class="tl" x="273.0" y="91.9" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">checks every</text><text class="tl" x="273.0" y="105.7" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">tap</text><g class="ov" data-s="2" data-a="pop"><rect x="4.0" y="2.0" width="106.0" height="123.0" rx="7" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="-4.0" y="125.8" width="121.9" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="1.0" y="133.9" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">1,000 kg → 19 trees</text></g></svg></div></div></div><div class="ex" id="a7"><div class="exh">
+<div class="eh"><span class="no">7번</span><span class="tag">분리수거 연결 그림 — 바르게 설명한 것</span><span class="tag">7과 Save Earth, Save Us · 기출유형</span><span class="tag">쌍둥이 · 같은 개념 다른 자료</span><span class="ok">정답 ①</span></div>
+<div class="qtext">다음 그림의 물건을 알맞은 분리수거함에 넣으려고 한다. 바르게 설명한 것은?<div class="cho"><span>① A banana peel goes into the food waste bin.</span><span>② A plastic bottle goes into the paper bin.</span><span>③ An old newspaper goes into the glass bin.</span><span>④ A glass jar goes into the plastic bin.</span><span>⑤ A plastic bottle goes into the food waste bin.</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 물건 네 개(ⓐ 플라스틱 병 · ⓑ 헌 신문 · ⓒ 유리병 · ⓓ 바나나 껍질)와 분리수거함 1–4(Plastic · Paper · Glass · Food waste)</li><li>묻는 것: 그림의 연결과 <span class="box">같은</span> 설명 — 한 칸씩 짝을 맞춘다</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">그림 읽기</span>왼쪽 물건 네 개와 오른쪽 통 네 개가 한 줄씩 짝을 이룬다. 물건의 <b>재료</b>가 통의 이름과 맞는지 본다</li><li><span class="sh">짝 확인</span>banana peel(바나나 껍질)은 음식물이다 → <b>4. Food waste</b>(음식물 쓰레기 통)와 짝이 된다(빨간 선) ✔</li><li><span class="sh">오답 소거</span>② 플라스틱 병 → 종이 통 ✗ · ③ 헌 신문 → 유리 통 ✗ · ④ 유리병 → 플라스틱 통 ✗ · ⑤ 플라스틱 병 → 음식물 통 ✗ → 정답 ①</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②를 골랐다면 '병'을 종이 통으로 본 것입니다. 분리수거는 <b>재료별</b>로 나눕니다: 플라스틱 병 → Plastic, 헌 신문 → Paper, 유리병 → Glass, 음식물 → Food waste. 통이 여러 개 나란히 있으면 그럴듯한 짝에 끌리기 쉽습니다(함정 ⑤ 짝 바꿔치기). 물건 하나마다 통 하나를 빨간 선처럼 긋고 확인하세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>7과 어휘 · 표현</b><span class="kf">pollution 오염 · protect 보호하다 · resource 자원 · recycle 재활용하다 · properly 제대로 · bin 쓰레기통 · waste 쓰레기 · 낭비하다</span><span class="kf"><b>break down</b> 분해되다 · item 물건 · tap 수도꼭지 · completely 완전히 · <b>reduce</b> 줄이다 · container 용기 · zero waste shop</span><span class="kf">global warming 지구 온난화 · temperature 온도 · melt 녹다 · polar bear 북극곰 · take part in 참가하다 · turn off (불 · 물을) 끄다</span><span class="km">외우는 법 · 'reduce(줄이다) · reuse(다시 쓰다) · recycle(재활용)'</span></div><div><b>7과 본문 — 환경 슈퍼히어로 (교과서 내용)</b><span class="kf"><b>Recycle Wizard</b>: 재활용으로 자원을 아낀다 — 종이 <b>1,000 kg</b> 재활용 → 나무 약 <b>19그루</b> · 물 <b>29,000 L</b> 절약, 쓰레기는 알맞은 통에</span><span class="kf"><b>Fashion Clever</b>: 어떤 옷은 분해되는 데 <b>200년이 넘게</b> 걸린다 → 옷을 덜 사고 오래 입고, 헌 옷으로 새 물건 만들기</span><span class="kf"><b>Water Saver</b>: 물을 아낀다 — 짧게 샤워 · 이 닦을 때 물 잠그기 · <b>수도꼭지를 꼭 잠그기</b>(make sure that ~)</span><span class="km">외우는 법 · '재활용 = 19그루 · 패션 = 200년 · 물 = 짧은 샤워'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 144.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><text class="tl" x="66.0" y="9.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Items</text><text class="tl" x="264.0" y="9.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Bins</text><rect x="4.0" y="24.0" width="124.0" height="22.0" rx="5" stroke="#8a96a3" stroke-width="1" fill="#fffdf3" fill-opacity="1"/><g transform="translate(16.0,35.0) scale(0.450)"><path class="" d="M-4,-16 L4,-16 L4,-10 C10,-6 10,-2 10,4 L10,15 L-10,15 L-10,4 C-10,-2 -10,-6 -4,-10 Z" stroke="#111" stroke-width="1.4" fill="#bae6fd" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><rect x="-10.0" y="2.0" width="20.0" height="6.0" rx="0" stroke="none" stroke-width="0" fill="#38bdf8" fill-opacity="1"/></g><text class="tl" x="28.0" y="35.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">ⓐ plastic bottle</text><circle cx="128.0" cy="35.0" r="3.2" fill="#111"/><rect x="4.0" y="54.0" width="124.0" height="22.0" rx="5" stroke="#8a96a3" stroke-width="1" fill="#fffdf3" fill-opacity="1"/><g transform="translate(16.0,65.0) scale(0.450)"><path class="" d="M0,-8 C-6,-12 -12,-12 -16,-10 L-16,12 C-12,10 -6,10 0,14 Z" stroke="#111" stroke-width="1.4" fill="#dbeafe" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><path class="" d="M0,-8 C6,-12 12,-12 16,-10 L16,12 C12,10 6,10 0,14 Z" stroke="#111" stroke-width="1.4" fill="#dbeafe" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/></g><text class="tl" x="28.0" y="65.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">ⓑ old newspaper</text><circle cx="128.0" cy="65.0" r="3.2" fill="#111"/><rect x="4.0" y="84.0" width="124.0" height="22.0" rx="5" stroke="#8a96a3" stroke-width="1" fill="#fffdf3" fill-opacity="1"/><g transform="translate(16.0,95.0) scale(0.450)"><path class="" d="M-4,-16 L4,-16 L4,-10 C10,-6 10,-2 10,4 L10,15 L-10,15 L-10,4 C-10,-2 -10,-6 -4,-10 Z" stroke="#111" stroke-width="1.4" fill="#bae6fd" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><rect x="-10.0" y="2.0" width="20.0" height="6.0" rx="0" stroke="none" stroke-width="0" fill="#38bdf8" fill-opacity="1"/></g><text class="tl" x="28.0" y="95.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">ⓒ glass jar</text><circle cx="128.0" cy="95.0" r="3.2" fill="#111"/><rect x="4.0" y="114.0" width="124.0" height="22.0" rx="5" stroke="#8a96a3" stroke-width="1" fill="#fffdf3" fill-opacity="1"/><g transform="translate(16.0,125.0) scale(0.450)"><ellipse cx="0.0" cy="6.0" rx="16.0" ry="6.0" stroke="#111" stroke-width="1.4" fill="#fff" fill-opacity="1"/><path class="" d="M-11,4 C-9,-8 9,-8 11,4 Z" stroke="#111" stroke-width="1.2" fill="#b45309" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-4.0" cy="-2.0" r="2.0" stroke="none" stroke-width="0" fill="#fbbf24" fill-opacity="1"/><circle cx="4.0" cy="-1.0" r="2.0" stroke="none" stroke-width="0" fill="#16a34a" fill-opacity="1"/></g><text class="tl" x="28.0" y="125.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">ⓓ banana peel</text><circle cx="128.0" cy="125.0" r="3.2" fill="#111"/><rect x="202.0" y="24.0" width="124.0" height="22.0" rx="5" stroke="#5a6672" stroke-width="1" fill="#f4f7fb" fill-opacity="1"/><text class="tl" x="210.0" y="35.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">1. Plastic</text><circle cx="202.0" cy="35.0" r="3.2" fill="#111"/><rect x="202.0" y="54.0" width="124.0" height="22.0" rx="5" stroke="#5a6672" stroke-width="1" fill="#f4f7fb" fill-opacity="1"/><text class="tl" x="210.0" y="65.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">2. Paper</text><circle cx="202.0" cy="65.0" r="3.2" fill="#111"/><rect x="202.0" y="84.0" width="124.0" height="22.0" rx="5" stroke="#5a6672" stroke-width="1" fill="#f4f7fb" fill-opacity="1"/><text class="tl" x="210.0" y="95.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">3. Glass</text><circle cx="202.0" cy="95.0" r="3.2" fill="#111"/><rect x="202.0" y="114.0" width="124.0" height="22.0" rx="5" stroke="#5a6672" stroke-width="1" fill="#f4f7fb" fill-opacity="1"/><text class="tl" x="210.0" y="125.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">4. Food waste</text><circle cx="202.0" cy="125.0" r="3.2" fill="#111"/><g class="ov" data-s="2" data-a="draw"><line class="" x1="128.0" y1="125.0" x2="202.0" y2="125.0" stroke="#e5383b" stroke-width="2.2" stroke-linecap="round"/></g></svg></div></div></div><h2 class="ah">④ 복합 — 개수 고르기 · 조건 영작 3단계 소거법</h2><div class="ex" id="a8"><div class="exh">
+<div class="eh"><span class="no">8번</span><span class="tag">어법상 올바른 문장 개수</span><span class="tag">7과 Save Earth, Save Us · 기출유형</span><span class="tag">복합 · 3단계 소거법</span><span class="ok">정답 ③ 3개</span></div>
+<div class="qtext">다음 중 어법상 <b>올바른</b> 문장은 몇 개인가?<div class="bogi"><span class="bl">보기</span>ⓐ Plastic bags make the sea dirty.<br>ⓑ Recycling makes our town cleanly.<br>ⓒ I hope that we can save water every day.<br>ⓓ We should not to waste paper.<br>ⓔ Did you know that paper comes from trees?</div><div class="cho"><span>① 1개</span><span>② 2개</span><span>③ 3개</span><span>④ 4개</span><span>⑤ 5개</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 7과 문법(make + 목적어 + 형용사 · that · should)이 섞인 다섯 문장</li><li>묻는 것: 어법상 <span class="box">올바른</span> 문장이 몇 개인지 — 문장마다 O/X를 먼저 적는다</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">ⓐ · ⓑ 판정</span>ⓐ make the sea <b>dirty</b> → make + 목적어 + 형용사 ✔ <b>O</b> / ⓑ makes our town <b>cleanly</b> → 형용사 자리에 부사(-ly) ✗ <b>X</b></li><li><span class="sh">ⓒ · ⓓ 판정</span>ⓒ hope <b>that</b> + 주어 + 동사 ✔ <b>O</b> / ⓓ should not <b>to</b> waste → should 뒤에는 to를 쓰지 않는다 ✗ <b>X</b></li><li><span class="sh">ⓔ 판정 → 개수 세기</span>ⓔ Did you know <b>that</b> paper comes from trees? → know + that + 주어 + 동사 ✔ <b>O</b> → O는 ⓐ · ⓒ · ⓔ <b>3개</b> → 정답 ③</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②나 ④를 골랐다면 O/X를 다 적기 전에 센 것입니다(함정 ②). ⓑ는 make 뒤에 -ly를 붙인 함정(함정 ④), ⓓ는 should 뒤에 to를 붙인 함정(함정 ③)입니다. 문장마다 O · X를 적고 마지막에 세세요. 'make 뒤는 형용사, should 뒤는 원형'을 짝으로 기억하면 틀리지 않습니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>복잡한 문제 3단계 소거법</b><span class="kf">① 질문의 <b>부정어</b>(어색한 · 틀린 · 일치하지 <b>않는</b> · 나머지와 <b>다른</b> · 있는 대로)에 동그라미</span><span class="kf">② 선택지 · ⓐ–ⓔ 문장마다 끝에 <b>O / X</b> — 동사 모양(원형? -s? -ly?)과 짝 표현(because / because of)을 하나씩 확인</span><span class="kf">③ O/X를 <b>다 적은 뒤에</b> 개수를 세거나 선택지를 고른다</span><span class="km">외우는 법 · '동그라미 → OX → 다 적고 고르기'</span></div><div><b>make + 목적어 + 형용사 — ~을 …하게 만들다</b><span class="kf"><b>make + 목적어 + 형용사</b> — It <b>makes me sad</b>. / They want to <b>make the world clean</b>.</span><span class="kf">부사(-ly)는 X: makes me <b>sadly</b> X · make Earth <b>cleanly</b> X</span><span class="kf">형용사 자리는 목적어의 <b>상태</b>: me = sad (내가 슬프다) · old clothes = useful (헌 옷이 쓸모 있다)</span><span class="km">외우는 법 · '목적어 = 형용사 (me = sad)'</span></div><div><b>접속사 that — ~라는 것을 · ~라고</b><span class="kf"><b>think · know · believe · hope · say + (that) + 주어 + 동사</b> — I think <b>(that)</b> we should save water.</span><span class="kf"><b>be sure that</b> ~ (~라고 확신하다) · <b>make sure that</b> ~ (반드시 ~하도록 하다) · Did you know <b>that</b> ~?</span><span class="kf">접속사 that은 <b>생략할 수 있다</b> / 지시 that(저것 · 저)과 구별: <b>that</b> sign (저 표지판) · <b>That</b> is my bag.</span><span class="km">외우는 법 · 'think · know · hope 뒤 that = ~라는 것(생략 OK)'</span></div></div>
+</div></div></div>
+<h2 class="ah" id="core-ans">핵심 개념 12 정답 — 매일 같은 내용</h2><table class="akey"><tr><th>번호</th><th>단원</th><th>묻는 것</th><th>정답</th></tr><tr><td>1</td><td>4과</td><td style='text-align:left'>should 문장의 모양 (긍정 · 부정)</td><td style='text-align:left'><b>주어 + should (not) + 동사원형 — should to X · should runs X · not should X</b></td></tr><tr><td>2</td><td>4과</td><td style='text-align:left'>to부정사를 목적어로 쓰는 동사</td><td style='text-align:left'><b>want · need · plan · hope · decide · would like + to + 동사원형 (~하기를)</b></td></tr><tr><td>3</td><td>4과</td><td style='text-align:left'>접속사 when</td><td style='text-align:left'><b>when + 주어 + 동사 = ~할 때 (When you see a fire, you should call 119.)</b></td></tr><tr><td>4</td><td>5과</td><td style='text-align:left'>재귀대명사 8개</td><td style='text-align:left'><b>myself · yourself · himself · herself · itself · ourselves · yourselves · themselves</b></td></tr><tr><td>5</td><td>5과</td><td style='text-align:left'>재귀 용법 vs 강조 용법</td><td style='text-align:left'><b>목적어 자리(주어 = 목적어)는 생략 X / '직접'을 덧붙이는 강조는 생략 O</b></td></tr><tr><td>6</td><td>5과</td><td style='text-align:left'>목적을 나타내는 to부정사</td><td style='text-align:left'><b>완전한 문장 + to + 동사원형 = ~하기 위해 (We take selfies to remember happy moments.)</b></td></tr><tr><td>7</td><td>6과</td><td style='text-align:left'>감각동사 뒤에 오는 말</td><td style='text-align:left'><b>look · sound · smell · taste · feel + 형용사 (-ly X) / + like + 명사</b></td></tr><tr><td>8</td><td>6과</td><td style='text-align:left'>because vs because of</td><td style='text-align:left'><b>because + 주어 + 동사 / because of + 명사(구)</b></td></tr><tr><td>9</td><td>7과</td><td style='text-align:left'>make + 목적어 + ?</td><td style='text-align:left'><b>형용사 — ~을 …하게 만들다 (It makes me sad. · make the world clean)</b></td></tr><tr><td>10</td><td>7과</td><td style='text-align:left'>접속사 that</td><td style='text-align:left'><b>think · know · believe · hope · be sure · make sure + (that) + 주어 + 동사 — that은 생략 가능</b></td></tr><tr><td>11</td><td>4 · 5과 표현</td><td style='text-align:left'>경고 · 충고 / 의견 묻기</td><td style='text-align:left'><b>Be careful! · You should ~ / What do you think of ~? → I think ~. · I agree.</b></td></tr><tr><td>12</td><td>6 · 7과 표현</td><td style='text-align:left'>제안 / 알고 있는지 묻기 / 예시</td><td style='text-align:left'><b>Why don't we ~? → Sure! / Do you know about ~? → Yes, I do. / For example, ~</b></td></tr></table>
+<h2 class="ah">오늘의 핵심 개념 카드 — 읽고, 가리고, 소리 내어 말하기</h2><div class="cards"><div class="card"><h4>make + 목적어 + 형용사 — ~을 …하게 만들다</h4><div class="kf"><b>make + 목적어 + 형용사</b> — It <b>makes me sad</b>. / They want to <b>make the world clean</b>.</div><div class="kf">부사(-ly)는 X: makes me <b>sadly</b> X · make Earth <b>cleanly</b> X</div><div class="kf">형용사 자리는 목적어의 <b>상태</b>: me = sad (내가 슬프다) · old clothes = useful (헌 옷이 쓸모 있다)</div><div class="why">왜? 형용사가 목적어의 상태를 설명한다(목적어 = 형용사). 동작을 꾸미는 부사가 아니다.</div><div class="memo">외우는 법 · '목적어 = 형용사 (me = sad)'</div><div class="trap">함정 · 우리말 '슬프게 만든다'의 '-게'에 끌려 sadly를 고르는 실수.</div><svg class="fg " viewBox="0 0 330.0 70.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><text class="tl" x="58.7" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">주어</text><rect x="4.0" y="18.0" width="109.5" height="30.0" rx="6" stroke="#1f6feb" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="58.7" y="33.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Small changes</text><text class="tl" x="121.2" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="151.6" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">동사</text><rect x="128.9" y="18.0" width="45.4" height="30.0" rx="6" stroke="#e5383b" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="151.6" y="33.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">make</text><text class="tl" x="182.0" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="216.2" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#1a9e5a" style="font-weight:700;">목적어</text><rect x="189.7" y="18.0" width="52.9" height="30.0" rx="6" stroke="#1a9e5a" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="216.2" y="33.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Earth</text><text class="tl" x="250.4" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="292.0" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#f08c00" style="font-weight:700;">형용사</text><rect x="258.1" y="18.0" width="67.9" height="30.0" rx="6" stroke="#f08c00" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="292.0" y="33.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">healthy</text><text class="tl" x="165.0" y="60.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">Earth = healthy (지구가 건강하다)</text></svg></div><div class="card"><h4>접속사 that — ~라는 것을 · ~라고</h4><div class="kf"><b>think · know · believe · hope · say + (that) + 주어 + 동사</b> — I think <b>(that)</b> we should save water.</div><div class="kf"><b>be sure that</b> ~ (~라고 확신하다) · <b>make sure that</b> ~ (반드시 ~하도록 하다) · Did you know <b>that</b> ~?</div><div class="kf">접속사 that은 <b>생략할 수 있다</b> / 지시 that(저것 · 저)과 구별: <b>that</b> sign (저 표지판) · <b>That</b> is my bag.</div><div class="why">왜? that 뒤의 '주어 + 동사' 문장 전체가 think · know의 목적어가 된다. that은 '여기부터 하나의 문장'이라는 표시라서 빼도 뜻이 통한다.</div><div class="memo">외우는 법 · 'think · know · hope 뒤 that = ~라는 것(생략 OK)'</div><div class="trap">함정 · that 뒤에 주어 + 동사가 없으면 접속사가 아니다(that book · That is …).</div></div><div class="card"><h4>7과 표현 — 알고 있는지 묻기 · 예시 들기</h4><div class="kf"><b>Do you know about</b> ~? → <b>Yes, I do.</b> / <b>No, I don't.</b> (알고 있는지 묻기)</div><div class="kf"><b>What can we do to</b> + 동사원형 ~? → We can ~. <b>For example,</b> we can take quick showers.</div><div class="kf">제안 · 동의: <b>Why don't we</b> take part in the event? → <b>That sounds good.</b> / That's a great idea.</div><div class="why">왜? 환경 문제를 알고 있는지 묻고, 해결 방법을 예를 들어 말하는 대화다. For example 뒤에는 앞 말의 구체적인 예가 온다.</div><div class="memo">외우는 법 · 'Do you know about → Yes, I do → For example'</div><div class="trap">함정 · Do you know about ~? → 'Yes, I know.'보다 'Yes, I do.' / For example 뒤에 앞 말과 상관없는 내용 X.</div></div><div class="card"><h4>7과 본문 — 환경 슈퍼히어로 (교과서 내용)</h4><div class="kf"><b>Recycle Wizard</b>: 재활용으로 자원을 아낀다 — 종이 <b>1,000 kg</b> 재활용 → 나무 약 <b>19그루</b> · 물 <b>29,000 L</b> 절약, 쓰레기는 알맞은 통에</div><div class="kf"><b>Fashion Clever</b>: 어떤 옷은 분해되는 데 <b>200년이 넘게</b> 걸린다 → 옷을 덜 사고 오래 입고, 헌 옷으로 새 물건 만들기</div><div class="kf"><b>Water Saver</b>: 물을 아낀다 — 짧게 샤워 · 이 닦을 때 물 잠그기 · <b>수도꼭지를 꼭 잠그기</b>(make sure that ~)</div><div class="why">왜? 세 인물이 각각 무엇을 아끼는지(자원 · 옷 · 물)와 수치가 일치 · 지칭 문제로 나온다.</div><div class="memo">외우는 법 · '재활용 = 19그루 · 패션 = 200년 · 물 = 짧은 샤워'</div><div class="trap">함정 · 19(나무)와 29,000(물), 200(년)을 서로 바꿔 놓는 함정.</div></div><div class="card"><h4>본문 · 대화 일치 문제</h4><div class="kf"><b>질문 먼저</b> 읽고 무엇을 찾는지 정한다 → 본문에서 그 낱말(숫자 · 이름 · 장소)에 밑줄</div><div class="kf">선택지마다 '본문의 어느 문장이 근거인가?'를 손가락으로 짚는다 — 짚을 곳이 없으면 X</div><div class="kf"><b>never · always · only · all · every</b> 같은 극단어와 <b>숫자 · 순서 바꿔치기</b>를 의심한다</div><div class="why">왜? 일치 문제의 오답은 본문 낱말을 그대로 쓰면서 숫자 · 사람 · 순서만 바꿔 놓는 경우가 많다.</div><div class="memo">외우는 법 · '질문 → 밑줄 → 손가락'</div><div class="trap">함정 · 본문에 나온 낱말이 보인다고 맞다고 고르는 실수 — 누가 · 몇 % · 언제를 꼭 대조.</div></div><div class="card"><h4>7과 어휘 · 표현</h4><div class="kf">pollution 오염 · protect 보호하다 · resource 자원 · recycle 재활용하다 · properly 제대로 · bin 쓰레기통 · waste 쓰레기 · 낭비하다</div><div class="kf"><b>break down</b> 분해되다 · item 물건 · tap 수도꼭지 · completely 완전히 · <b>reduce</b> 줄이다 · container 용기 · zero waste shop</div><div class="kf">global warming 지구 온난화 · temperature 온도 · melt 녹다 · polar bear 북극곰 · take part in 참가하다 · turn off (불 · 물을) 끄다</div><div class="why">왜? 환경 대화 · 본문의 낱말이 빈칸 · 영영 풀이 · 어휘 짝 문제로 나온다.</div><div class="memo">외우는 법 · 'reduce(줄이다) · reuse(다시 쓰다) · recycle(재활용)'</div><div class="trap">함정 · turn off(끄다) ↔ turn on(켜다), protect(보호) ↔ pollute(오염시키다).</div></div><div class="card"><h4>복잡한 문제 3단계 소거법</h4><div class="kf">① 질문의 <b>부정어</b>(어색한 · 틀린 · 일치하지 <b>않는</b> · 나머지와 <b>다른</b> · 있는 대로)에 동그라미</div><div class="kf">② 선택지 · ⓐ–ⓔ 문장마다 끝에 <b>O / X</b> — 동사 모양(원형? -s? -ly?)과 짝 표현(because / because of)을 하나씩 확인</div><div class="kf">③ O/X를 <b>다 적은 뒤에</b> 개수를 세거나 선택지를 고른다</div><div class="why">왜? 복잡한 문제는 문법을 몰라서보다 여러 문장을 한꺼번에 눈으로 풀다가 틀린다. 하나씩 판정하면 쉬운 OX 문제 다섯 개가 된다.</div><div class="memo">외우는 법 · '동그라미 → OX → 다 적고 고르기'</div><div class="trap">함정 · O/X를 다 적기 전에 선택지부터 보면, 틀린 문장 하나만 찾고 성급하게 고르게 된다.</div></div></div>
+</div></div>
+<script>window.SHEET_CFG={"runHead": "중학교 1학년 영어 · Day 4 · Lesson 7 Save Earth, Save Us — make + 목적어 + 형용사 · that", "subtitle": "쉬운 확보 3 · 쌍둥이 2쌍 · 복합 1 (25분)", "footL": "영어 1학년", "openSteps": false};</script>
+<script></script>
+<script>(function () {
+  "use strict";
+  const CFG = window.SHEET_CFG || {};
+
+  /* ---------- 1. 문제지 A4 2단 배치 ---------- */
+  function paginate() {
+    const flow = document.getElementById("qflow");
+    const sheet = document.getElementById("sheet");
+    if (!flow || !sheet) return;
+    const blocks = Array.from(flow.children);
+    let pageNo = 0, page, cols, ci;
+    function newPage(first) {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      const head = first ? document.getElementById("ehead-tpl").innerHTML
+        : `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div>`;
+      page.innerHTML = head + '<div class="cols"><div class="col"></div><div class="col"></div></div>' +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      cols = page.querySelectorAll(".col");
+      ci = 0;
+    }
+    function newFull() {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      page.innerHTML = `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div><div class="fullp"></div>` +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      return page.querySelector(".fullp");
+    }
+    let first = true;
+    blocks.forEach((b) => {
+      if (b.classList.contains("fullpage")) {
+        const fp = newFull();
+        fp.appendChild(b);
+        page = null;
+        return;
+      }
+      if (!page || !cols) { newPage(first); first = false; }
+      if (b.classList.contains("colbreak") && cols[ci].children.length) { advance(); }
+      if (b.classList.contains("pagebreak") && (cols[0].children.length || cols[1].children.length)) { newPage(false); }
+      let col = cols[ci];
+      col.appendChild(b);
+      if (col.scrollHeight > col.clientHeight + 2 && col.children.length > 1) {
+        col.removeChild(b);
+        const prev = col.lastElementChild;
+        const orphan = prev && prev.classList.contains("secb") && col.children.length > 1 ? prev : null;
+        if (orphan) col.removeChild(orphan);   // 섹션 제목이 단 끝에 홀로 남지 않게 함께 이동
+        advance();
+        if (orphan) cols[ci].appendChild(orphan);
+        cols[ci].appendChild(b);
+      }
+    });
+    function advance() {
+      if (ci === 0) ci = 1; else { newPage(false); }
+    }
+    const pages = sheet.querySelectorAll(".page");
+    pages.forEach((p, i) => { const pn = p.querySelector(".pn"); if (pn) pn.textContent = `${i + 1} / ${pages.length}`; });
+    flow.remove();
+  }
+
+  /* ---------- 2. 해설 단계 재생 ---------- */
+  function setupPlayers() {
+    document.querySelectorAll(".ex").forEach((card) => {
+      const steps = Array.from(card.querySelectorAll(".steps li"));
+      const ovs = Array.from(card.querySelectorAll("[data-s]"));
+      const blks = Array.from(card.querySelectorAll(".blk"));
+      const cnt = card.querySelector(".cnt");
+      const n = steps.length;
+      let k = CFG.openSteps ? n : 0;
+      let timer = null;
+      function render() {
+        steps.forEach((li, i) => { li.classList.toggle("hid", i >= k); li.classList.toggle("cur", i === k - 1); });
+        ovs.forEach((o) => { const on = +o.dataset.s <= k; if (on && !o.classList.contains("on")) { o.classList.add("on"); } else if (!on) o.classList.remove("on"); });
+        const sortOn = ovs.some((o) => o.dataset.a === "sort" && +o.dataset.s <= k);
+        blks.forEach((g) => { g.style.transform = sortOn ? `translateX(${g.dataset.dx}px)` : "translateX(0px)"; });
+        if (cnt) cnt.textContent = `${k} / ${n} 단계`;
+      }
+      card.querySelector(".b-next")?.addEventListener("click", () => { if (k < n) { k++; render(); } });
+      card.querySelector(".b-prev")?.addEventListener("click", () => { if (k > 0) { k--; render(); } });
+      card.querySelector(".b-all")?.addEventListener("click", () => { k = n; render(); });
+      card.querySelector(".b-reset")?.addEventListener("click", () => { if (timer) { clearInterval(timer); timer = null; } k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
+      card.querySelector(".b-play")?.addEventListener("click", () => {
+        if (timer) { clearInterval(timer); timer = null; return; }
+        k = 0; ovs.forEach((o) => o.classList.remove("on")); render();
+        timer = setInterval(() => { if (k >= n) { clearInterval(timer); timer = null; return; } k++; render(); }, 2200);
+      });
+      card._all = () => { k = n; render(); };
+      render();
+    });
+  }
+
+  /* ---------- 3. 인쇄 ---------- */
+  function setupPrint() {
+    const all = () => document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+    document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => {
+      document.body.classList.remove("print-q", "print-a");
+      if (b.dataset.print !== "all") document.body.classList.add("print-" + b.dataset.print);
+      all();
+      setTimeout(() => window.print(), 300);
+    }));
+    window.addEventListener("afterprint", () => document.body.classList.remove("print-q", "print-a"));
+    window.addEventListener("beforeprint", all);
+    document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => {
+      document.getElementById(b.dataset.goto)?.scrollIntoView({ behavior: "smooth" });
+    }));
+  }
+
+  /* ---------- 3-1. PDF 메뉴 · 저장 안내 ---------- */
+  function setupPdf() {
+    const m = document.querySelector(".pdfm"), modal = document.getElementById("pdf-modal");
+    if (!m) return;
+    m.querySelector(".pdf-toggle").addEventListener("click", (e) => { e.stopPropagation(); m.classList.toggle("open"); });
+    document.addEventListener("click", () => m.classList.remove("open"));
+    let kind = "all";
+    m.querySelectorAll("[data-pdfsave]").forEach((b) => b.addEventListener("click", () => { kind = b.dataset.pdfsave; modal.classList.add("show"); }));
+    modal.querySelector(".cancel").addEventListener("click", () => modal.classList.remove("show"));
+    modal.querySelector(".go").addEventListener("click", () => {
+      modal.classList.remove("show");
+      document.body.classList.remove("print-q", "print-a");
+      if (kind !== "all") document.body.classList.add("print-" + kind);
+      document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+      const old = document.title;
+      document.title = old.split(" — ")[0] + (kind === "q" ? " 문제지" : kind === "a" ? " 해설지" : " 전체");
+      setTimeout(() => { window.print(); document.title = old; }, 350);
+    });
+    // 미리 만든 PDF가 없으면(파일로 열었을 때 확인 불가) 링크는 그대로 둔다
+  }
+
+  /* ---------- 4. 타이머 ---------- */
+  function setupTimer() {
+    const box = document.querySelector(".timer");
+    if (!box) return;
+    const tv = box.querySelector(".tv");
+    let total = (+box.dataset.min || 45) * 60, left = total, h = null;
+    const show = () => { const m = Math.floor(left / 60), s = left % 60; tv.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; box.classList.toggle("warn", left <= 300 && left > 0); };
+    box.querySelector(".t-go").addEventListener("click", (e) => {
+      if (h) { clearInterval(h); h = null; e.target.textContent = "시작"; return; }
+      e.target.textContent = "멈춤";
+      h = setInterval(() => { if (left > 0) { left--; show(); } else { clearInterval(h); h = null; tv.textContent = "종료!"; } }, 1000);
+    });
+    box.querySelector(".t-rs").addEventListener("click", () => { clearInterval(h); h = null; left = total; box.querySelector(".t-go").textContent = "시작"; show(); });
+    show();
+  }
+
+  function init() {
+    paginate();
+    setupPlayers();
+    setupPrint();
+    setupPdf();
+    setupTimer();
+    if (window.SHEET_EXTRA) window.SHEET_EXTRA();
+  }
+  const go = () => (document.fonts && document.fonts.ready ? document.fonts.ready.then(init) : init());
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+</body></html>

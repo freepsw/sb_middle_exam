@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시험 10분 전 핵심 요약 — 핵심요약</title><style>/* ============ 기본 ============ */
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시험 10분 전 핵심 요약 — 핵심요약</title><style>/* ============ 기본 ============ */
 :root{--ink:#111;--muted:#5b6270;--line:#222;--soft:#eef1f5;--red:#e5383b;--blue:#1f6feb;--grn:#1a9e5a;--org:#f08c00;--pur:#7b3fe4;
   --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","BatangChe",serif;
   --sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;}
@@ -560,7 +560,7 @@ body.compact .doc .fig img{max-height:70mm;width:auto;margin:0 auto}
       card.querySelector(".b-next")?.addEventListener("click", () => { if (k < n) { k++; render(); } });
       card.querySelector(".b-prev")?.addEventListener("click", () => { if (k > 0) { k--; render(); } });
       card.querySelector(".b-all")?.addEventListener("click", () => { k = n; render(); });
-      card.querySelector(".b-reset")?.addEventListener("click", () => { k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
+      card.querySelector(".b-reset")?.addEventListener("click", () => { if (timer) { clearInterval(timer); timer = null; } k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
       card.querySelector(".b-play")?.addEventListener("click", () => {
         if (timer) { clearInterval(timer); timer = null; return; }
         k = 0; ovs.forEach((o) => o.classList.remove("on")); render();

@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 1 · 1단원 세계화 시대, 지리의 힘 — 문제지 · 정답 해설</title><style>/* ============ 기본 ============ */
+:root{--ink:#111;--muted:#5b6270;--line:#222;--soft:#eef1f5;--red:#e5383b;--blue:#1f6feb;--grn:#1a9e5a;--org:#f08c00;--pur:#7b3fe4;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","BatangChe",serif;
+  --sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#d9dde3;color:var(--ink);font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;font-size:.86em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em}
+.frac>span:last-child{padding:0 .15em}
+.box{border:1.6px solid var(--red);padding:0 .25em;border-radius:3px}
+b{font-weight:700}
+
+/* ============ 도구 막대 (화면 전용) ============ */
+.toolbar{position:sticky;top:0;z-index:50;background:#20262e;color:#fff;display:flex;gap:8px;align-items:center;padding:8px 14px;flex-wrap:wrap;font-size:14px}
+.toolbar .ttl{font-weight:700;margin-right:auto}
+.toolbar button,.ctrl button{font-family:var(--sans);border:0;border-radius:7px;padding:6px 11px;font-size:13px;cursor:pointer;background:#e9edf2;color:#111}
+.toolbar button.pri{background:#ffd43b}
+.toolbar a{color:#9cc4ff}
+.timer{display:flex;align-items:center;gap:6px;background:#2f3741;border-radius:8px;padding:3px 8px}
+.timer .tv{font:700 18px/1 ui-monospace,Menlo,monospace;min-width:64px;text-align:center}
+.timer.warn .tv{color:#ff6b6b;animation:pulse 1s infinite}
+
+/* ============ A4 시험지 페이지 ============ */
+.sheet{padding:18px 0 40px}
+.page{width:210mm;height:297mm;margin:0 auto 18px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:11mm 11mm 9mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ehead{border:2px solid var(--line);margin-bottom:5mm}
+.ehead .r1{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.ehead .r2{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 10px 6px}
+.ehead .subj{font:800 30px/1 var(--serif);letter-spacing:.5em;padding-left:.5em}
+.ehead .day{font-size:14px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:4px 8px}
+.ehead .r3{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr 1.2fr;border-top:1px solid var(--line);font-size:12px}
+.ehead .r3 div{border-right:1px solid var(--line);padding:5px 7px;height:28px}
+.ehead .r3 div:last-child{border-right:0}
+.notice{font-size:11.5px;line-height:1.55;border:1px dashed #888;padding:5px 9px;margin-bottom:4mm;font-family:var(--serif)}
+.phead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-bottom:1.5px solid var(--line);padding-bottom:3px;margin-bottom:4mm}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;position:relative;min-height:0}
+.cols:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #555}
+.col{overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.pfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid #999;padding-top:3px;margin-top:3mm}
+.fullp{flex:1;min-height:0;overflow:hidden}
+
+/* 문제 */
+.q{font-family:var(--serif);font-size:13.6px;line-height:1.72;margin:0 0 6.5mm;break-inside:avoid}
+.q .qn{font-family:var(--sans);font-weight:800;font-size:15px;margin-right:4px}
+.q .pts{font-family:var(--sans);font-size:11.5px;font-weight:700;margin-left:4px;white-space:nowrap}
+.q .src{font-family:var(--sans);font-size:10px;color:#8a8f98;margin-left:4px}
+.q .fig{text-align:center;margin:5px 0 3px}
+.q .fig svg{width:100%;height:auto}
+.q .cho{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:2px 10px;margin-top:4px}
+.q .cho span{white-space:nowrap}
+.q .cho.c3{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:22px}
+.q .cho.c2{grid-template-columns:1fr 1fr}
+.q .cho.c1 span{white-space:normal}
+.q .cho.c1{grid-template-columns:1fr}
+.q .sub{margin:2px 0 0 4px}
+.q .ansline{margin-top:7px;border-bottom:1px solid #aaa;height:22px;font-size:11px;color:#999;font-family:var(--sans)}
+.q .wbox{border:1px solid #999;height:34mm;margin-top:6px;border-radius:2px;font-size:10.5px;color:#999;padding:3px 6px;font-family:var(--sans)}
+.q .oxbox{display:flex;gap:14px;margin-top:6px;font:800 16px/1 var(--sans)}
+.q .oxbox span{display:inline-grid;place-items:center;width:34px;height:30px;border:1.6px solid #333;border-radius:50%}
+.x .ic{background:#f08c00}
+.xbox{background:#fff8ec;border:1.5px solid #f3cf8f;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.rung{display:inline-block;font:700 10.5px/1 var(--sans);border-radius:999px;padding:3px 7px;margin-right:5px;vertical-align:2px}
+.rung.r1{background:#e7f0ff;color:#1f4fb3}.rung.r2{background:#e6f7ee;color:#11734a}.rung.r3{background:#fff1dc;color:#a35b00}.rung.ch{background:#fde7ea;color:#b4232b}.rung.rd{background:#efe8fd;color:#5a2bbf}
+.secb{font:800 13px/1.3 var(--sans);background:#20262e;color:#fff;padding:5px 9px;margin:0 0 4mm;border-radius:3px;break-after:avoid}
+.secb small{font-weight:500;opacity:.85;margin-left:6px}
+.tbl{border-collapse:collapse;margin:4px auto;font-size:12.5px;font-family:var(--sans)}
+.tbl th,.tbl td{border:1px solid #444;padding:3px 10px;text-align:center}
+.tbl th{background:#f0f2f5}
+.tbl.sl td.lv{text-align:left;letter-spacing:.35em}
+.tbl td.torn{background:repeating-linear-gradient(135deg,#f4f4f4 0 6px,#e3e3e3 6px 12px);min-width:60px;position:relative}
+.tbl td.torn:after{content:"(찢어짐)";font-size:10px;color:#999}
+.tbl td.torn .fillv{position:relative;z-index:2;background:#fff;padding:0 6px;font-weight:800;color:var(--red)}
+.tbl td.torn:has(.fillv.on):after{content:""}
+.tcap{font-size:11px;color:var(--muted);text-align:center}
+.blank12{width:100%;border-collapse:collapse;font-size:12.5px}
+.blank12 th,.blank12 td{border:1px solid #444;padding:5px 7px;vertical-align:top}
+.blank12 td.w{height:15mm}
+.omr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;font-size:12px}
+.omr div{border-bottom:1px solid #999;padding:3px 2px}
+
+/* ============ 해설지 ============ */
+.ans{width:210mm;margin:0 auto;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:12mm 12mm 14mm}
+.ahead{border:2px solid var(--line);text-align:center;padding:8px;margin-bottom:6mm}
+.ahead h1{font:800 22px/1.3 var(--serif);margin:0}
+.ahead p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.akey{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6mm}
+.akey td,.akey th{border:1px solid #555;padding:4px 6px;text-align:center}
+.akey th{background:#f0f2f5}
+.how{background:#f6f8fb;border:1px solid #d6dce4;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:1.6;margin-bottom:6mm}
+.ex{border:1.5px solid #c9d1dc;border-radius:10px;margin:0 0 7mm;break-inside:avoid;overflow:hidden}
+.ex .eh{display:flex;align-items:center;gap:8px;background:#20262e;color:#fff;padding:7px 12px;font-size:13.5px}
+.ex .eh .no{font-weight:800;font-size:16px}
+.ex .eh .tag{background:#3a4350;border-radius:5px;padding:2px 7px;font-size:11.5px}
+.ex .eh .ok{margin-left:auto;background:#ffd43b;color:#111;border-radius:6px;padding:3px 9px;font-weight:800}
+.ex .eb{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;padding:10px 12px}
+.ex .eb.nofig{grid-template-columns:1fr}
+.ex .qtext{margin:10px 12px 0;font-family:var(--serif);font-size:13px;line-height:1.65;background:#fafbfc;border-left:4px solid #c9d1dc;padding:6px 10px}
+.ex .qtext .cho{display:flex;flex-wrap:wrap;gap:4px 16px}
+.blk-t{font:800 13px/1.3 var(--sans);margin:8px 0 4px;display:flex;align-items:center;gap:6px}
+.blk-t .ic{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;color:#fff;font-size:12px}
+.u .ic{background:#1f6feb}.s .ic{background:#1a9e5a}.w .ic{background:#e5383b}.k .ic{background:#7b3fe4}
+.u ul{margin:2px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:6px 8px 6px 34px;margin:4px 0;border-radius:7px;font-size:13px;line-height:1.6;background:#f3f8f5;transition:opacity .4s,transform .4s}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:8px;top:7px;width:19px;height:19px;border-radius:50%;background:var(--grn);color:#fff;font:700 11px/19px var(--sans);text-align:center}
+.steps li .sh{font-weight:800;color:#11734a;margin-right:4px}
+.steps li.hid{opacity:0;transform:translateY(6px);height:0;padding:0 8px 0 34px;margin:0;overflow:hidden}
+.steps li.cur{outline:2px solid var(--grn);background:#e3f4ea}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.ctrl button{padding:5px 10px;font-size:12px}
+.ctrl button.nx{background:#1a9e5a;color:#fff}
+.ctrl .cnt{font-size:11.5px;color:var(--muted);align-self:center;margin-left:4px}
+.wbox2{background:#fff4f4;border:1.5px solid #f3b4b6;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.kbox{background:#f6f1ff;border:1.5px solid #cdb8f7;border-radius:8px;padding:6px 10px;font-size:12.8px;line-height:1.6}
+.kbox .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;display:block;margin:2px 0}
+.kbox .km{color:#5a2bbf}
+.fx{position:sticky;top:60px;align-self:start;text-align:center}
+.fx svg{width:100%;height:auto;background:#fff;border:1px solid #e3e7ed;border-radius:8px}
+.rub{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.rub td,.rub th{border:1px solid #bbb;padding:4px 6px}
+.rub th{background:#f3f4f6}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1.5px solid #cdb8f7;border-radius:10px;padding:8px 10px;break-inside:avoid;background:#fcfaff}
+.card h4{margin:0 0 4px;font-size:14px;color:#5a2bbf}
+.card .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.7}
+.card .why,.card .memo,.card .trap{font-size:12.3px;line-height:1.55;margin-top:4px}
+.card .memo{color:#5a2bbf;font-weight:700}
+.card .trap{color:#b4232b}
+.card svg{width:100%;max-width:220px;height:auto;display:block;margin:4px auto 0}
+h2.ah{font:800 17px/1.3 var(--sans);border-bottom:2px solid #20262e;padding-bottom:4px;margin:8mm 0 4mm}
+
+/* ============ SVG 오버레이 애니메이션 ============ */
+.fg .tl{font-family:var(--serif)}
+.fg .bgw{paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ov{opacity:0;transition:opacity .45s}
+.ov.on{opacity:1}
+.ov.on[data-a="draw"] line,.ov.on[data-a="draw"] path,.ov.on[data-a="draw"] polyline{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.3s ease forwards}
+.ov.on[data-a="pop"]{animation:pop .55s ease}
+.ov.on[data-a="pulse"]{animation:pulse 1.1s ease 2}
+.ov.hlc{display:none}.ov.hlc.on{display:inline;color:var(--red);font-weight:800;background:#ffe3e3;border-radius:3px}
+.ov.hlc.on+.base-under{display:none}
+.blk{transition:transform 1.1s cubic-bezier(.5,.1,.2,1);transform-box:fill-box}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+g.ov[data-a="pop"]{transform-box:fill-box;transform-origin:center}
+
+/* ============ PDF 메뉴 · 안내 창 (화면 전용) ============ */
+.pdfm{position:relative}
+.pdfm .menu{display:none;position:absolute;right:0;top:110%;background:#fff;color:#111;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:6px;min-width:210px;z-index:60}
+.pdfm.open .menu{display:block}
+.pdfm .menu a,.pdfm .menu button{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:6px;color:#111;text-decoration:none;font-size:13px;background:none}
+.pdfm .menu a:hover,.pdfm .menu button:hover{background:#eef1f5}
+.pdfm .menu hr{border:0;border-top:1px solid #e3e7ed;margin:4px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:80}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:12px;padding:18px 20px;max-width:440px;font-size:14px;line-height:1.7}
+.modal .box h3{margin:0 0 8px;font-size:16px}
+.modal .box ol{margin:4px 0 10px;padding-left:20px}
+.modal .box .row{display:flex;gap:8px;justify-content:flex-end}
+.modal .box button{border:0;border-radius:7px;padding:7px 13px;font-size:13px;cursor:pointer;background:#e9edf2}
+.modal .box button.pri{background:#1a9e5a;color:#fff;font-weight:700}
+
+/* ============ 인쇄 (A4) ============ */
+@page{size:A4;margin:0}
+@page sheet{size:A4;margin:0}
+@page ans{size:A4;margin:14mm 12mm 15mm 12mm;
+  @bottom-center{content:"정답 및 해설 · " counter(page);font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}
+@media print{
+  html,body{background:#fff;width:auto}
+  .toolbar,.ctrl,.noprint,.modal{display:none!important}
+  .sheet{padding:0}
+  .page{page:sheet;margin:0;box-shadow:none;break-after:page}
+  .sheet .page:last-child{break-after:auto}
+  .ans-wrap{page:ans;break-before:page}
+  .ans{box-shadow:none;width:auto;margin:0;padding:0}
+  .ahead,h2.ah{break-after:avoid}
+  h2.ah{margin:5mm 0 3mm;font-size:15px}
+  .how{margin-bottom:4mm;font-size:11.5px}
+  /* 해설 카드: 쪽 사이로 이어질 수 있게 하되, 작은 덩어리는 쪼개지 않음 */
+  .ex{break-inside:auto;margin-bottom:4mm;border-width:1.2px}
+  .ex .eh{break-after:avoid;padding:5px 10px;font-size:12.5px}
+  .ex .eb{grid-template-columns:1.5fr 1fr;gap:8px;padding:6px 9px}
+  .exh{break-inside:avoid;break-after:avoid}
+  .ex .qtext{font-size:12.3px;padding:4px 8px;margin:6px 9px 0}
+  .ecol>.blk-t.u,.ecol>.blk-t.u+ul{break-after:avoid}
+  .blk-t{margin:5px 0 3px;font-size:12px;break-after:avoid}
+  .u ul{font-size:12px;line-height:1.5;break-inside:avoid}
+  .steps li{font-size:12px;line-height:1.5;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li:before{top:5px}
+  .wbox2,.kbox{font-size:11.8px;line-height:1.5;padding:4px 8px}
+  .kbox .kf{font-size:12.5px}
+  .fx svg{max-height:62mm}
+  .steps li,.wbox2,.kbox,.xbox,.rub,.card,.akey tr,.fx{break-inside:avoid}
+  .cards{gap:6px}
+  .card{padding:6px 8px}
+  .card .why,.card .memo,.card .trap{font-size:11.5px}
+  .ov{opacity:1!important;animation:none!important;transition:none!important}
+  .ov *{animation:none!important;stroke-dashoffset:0!important}
+  .blk{transition:none!important}
+  .ov.hlc{display:inline}
+  .steps li.hid{opacity:1;transform:none;height:auto;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li.cur{outline:none}
+  .fx{position:static}
+  #scorer select{display:none}
+  body.print-q .ans-wrap{display:none}
+  body.print-a .sheet{display:none}
+  body.print-a .ans-wrap{break-before:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+.bogi{border:1.3px solid #333;border-radius:3px;margin:6px 0 4px;padding:9px 10px 6px;position:relative;font-size:13px;line-height:1.7}
+.bogi .bl{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;font:800 12px/1 var(--sans);letter-spacing:.3em}
+.ex .bogi{background:#fff}
+.jaryo{border:1px solid #888;background:#fafafa;margin:6px 0 4px;padding:7px 10px;font-size:12.8px;line-height:1.65}
+.jaryo .bl{display:block;font:800 11.5px/1.2 var(--sans);color:#333;margin-bottom:3px}
+.dtab{border-collapse:collapse;margin:4px auto;font:12px/1.45 var(--sans);width:100%}
+.dtab th,.dtab td{border:1px solid #777;padding:3px 6px;text-align:center;vertical-align:middle}
+.dtab th{background:#eef1f5}
+.dtab caption{caption-side:top;font-weight:700;font-size:11.5px;margin-bottom:2px;text-align:left}
+.dtm{display:block;color:#d62828;font-weight:800;font-size:11px}
+.fx .dtab{background:#fff}
+u{text-decoration-thickness:1.4px;text-underline-offset:2px}
+</style>
+<style>@page ans{@top-left{content:"Day 1 · 1단원 세계화 시대, 지리의 힘 · 정답 및 해설";font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}@top-right{content:"중학교 1학년 사회";font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}</style></head>
+<body>
+<div class="toolbar"><span class="ttl">Day 1 · 1단원 세계화 시대, 지리의 힘 · 쉬운 확보 3 · 쌍둥이 2쌍 · 복합 1 (30분)</span>
+<button data-goto="sheet">문제지</button><button data-goto="answers">정답·해설</button>
+<button data-print="q">🖨 문제지 인쇄</button><button data-print="a">🖨 해설지 인쇄</button><button data-print="all">🖨 전체 인쇄</button>
+<span class="pdfm"><button class="pri pdf-toggle">📄 PDF ▾</button><div class="menu">
+<button data-pdfsave="q">💾 지금 화면 → 문제지 PDF로 저장</button><button data-pdfsave="a">💾 지금 화면 → 해설지 PDF로 저장</button><button data-pdfsave="all">💾 지금 화면 → 전체 PDF로 저장</button></div></span>
+<span class="timer" data-min="30">⏱ <span class="tv"></span><button class="t-go">시작</button><button class="t-rs">↺</button></span><a href="../index.html">목차</a></div>
+<div class="modal" id="pdf-modal"><div class="box"><h3>PDF로 저장하기</h3>인쇄 창이 열리면 아래처럼 설정한 뒤 [저장]을 누르세요.
+<ol><li>대상(프린터): <b>PDF로 저장</b></li><li>용지 크기: <b>A4</b> · 여백: <b>기본값</b> · 배율: <b>기본값(100%)</b></li><li>옵션: <b>배경 그래픽</b> 체크 · 머리글과 바닥글 해제</li></ol>
+<div class="row"><button class="cancel">취소</button><button class="pri go">인쇄 창 열기</button></div></div></div>
+<template id="ehead-tpl"><div class="ehead"><div class="r1"><span>2026학년도 2학기 기말고사 대비 · 중학교 1학년 · 사회① (동아출판) 1–6단원</span><span>D-8 · 30분</span></div>
+<div class="r2"><span class="subj">사회</span><span class="day">Day 1 · 1단원 세계화 시대, 지리의 힘</span></div>
+<div class="r3"><div>1학년</div><div>&nbsp;&nbsp;반</div><div>&nbsp;&nbsp;번</div><div>이름</div><div>시간</div><div>점수</div></div></div>
+<div class="notice">※ 오늘 30분 루틴: ① 핵심 개념 12 (5분, 매일 같은 내용) → ② 쉬운 확보 3문항 (3분, 다 맞히기) → ③ 쌍둥이 2쌍 (8분: 기출 원형을 풀고 채점 → 해설 ① 문제 이해만 읽고 → 쌍둥이) → ④ 복합 1문항 (3분, 3단계 소거법) → ⑤ 채점 · 틀린 문제의 '틀렸다면 여기!' 읽기 · 어제 틀린 문제 1개 다시 (11분). 모든 문제: 질문의 부정어에 동그라미 → 선택지마다 O/X → 극단어 의심.</div></template>
+<div class="sheet" id="sheet"></div>
+<div id="qflow" style="position:absolute;left:-9999px;top:0;width:90mm"><div class="fullpage"><div class="secb">① 매일 같은 5분 — 핵심 개념 12<small>보고 소리 내어 읽기 (아직 안 배운 단원도 읽기만)</small></div><table class="blank12"><tr><th>번호</th><th>단원</th><th>묻는 것</th><th>내가 쓴 답 (보지 않고)</th></tr><tr><td style="text-align:center;width:11mm">1</td><td style="width:22mm;text-align:center">1단원</td><td style="width:56mm">위도가 정하는 것 / 경도가 정하는 것</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">2</td><td style="width:22mm;text-align:center">1단원</td><td style="width:56mm">세계 지역화란?</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">3</td><td style="width:22mm;text-align:center">2단원</td><td style="width:56mm">여름 계절풍 / 겨울 계절풍의 방향</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">4</td><td style="width:22mm;text-align:center">2단원</td><td style="width:56mm">힌두교 vs 이슬람교</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">5</td><td style="width:22mm;text-align:center">3단원</td><td style="width:56mm">서안 해양성 기후의 원인 · 특징</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">6</td><td style="width:22mm;text-align:center">3단원</td><td style="width:56mm">지중해성 기후의 특징 · 농업</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">7</td><td style="width:22mm;text-align:center">4단원</td><td style="width:56mm">아프리카 기후 배열</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">8</td><td style="width:22mm;text-align:center">4단원</td><td style="width:56mm">직선 국경선의 원인 · 결과</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">9</td><td style="width:22mm;text-align:center">5단원</td><td style="width:56mm">앵글로아메리카 vs 라틴아메리카</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">10</td><td style="width:22mm;text-align:center">5단원</td><td style="width:56mm">초국적 기업의 공간적 분업</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">11</td><td style="width:22mm;text-align:center">6단원</td><td style="width:56mm">오스트레일리아의 계절 · 자원</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">12</td><td style="width:22mm;text-align:center">6단원</td><td style="width:56mm">북극 vs 남극</td><td class="w" style="height:12.5mm"></td></tr></table><div class="secb" style="margin-top:4mm">함정 7종 — 모든 문제의 마지막 3초 검사</div><div style="font-size:12px;line-height:1.75;border:1px solid #444;padding:5px 8px"><b>① 부정 질문</b> '옳지 않은 · 아닌'에 동그라미 · <b>② 모두 고르기</b> [보기] 하나씩 O/X 먼저 · <b>③ 극단어</b> '모두 · 항상 · 전혀 · 반드시'는 의심 · <b>④ 위도 ↔ 경도</b> 기온 · 계절은 위도, 시간은 경도 · <b>⑤ 북반구 ↔ 남반구</b> 남반구는 계절이 반대 · <b>⑥ 짝 바꿔치기</b> 힌두 ↔ 이슬람 · 앵글로 ↔ 라틴 · 북극 ↔ 남극 · 서안 ↔ 지중해 · <b>⑦ 그래프 축</b> 막대 = 강수량(오른쪽 mm), 선 = 기온(왼쪽 ℃)</div></div><div class="secb">② 쉬운 확보 — 개념 하나로 바로 맞히는 문제<small>1문항 1분 · 실수 0개가 목표</small></div><div class="q" id="q1"><span class="qn">1.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>다음 지도에 표시한 A 지점의 위치를 위도와 경도로 바르게 나타낸 것은?<span class="src">1단원 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 210.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="46.0" y="10.0" width="270.0" height="174.0" rx="0" stroke="#7a8794" stroke-width="1" fill="#dcebfa" fill-opacity="0.55"/><line class="" x1="46.0" y1="184.0" x2="316.0" y2="184.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="42.0" y="184.0" font-size="9" text-anchor="end" dominant-baseline="middle" fill="#333" style="">60°S</text><line class="" x1="46.0" y1="140.5" x2="316.0" y2="140.5" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="42.0" y="140.5" font-size="9" text-anchor="end" dominant-baseline="middle" fill="#333" style="">30°S</text><line class="" x1="46.0" y1="97.0" x2="316.0" y2="97.0" stroke="#e5383b" stroke-width="1.6" stroke-linecap="round"/><text class="tl" x="42.0" y="97.0" font-size="9" text-anchor="end" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">0°(적도)</text><line class="" x1="46.0" y1="53.5" x2="316.0" y2="53.5" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="42.0" y="53.5" font-size="9" text-anchor="end" dominant-baseline="middle" fill="#333" style="">30°N</text><line class="" x1="46.0" y1="10.0" x2="316.0" y2="10.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="42.0" y="10.0" font-size="9" text-anchor="end" dominant-baseline="middle" fill="#333" style="">60°N</text><line class="" x1="46.0" y1="10.0" x2="46.0" y2="184.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="46.0" y="194.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">60°E</text><line class="" x1="113.5" y1="10.0" x2="113.5" y2="184.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="113.5" y="194.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">90°E</text><line class="" x1="181.0" y1="10.0" x2="181.0" y2="184.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="181.0" y="194.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">120°E</text><line class="" x1="248.5" y1="10.0" x2="248.5" y2="184.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="248.5" y="194.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">150°E</text><line class="" x1="316.0" y1="10.0" x2="316.0" y2="184.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="316.0" y="194.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">180°</text><circle cx="181.0" cy="53.5" r="3.4" fill="#111"/><text class="tl bgw" x="188.0" y="46.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">A</text></svg></div><div class="cho c2"><span>① 남위 30°, 동경 120°</span><span>② 북위 30°, 서경 120°</span><span>③ 북위 30°, 동경 120°</span><span>④ 북위 120°, 동경 30°</span><span>⑤ 남위 30°, 서경 120°</span></div></div><div class="q" id="q2"><span class="qn">2.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>다음 글에서 우리나라의 위치를 나타낸 방법으로 옳은 것은?<div class="jaryo">우리나라는 유라시아 대륙의 동쪽 끝에 있으며, 삼면이 바다로 둘러싸인 반도이다. 중국, 일본, 러시아와 이웃하고 있어 대륙과 해양으로 모두 나아가기 유리하다.</div><span class="src">1단원 · 기출유형</span><div class="cho c2"><span>① 수리적 위치</span><span>② 관계적 위치</span><span>③ 시차</span><span>④ 본초 자오선</span><span>⑤ 지리적 표시제</span></div></div><div class="q" id="q3"><span class="qn">3.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>그림은 7월의 지구를 나타낸 것이다. 이때 남반구에 있는 오스트레일리아 시드니의 계절로 옳은 것은?<span class="src">1단원 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 170.0 150.0" style="max-width:170px" xmlns="http://www.w3.org/2000/svg"><circle cx="80.0" cy="72.0" r="48.0" stroke="#111" stroke-width="1.4" fill="#f4f7fb" fill-opacity="1"/><line class="" x1="32.0" y1="72.0" x2="128.0" y2="72.0" stroke="#e5383b" stroke-width="1.4" stroke-linecap="round"/><text class="tl" x="130.0" y="71.0" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="">적도</text><text class="tl" x="80.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">7월</text><text class="tl" x="80.0" y="50.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">북반구</text><text class="tl" x="80.0" y="96.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">남반구</text></svg></div><div class="cho "><span>① 봄</span><span>② 여름</span><span>③ 가을</span><span>④ 겨울</span><span>⑤ 우기</span></div></div><div class="secb">③ 쌍둥이 ① — 기출 원형 → 쌍둥이<small>원형을 틀렸다면 해설 ①만 읽고 쌍둥이로</small></div><div class="q" id="q4"><span class="qn">4.</span><span class="rung r3">기출 원형</span>서울(동경 135° 표준시)이 1월 1일 오전 9시일 때, 영국 런던(경도 0° 표준시)의 시각으로 옳은 것은?<span class="src">1단원 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 360.0 150.0" style="max-width:360px" xmlns="http://www.w3.org/2000/svg"><line class="" x1="22.0" y1="78.0" x2="338.0" y2="78.0" stroke="#111" stroke-width="1.6" stroke-linecap="round"/><line class="" x1="22.0" y1="74.0" x2="22.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="22.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">180°</text><line class="" x1="61.5" y1="74.0" x2="61.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="61.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">135°W</text><line class="" x1="101.0" y1="74.0" x2="101.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="101.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">90°W</text><line class="" x1="140.5" y1="74.0" x2="140.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="140.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">45°W</text><line class="" x1="180.0" y1="74.0" x2="180.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="180.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">0°</text><line class="" x1="219.5" y1="74.0" x2="219.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="219.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">45°E</text><line class="" x1="259.0" y1="74.0" x2="259.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="259.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">90°E</text><line class="" x1="298.5" y1="74.0" x2="298.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="298.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">135°E</text><line class="" x1="338.0" y1="74.0" x2="338.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="338.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">180°</text><line class="" x1="180.0" y1="44.0" x2="180.0" y2="82.0" stroke="#1f6feb" stroke-width="1.4" stroke-dasharray="4 2" stroke-linecap="round"/><text class="tl" x="180.0" y="104.0" font-size="8.5" text-anchor="middle" dominant-baseline="middle" fill="#1f6feb" style="">본초 자오선</text><line class="" x1="338.0" y1="44.0" x2="338.0" y2="82.0" stroke="#7b3fe4" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/><line class="" x1="22.0" y1="44.0" x2="22.0" y2="82.0" stroke="#7b3fe4" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/><circle cx="180.0" cy="78.0" r="3.6" fill="#e5383b"/><line class="" x1="180.0" y1="78.0" x2="180.0" y2="66.0" stroke="#999" stroke-width="0.8" stroke-linecap="round"/><text class="tl bgw" x="180.0" y="60.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">런던</text><circle cx="298.5" cy="78.0" r="3.6" fill="#e5383b"/><line class="" x1="298.5" y1="78.0" x2="298.5" y2="49.0" stroke="#999" stroke-width="0.8" stroke-linecap="round"/><text class="tl bgw" x="298.5" y="43.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">서울</text><line class="" x1="168.0" y1="140.0" x2="32.0" y2="140.0" stroke="#666" stroke-width="1.2" stroke-linecap="round"/><polygon class="" points="32.6,138.0 28.0,140.0 32.6,142.0" stroke="#666" stroke-width="1" fill="#666" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="192.0" y1="140.0" x2="328.0" y2="140.0" stroke="#666" stroke-width="1.2" stroke-linecap="round"/><polygon class="" points="327.4,142.0 332.0,140.0 327.4,138.0" stroke="#666" stroke-width="1" fill="#666" fill-opacity="1" stroke-linejoin="round"/><text class="tl" x="62.0" y="130.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">서쪽: 시간이 늦다</text><text class="tl" x="298.0" y="130.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">동쪽: 시간이 빠르다</text></svg></div><div class="cho c2"><span>① 1월 1일 오전 0시</span><span>② 1월 1일 오후 6시</span><span>③ 12월 31일 오후 6시</span><span>④ 1월 1일 오전 6시</span><span>⑤ 1월 2일 오전 0시</span></div></div><div class="q" id="q5"><span class="qn">5.</span><span class="rung r2">쌍둥이 · 같은 개념 다른 자료</span>서울(동경 135° 표준시)이 3월 10일 오전 10시일 때, 미국 뉴욕(서경 75° 표준시)의 시각으로 옳은 것은? (단, 서머타임은 생각하지 않는다.)<span class="src">1단원 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 360.0 150.0" style="max-width:360px" xmlns="http://www.w3.org/2000/svg"><line class="" x1="22.0" y1="78.0" x2="338.0" y2="78.0" stroke="#111" stroke-width="1.6" stroke-linecap="round"/><line class="" x1="22.0" y1="74.0" x2="22.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="22.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">180°</text><line class="" x1="61.5" y1="74.0" x2="61.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="61.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">135°W</text><line class="" x1="101.0" y1="74.0" x2="101.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="101.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">90°W</text><line class="" x1="140.5" y1="74.0" x2="140.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="140.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">45°W</text><line class="" x1="180.0" y1="74.0" x2="180.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="180.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">0°</text><line class="" x1="219.5" y1="74.0" x2="219.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="219.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">45°E</text><line class="" x1="259.0" y1="74.0" x2="259.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="259.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">90°E</text><line class="" x1="298.5" y1="74.0" x2="298.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="298.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">135°E</text><line class="" x1="338.0" y1="74.0" x2="338.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="338.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">180°</text><line class="" x1="180.0" y1="44.0" x2="180.0" y2="82.0" stroke="#1f6feb" stroke-width="1.4" stroke-dasharray="4 2" stroke-linecap="round"/><text class="tl" x="180.0" y="104.0" font-size="8.5" text-anchor="middle" dominant-baseline="middle" fill="#1f6feb" style="">본초 자오선</text><line class="" x1="338.0" y1="44.0" x2="338.0" y2="82.0" stroke="#7b3fe4" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/><line class="" x1="22.0" y1="44.0" x2="22.0" y2="82.0" stroke="#7b3fe4" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/><circle cx="114.2" cy="78.0" r="3.6" fill="#e5383b"/><line class="" x1="114.2" y1="78.0" x2="114.2" y2="66.0" stroke="#999" stroke-width="0.8" stroke-linecap="round"/><text class="tl bgw" x="114.2" y="60.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">뉴욕</text><circle cx="180.0" cy="78.0" r="3.6" fill="#e5383b"/><line class="" x1="180.0" y1="78.0" x2="180.0" y2="49.0" stroke="#999" stroke-width="0.8" stroke-linecap="round"/><text class="tl bgw" x="180.0" y="43.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">런던</text><circle cx="298.5" cy="78.0" r="3.6" fill="#e5383b"/><line class="" x1="298.5" y1="78.0" x2="298.5" y2="66.0" stroke="#999" stroke-width="0.8" stroke-linecap="round"/><text class="tl bgw" x="298.5" y="60.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">서울</text><line class="" x1="168.0" y1="140.0" x2="32.0" y2="140.0" stroke="#666" stroke-width="1.2" stroke-linecap="round"/><polygon class="" points="32.6,138.0 28.0,140.0 32.6,142.0" stroke="#666" stroke-width="1" fill="#666" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="192.0" y1="140.0" x2="328.0" y2="140.0" stroke="#666" stroke-width="1.2" stroke-linecap="round"/><polygon class="" points="327.4,142.0 332.0,140.0 327.4,138.0" stroke="#666" stroke-width="1" fill="#666" fill-opacity="1" stroke-linejoin="round"/><text class="tl" x="62.0" y="130.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">서쪽: 시간이 늦다</text><text class="tl" x="298.0" y="130.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">동쪽: 시간이 빠르다</text></svg></div><div class="cho c2"><span>① 3월 10일 오전 6시</span><span>② 3월 9일 오후 8시</span><span>③ 3월 10일 오후 8시</span><span>④ 3월 11일 오전 0시</span><span>⑤ 3월 9일 오전 10시</span></div></div><div class="secb">③ 쌍둥이 ② — 기출 원형 → 쌍둥이<small></small></div><div class="q" id="q6"><span class="qn">6.</span><span class="rung r3">기출 원형</span>다음 사례에 공통으로 나타나는 현상으로 가장 적절한 것은?<span class="src">1단원 · 기출유형</span><div class="fig"><table class="dtab"><tr><th>지역</th><th>세계적인 패스트푸드 회사가 파는 메뉴</th></tr><tr><td>인도</td><td>쇠고기 대신 닭고기 · 채소로 만든 버거</td></tr><tr><td>우리나라</td><td>불고기 소스를 넣은 버거</td></tr><tr><td>일본</td><td>새우를 넣은 버거</td></tr></table></div><div class="cho c2"><span>① 관계적 위치</span><span>② 수리적 위치</span><span>③ 지역 간 고립</span><span>④ 시차</span><span>⑤ 세계 지역화</span></div></div><div class="q" id="q7"><span class="qn">7.</span><span class="rung r2">쌍둥이 · 같은 개념 다른 자료</span>다음 글의 (가)에 들어갈 용어로 옳은 것은?<div class="jaryo">세계 여러 나라에 매장을 둔 한 커피 전문점은 우리나라에서 쑥 · 흑임자를 넣은 음료를, 이슬람교 신자가 많은 나라에서는 돼지고기를 뺀 음식을 판다. 이처럼 세계적인 상품이 각 지역의 문화와 입맛에 맞게 바뀌어 팔리는 현상을 (가)(이)라고 한다.</div><span class="src">1단원 · 기출유형</span><div class="cho c1"><span>① 세계화의 중단</span><span>② 공간적 상호 작용의 감소</span><span>③ 세계 지역화</span><span>④ 수리적 위치</span><span>⑤ 관계적 위치</span></div></div><div class="secb">④ 복합 — [보기] · 부정 질문 3단계 소거법<small>동그라미 → O/X → 극단어</small></div><div class="q" id="q8"><span class="qn">8.</span><span class="rung ch">복합 · 3단계 소거법</span>그림과 같은 변화가 가져온 결과로 옳은 것만을 [보기]에서 있는 대로 고른 것은?<span class="src">1단원 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 340.0 80.0" style="max-width:340px" xmlns="http://www.w3.org/2000/svg"><rect x="17.3" y="22.2" width="89.5" height="35.5" rx="5" stroke="#5a6672" stroke-width="1.2" fill="#eef4ff" fill-opacity="1"/><text class="tl" x="62.0" y="33.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">교통 · 통신의</text><text class="tl" x="62.0" y="46.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">발달</text><rect x="134.1" y="22.2" width="75.8" height="35.5" rx="5" stroke="#5a6672" stroke-width="1.2" fill="#eef4ff" fill-opacity="1"/><text class="tl" x="172.0" y="33.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">공간적 상호</text><text class="tl" x="172.0" y="46.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">작용 증가</text><rect x="261.5" y="29.1" width="47.0" height="21.8" rx="5" stroke="#5a6672" stroke-width="1.2" fill="#fff4d6" fill-opacity="1"/><text class="tl" x="285.0" y="40.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">세계화</text><line class="" x1="109.7" y1="40.0" x2="125.5" y2="40.0" stroke="#3b4652" stroke-width="1.6" stroke-linecap="round"/><polygon class="" points="124.7,42.9 131.1,40.0 124.7,37.1" stroke="#3b4652" stroke-width="1" fill="#3b4652" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="212.9" y1="40.0" x2="252.9" y2="40.0" stroke="#3b4652" stroke-width="1.6" stroke-linecap="round"/><polygon class="" points="252.1,42.9 258.5,40.0 252.1,37.1" stroke="#3b4652" stroke-width="1" fill="#3b4652" fill-opacity="1" stroke-linejoin="round"/></svg></div><div class="bogi"><span class="bl">보기</span>ㄱ. 나라와 나라 사이의 상호 의존성이 커졌다.<br>ㄴ. 여러 나라에 공장과 지사를 둔 기업의 활동이 늘어났다.<br>ㄷ. 다른 나라의 경제 위기가 우리나라에 전혀 영향을 주지 않게 되었다.<br>ㄹ. 세계 여러 지역의 문화가 섞이거나 비슷해지기도 한다.</div><div class="cho c3"><span>① ㄱ, ㄴ</span><span>② ㄱ, ㄷ</span><span>③ ㄴ, ㄹ</span><span>④ ㄱ, ㄴ, ㄹ</span><span>⑤ ㄴ, ㄷ, ㄹ</span></div></div></div>
+<div class="ans-wrap" id="answers"><div class="ans">
+<div class="ahead"><h1>Day 1 · 1단원 세계화 시대, 지리의 힘 · 정답 및 해설</h1><p>쉬운 확보 3 · 쌍둥이 2쌍 · 복합 1 (30분)</p></div>
+<div class="how">각 문제는 ① 문제 이해 → ② 단계별 풀이(‘다음 단계 ▶’를 눌러 한 단계씩, 그림도 함께 움직임) → ③ 틀렸다면 여기! → ④ 핵심 개념 순서입니다. 먼저 스스로 풀고, 막히면 한 단계만 열어 본 뒤 다시 풀어 보세요.</div>
+<h2 class="ah">한눈에 보는 정답표</h2><table class="akey"><tr><th>번호</th><th>정답</th><th>번호</th><th>정답</th><th>번호</th><th>정답</th><th>번호</th><th>정답</th></tr><tr><td><a href="#a1">1</a></td><td>③ 북위 30°, 동경 120°</td><td><a href="#a2">2</a></td><td>② 관계적 위치</td><td><a href="#a3">3</a></td><td>④ 겨울</td><td><a href="#a4">4</a></td><td>① 1월 1일 오전 0시</td></tr><tr><td><a href="#a5">5</a></td><td>② 3월 9일 오후 8시</td><td><a href="#a6">6</a></td><td>⑤ 세계 지역화</td><td><a href="#a7">7</a></td><td>③ 세계 지역화</td><td><a href="#a8">8</a></td><td>④ ㄱ, ㄴ, ㄹ</td></tr></table>
+<h2 class="ah">② 쉬운 확보 — 개념 하나로 바로 맞히는 문제</h2><div class="ex" id="a1"><div class="exh">
+<div class="eh"><span class="no">1번</span><span class="tag">위도 · 경도 읽기</span><span class="tag">1단원 · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ③ 북위 30°, 동경 120°</span></div>
+<div class="qtext">다음 지도에 표시한 A 지점의 위치를 위도와 경도로 바르게 나타낸 것은?<div class="cho"><span>① 남위 30°, 동경 120°</span><span>② 북위 30°, 서경 120°</span><span>③ 북위 30°, 동경 120°</span><span>④ 북위 120°, 동경 30°</span><span>⑤ 남위 30°, 서경 120°</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 적도(0°) · 위선(가로선) · 경선(세로선)이 그려진 지도, A 지점</li><li>묻는 것: A의 <span class="box">위도</span>와 <span class="box">경도</span> — 숫자와 방향(N · S · E · W)까지</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">위도 읽기 — 가로선</span>A는 빨간 적도(0°)보다 <b>위쪽(북쪽)</b>, 30°N 선 위 → <b>북위 30°</b></li><li><span class="sh">경도 읽기 — 세로선</span>아래 숫자는 오른쪽으로 갈수록 커지고 E(동쪽)가 붙어 있다 → A는 120°E 선 위 → <b>동경 120°</b></li><li><span class="sh">위도 먼저, 경도 나중</span>북위 30°, 동경 120° → ③. (①은 남북, ②는 동서를 바꾼 것)</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">④처럼 숫자를 바꿔 쓰면 안 됩니다. 위도는 0°~90°까지만 있어서 '북위 120°'는 있을 수 없어요. 손가락으로 <b>가로선 = 위도(남 · 북)</b>, <b>세로선 = 경도(동 · 서)</b>를 따라가며 말해 보세요. 적도보다 위면 N(북위), 본초 자오선(0°)보다 오른쪽이면 E(동경)입니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>위치를 나타내는 두 방법</b><span class="kf"><b>수리적 위치</b>: 위도 · 경도(숫자)로 나타낸 위치 → 변하지 않는다</span><span class="kf"><b>관계적 위치</b>: 주변 나라 · 대륙 · 바다와의 관계로 나타낸 위치 → 시대 · 상황에 따라 의미가 바뀐다</span><span class="km">외우는 법 · '숫자면 수리적, 이웃이면 관계적'</span></div><div><b>경도가 정하는 것 — 시간(시차)</b><span class="kf"><b>본초 자오선</b>(경도 0°, 영국 런던 그리니치) 기준으로 동경 · 서경 각각 180°</span><span class="kf">지구는 24시간에 360° 돈다 → <b>경도 15°마다 1시간</b> 차이</span><span class="kf"><b>동쪽일수록 시간이 빠르다</b> · 우리나라 표준시는 동경 135° 기준</span><span class="km">외우는 법 · '경도 = 세로선 = 시간', '15도에 1시간'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 210.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="46.0" y="10.0" width="270.0" height="174.0" rx="0" stroke="#7a8794" stroke-width="1" fill="#dcebfa" fill-opacity="0.55"/><line class="" x1="46.0" y1="184.0" x2="316.0" y2="184.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="42.0" y="184.0" font-size="9" text-anchor="end" dominant-baseline="middle" fill="#333" style="">60°S</text><line class="" x1="46.0" y1="140.5" x2="316.0" y2="140.5" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="42.0" y="140.5" font-size="9" text-anchor="end" dominant-baseline="middle" fill="#333" style="">30°S</text><line class="" x1="46.0" y1="97.0" x2="316.0" y2="97.0" stroke="#e5383b" stroke-width="1.6" stroke-linecap="round"/><text class="tl" x="42.0" y="97.0" font-size="9" text-anchor="end" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">0°(적도)</text><line class="" x1="46.0" y1="53.5" x2="316.0" y2="53.5" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="42.0" y="53.5" font-size="9" text-anchor="end" dominant-baseline="middle" fill="#333" style="">30°N</text><line class="" x1="46.0" y1="10.0" x2="316.0" y2="10.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="42.0" y="10.0" font-size="9" text-anchor="end" dominant-baseline="middle" fill="#333" style="">60°N</text><line class="" x1="46.0" y1="10.0" x2="46.0" y2="184.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="46.0" y="194.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">60°E</text><line class="" x1="113.5" y1="10.0" x2="113.5" y2="184.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="113.5" y="194.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">90°E</text><line class="" x1="181.0" y1="10.0" x2="181.0" y2="184.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="181.0" y="194.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">120°E</text><line class="" x1="248.5" y1="10.0" x2="248.5" y2="184.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="248.5" y="194.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">150°E</text><line class="" x1="316.0" y1="10.0" x2="316.0" y2="184.0" stroke="#8a96a3" stroke-width="0.8" stroke-dasharray="3 3" stroke-linecap="round"/><text class="tl" x="316.0" y="194.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">180°</text><circle cx="181.0" cy="53.5" r="3.4" fill="#111"/><text class="tl bgw" x="188.0" y="46.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">A</text><g class="ov" data-s="2" data-a="draw"><line class="" x1="181.0" y1="53.5" x2="46.0" y2="53.5" stroke="#e5383b" stroke-width="1.2" stroke-dasharray="4 2" stroke-linecap="round"/><line class="" x1="181.0" y1="53.5" x2="181.0" y2="184.0" stroke="#e5383b" stroke-width="1.2" stroke-dasharray="4 2" stroke-linecap="round"/><rect x="189.0" y="58.0" width="118.2" height="18.5" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="194.0" y="66.5" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">북위 30°, 동경 120°</text></g></svg></div></div></div><div class="ex" id="a2"><div class="exh">
+<div class="eh"><span class="no">2번</span><span class="tag">관계적 위치</span><span class="tag">1단원 · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ② 관계적 위치</span></div>
+<div class="qtext">다음 글에서 우리나라의 위치를 나타낸 방법으로 옳은 것은?<div class="jaryo">우리나라는 유라시아 대륙의 동쪽 끝에 있으며, 삼면이 바다로 둘러싸인 반도이다. 중국, 일본, 러시아와 이웃하고 있어 대륙과 해양으로 모두 나아가기 유리하다.</div><div class="cho"><span>① 수리적 위치</span><span>② 관계적 위치</span><span>③ 시차</span><span>④ 본초 자오선</span><span>⑤ 지리적 표시제</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 숫자(위도 · 경도)가 하나도 없고, '대륙의 동쪽 끝', '이웃 나라', '바다로 둘러싸인'만 있는 글</li><li>묻는 것: 이렇게 위치를 나타내는 <span class="box">방법의 이름</span></li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">숫자가 있나?</span>위도 · 경도 숫자가 없다 → 수리적 위치(①)가 아니다</li><li><span class="sh">무엇을 기준으로 말했나?</span>대륙 · 바다 · 이웃 나라와의 <b>관계</b>로 위치를 설명했다</li><li><span class="sh">이름 붙이기</span>주변 나라 · 대륙 · 바다와의 관계로 나타낸 위치 = <b>관계적 위치</b> (②)</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①을 골랐다면 '위치 = 위도 · 경도'로만 기억한 것입니다. <b>숫자면 수리적, 이웃이면 관계적</b>. 관계적 위치는 이웃 나라의 힘이나 교류가 바뀌면 그 의미(유리한지 불리한지)도 바뀐다는 점까지 함께 외우세요. ③ 시차와 ④ 본초 자오선은 경도와 시간에 관한 말입니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>위치를 나타내는 두 방법</b><span class="kf"><b>수리적 위치</b>: 위도 · 경도(숫자)로 나타낸 위치 → 변하지 않는다</span><span class="kf"><b>관계적 위치</b>: 주변 나라 · 대륙 · 바다와의 관계로 나타낸 위치 → 시대 · 상황에 따라 의미가 바뀐다</span><span class="km">외우는 법 · '숫자면 수리적, 이웃이면 관계적'</span></div></div>
+</div></div></div><div class="ex" id="a3"><div class="exh">
+<div class="eh"><span class="no">3번</span><span class="tag">북반구 · 남반구 계절</span><span class="tag">1단원 · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ④ 겨울</span></div>
+<div class="qtext">그림은 7월의 지구를 나타낸 것이다. 이때 남반구에 있는 오스트레일리아 시드니의 계절로 옳은 것은?<div class="cho"><span>① 봄</span><span>② 여름</span><span>③ 가을</span><span>④ 겨울</span><span>⑤ 우기</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 7월, 시드니는 <b>남반구</b>(적도 아래)</li><li>묻는 것: 7월 남반구의 <span class="box">계절</span></li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">7월의 우리나라(북반구)</span>7월은 북반구가 햇빛을 많이 받는 <b>여름</b></li><li><span class="sh">적도 반대쪽</span>북반구와 남반구는 계절이 <b>반대</b> → 7월 남반구는 <b>겨울</b> (④)</li><li><span class="sh">한 번 더 확인</span>그래서 시드니의 크리스마스(12월)는 한여름이다</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②를 골랐다면 함정 ⑤ '북반구 ↔ 남반구'에 걸린 것입니다. 계절은 <b>위도</b>(적도의 북쪽인지 남쪽인지)가 정해요. 남반구 나라(오스트레일리아 · 뉴질랜드 · 아르헨티나 · 남아프리카 공화국)는 우리와 계절이 반대라는 것을 6단원에서도 다시 씁니다. ⑤ 우기는 계절 이름이 아니라 비가 많이 오는 시기입니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>위도가 정하는 것 — 기온과 계절</b><span class="kf">적도(0°)에서 멀어질수록(고위도) 햇빛을 비스듬히 받아 대체로 <b>기온이 낮아진다</b></span><span class="kf">적도를 기준으로 <b>북반구와 남반구는 계절이 반대</b> (7월: 북반구 여름 · 남반구 겨울)</span><span class="km">외우는 법 · '위도 = 위아래 = 기온 · 계절'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 170.0 150.0" style="max-width:170px" xmlns="http://www.w3.org/2000/svg"><circle cx="80.0" cy="72.0" r="48.0" stroke="#111" stroke-width="1.4" fill="#f4f7fb" fill-opacity="1"/><line class="" x1="32.0" y1="72.0" x2="128.0" y2="72.0" stroke="#e5383b" stroke-width="1.4" stroke-linecap="round"/><text class="tl" x="130.0" y="71.0" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="">적도</text><text class="tl" x="80.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">7월</text><text class="tl" x="80.0" y="50.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">북반구</text><text class="tl" x="80.0" y="96.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">남반구</text><g class="ov" data-s="2" data-a="fade"><path class="" d="M32,72 A48,48 0 0 1 128,72 Z" stroke="none" stroke-width="0" fill="#f6b4a8" fill-opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/><path class="" d="M32,72 A48,48 0 0 0 128,72 Z" stroke="none" stroke-width="0" fill="#a9c9ee" fill-opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/><text class="tl bgw" x="80.0" y="63.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">여름</text><text class="tl bgw" x="80.0" y="83.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">겨울</text><rect x="12.8" y="130.9" width="134.4" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="17.8" y="139.0" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">북반구 여름 ↔ 남반구 겨울</text></g></svg></div></div></div><h2 class="ah">③ 쌍둥이 ① — 기출 원형 → 쌍둥이</h2><div class="ex" id="a4"><div class="exh">
+<div class="eh"><span class="no">4번</span><span class="tag">시차 계산 (같은 쪽)</span><span class="tag">1단원 · 기출유형</span><span class="tag">기출 원형</span><span class="ok">정답 ① 1월 1일 오전 0시</span></div>
+<div class="qtext">서울(동경 135° 표준시)이 1월 1일 오전 9시일 때, 영국 런던(경도 0° 표준시)의 시각으로 옳은 것은?<div class="cho"><span>① 1월 1일 오전 0시</span><span>② 1월 1일 오후 6시</span><span>③ 12월 31일 오후 6시</span><span>④ 1월 1일 오전 6시</span><span>⑤ 1월 2일 오전 0시</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 서울 = 동경 135°, 런던 = 0°, 서울 1월 1일 오전 9시</li><li>묻는 것: 같은 순간 <span class="box">런던의 날짜와 시각</span></li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">경도 차</span>서울 135°와 런던 0° → 차이 <b>135°</b></li><li><span class="sh">시차</span>135° ÷ 15° = <b>9시간</b></li><li><span class="sh">동쪽 · 서쪽</span>런던은 서울보다 <b>서쪽</b> → 시간이 늦다 → 오전 9시 − 9시간 = <b>1월 1일 오전 0시(자정)</b> (①)</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②를 골랐다면 방향을 거꾸로(9 + 9 = 18시) 계산한 것입니다. 해는 동쪽에서 먼저 뜨므로 <b>동쪽이 빠르고, 서쪽이 늦습니다</b>. 수직선에서 런던이 서울의 왼쪽(서쪽)에 있는 것을 확인하고 '서쪽이면 빼기'를 소리 내어 말해 보세요. 9시간을 뺄 때 0시보다 작아지면 전날이 된다는 것도 쌍둥이 문제에서 확인합니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>경도가 정하는 것 — 시간(시차)</b><span class="kf"><b>본초 자오선</b>(경도 0°, 영국 런던 그리니치) 기준으로 동경 · 서경 각각 180°</span><span class="kf">지구는 24시간에 360° 돈다 → <b>경도 15°마다 1시간</b> 차이</span><span class="kf"><b>동쪽일수록 시간이 빠르다</b> · 우리나라 표준시는 동경 135° 기준</span><span class="km">외우는 법 · '경도 = 세로선 = 시간', '15도에 1시간'</span></div><div><b>시차 계산 3단계</b><span class="kf">① 경도 차: 둘 다 동경(또는 둘 다 서경)이면 <b>빼기</b>, 동경과 서경이면 <b>더하기</b></span><span class="kf">② 경도 차 ÷ 15 = 시차(시간)</span><span class="kf">③ 구하는 곳이 <b>동쪽이면 더하고, 서쪽이면 뺀다</b> → 날짜가 바뀌는지 확인</span><span class="km">외우는 법 · '같은 쪽 빼고 다른 쪽 더하고 · 동쪽 더하고 서쪽 빼고'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 360.0 150.0" style="max-width:360px" xmlns="http://www.w3.org/2000/svg"><line class="" x1="22.0" y1="78.0" x2="338.0" y2="78.0" stroke="#111" stroke-width="1.6" stroke-linecap="round"/><line class="" x1="22.0" y1="74.0" x2="22.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="22.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">180°</text><line class="" x1="61.5" y1="74.0" x2="61.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="61.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">135°W</text><line class="" x1="101.0" y1="74.0" x2="101.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="101.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">90°W</text><line class="" x1="140.5" y1="74.0" x2="140.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="140.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">45°W</text><line class="" x1="180.0" y1="74.0" x2="180.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="180.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">0°</text><line class="" x1="219.5" y1="74.0" x2="219.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="219.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">45°E</text><line class="" x1="259.0" y1="74.0" x2="259.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="259.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">90°E</text><line class="" x1="298.5" y1="74.0" x2="298.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="298.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">135°E</text><line class="" x1="338.0" y1="74.0" x2="338.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="338.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">180°</text><line class="" x1="180.0" y1="44.0" x2="180.0" y2="82.0" stroke="#1f6feb" stroke-width="1.4" stroke-dasharray="4 2" stroke-linecap="round"/><text class="tl" x="180.0" y="104.0" font-size="8.5" text-anchor="middle" dominant-baseline="middle" fill="#1f6feb" style="">본초 자오선</text><line class="" x1="338.0" y1="44.0" x2="338.0" y2="82.0" stroke="#7b3fe4" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/><line class="" x1="22.0" y1="44.0" x2="22.0" y2="82.0" stroke="#7b3fe4" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/><circle cx="180.0" cy="78.0" r="3.6" fill="#e5383b"/><line class="" x1="180.0" y1="78.0" x2="180.0" y2="66.0" stroke="#999" stroke-width="0.8" stroke-linecap="round"/><text class="tl bgw" x="180.0" y="60.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">런던</text><circle cx="298.5" cy="78.0" r="3.6" fill="#e5383b"/><line class="" x1="298.5" y1="78.0" x2="298.5" y2="49.0" stroke="#999" stroke-width="0.8" stroke-linecap="round"/><text class="tl bgw" x="298.5" y="43.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">서울</text><line class="" x1="168.0" y1="140.0" x2="32.0" y2="140.0" stroke="#666" stroke-width="1.2" stroke-linecap="round"/><polygon class="" points="32.6,138.0 28.0,140.0 32.6,142.0" stroke="#666" stroke-width="1" fill="#666" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="192.0" y1="140.0" x2="328.0" y2="140.0" stroke="#666" stroke-width="1.2" stroke-linecap="round"/><polygon class="" points="327.4,142.0 332.0,140.0 327.4,138.0" stroke="#666" stroke-width="1" fill="#666" fill-opacity="1" stroke-linejoin="round"/><text class="tl" x="62.0" y="130.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">서쪽: 시간이 늦다</text><text class="tl" x="298.0" y="130.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">동쪽: 시간이 빠르다</text><g class="ov" data-s="2" data-a="draw"><path class="" d="M180.0,74.0 L180.0,18.0 L298.5,18.0 L298.5,74.0" stroke="#e5383b" stroke-width="1.3" fill="none" fill-opacity="1" stroke-dasharray="4 2" stroke-linejoin="round" stroke-linecap="round"/><rect x="180.8" y="8.5" width="116.8" height="18.5" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="185.8" y="17.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">135° ÷ 15° = 9시간</text></g></svg></div></div></div><div class="ex" id="a5"><div class="exh">
+<div class="eh"><span class="no">5번</span><span class="tag">시차 계산 (동경 ↔ 서경)</span><span class="tag">1단원 · 기출유형</span><span class="tag">쌍둥이 · 같은 개념 다른 자료</span><span class="ok">정답 ② 3월 9일 오후 8시</span></div>
+<div class="qtext">서울(동경 135° 표준시)이 3월 10일 오전 10시일 때, 미국 뉴욕(서경 75° 표준시)의 시각으로 옳은 것은? (단, 서머타임은 생각하지 않는다.)<div class="cho"><span>① 3월 10일 오전 6시</span><span>② 3월 9일 오후 8시</span><span>③ 3월 10일 오후 8시</span><span>④ 3월 11일 오전 0시</span><span>⑤ 3월 9일 오전 10시</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 서울 = <b>동경</b> 135°, 뉴욕 = <b>서경</b> 75° (본초 자오선의 서로 반대편)</li><li>묻는 것: 같은 순간 <span class="box">뉴욕의 날짜와 시각</span></li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">경도 차 — 다른 쪽이면 더하기</span>동경과 서경은 0°를 사이에 두고 반대편 → 75° + 135° = <b>210°</b></li><li><span class="sh">시차</span>210° ÷ 15° = <b>14시간</b></li><li><span class="sh">서쪽이면 빼기 → 날짜 확인</span>뉴욕은 서쪽 → 오전 10시 − 14시간 = −4시 → 전날 밤 <b>3월 9일 오후 8시</b> (②)</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①을 골랐다면 135° − 75° = 60°로 <b>빼서</b> 4시간이 나온 것입니다. 동경과 서경이 섞이면 본초 자오선(0°)을 지나야 하므로 <b>더합니다</b>. ③은 날짜를 바꾸지 않은 실수, ④는 서쪽인데 더한 실수예요. '같은 쪽 빼고 다른 쪽 더하고 · 동쪽 더하고 서쪽 빼고'를 외운 뒤, 0시보다 작아지면 하루 전으로 넘기세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>시차 계산 3단계</b><span class="kf">① 경도 차: 둘 다 동경(또는 둘 다 서경)이면 <b>빼기</b>, 동경과 서경이면 <b>더하기</b></span><span class="kf">② 경도 차 ÷ 15 = 시차(시간)</span><span class="kf">③ 구하는 곳이 <b>동쪽이면 더하고, 서쪽이면 뺀다</b> → 날짜가 바뀌는지 확인</span><span class="km">외우는 법 · '같은 쪽 빼고 다른 쪽 더하고 · 동쪽 더하고 서쪽 빼고'</span></div><div><b>경도가 정하는 것 — 시간(시차)</b><span class="kf"><b>본초 자오선</b>(경도 0°, 영국 런던 그리니치) 기준으로 동경 · 서경 각각 180°</span><span class="kf">지구는 24시간에 360° 돈다 → <b>경도 15°마다 1시간</b> 차이</span><span class="kf"><b>동쪽일수록 시간이 빠르다</b> · 우리나라 표준시는 동경 135° 기준</span><span class="km">외우는 법 · '경도 = 세로선 = 시간', '15도에 1시간'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 360.0 150.0" style="max-width:360px" xmlns="http://www.w3.org/2000/svg"><line class="" x1="22.0" y1="78.0" x2="338.0" y2="78.0" stroke="#111" stroke-width="1.6" stroke-linecap="round"/><line class="" x1="22.0" y1="74.0" x2="22.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="22.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">180°</text><line class="" x1="61.5" y1="74.0" x2="61.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="61.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">135°W</text><line class="" x1="101.0" y1="74.0" x2="101.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="101.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">90°W</text><line class="" x1="140.5" y1="74.0" x2="140.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="140.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">45°W</text><line class="" x1="180.0" y1="74.0" x2="180.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="180.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">0°</text><line class="" x1="219.5" y1="74.0" x2="219.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="219.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">45°E</text><line class="" x1="259.0" y1="74.0" x2="259.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="259.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">90°E</text><line class="" x1="298.5" y1="74.0" x2="298.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="298.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">135°E</text><line class="" x1="338.0" y1="74.0" x2="338.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="338.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">180°</text><line class="" x1="180.0" y1="44.0" x2="180.0" y2="82.0" stroke="#1f6feb" stroke-width="1.4" stroke-dasharray="4 2" stroke-linecap="round"/><text class="tl" x="180.0" y="104.0" font-size="8.5" text-anchor="middle" dominant-baseline="middle" fill="#1f6feb" style="">본초 자오선</text><line class="" x1="338.0" y1="44.0" x2="338.0" y2="82.0" stroke="#7b3fe4" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/><line class="" x1="22.0" y1="44.0" x2="22.0" y2="82.0" stroke="#7b3fe4" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/><circle cx="114.2" cy="78.0" r="3.6" fill="#e5383b"/><line class="" x1="114.2" y1="78.0" x2="114.2" y2="66.0" stroke="#999" stroke-width="0.8" stroke-linecap="round"/><text class="tl bgw" x="114.2" y="60.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">뉴욕</text><circle cx="180.0" cy="78.0" r="3.6" fill="#e5383b"/><line class="" x1="180.0" y1="78.0" x2="180.0" y2="49.0" stroke="#999" stroke-width="0.8" stroke-linecap="round"/><text class="tl bgw" x="180.0" y="43.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">런던</text><circle cx="298.5" cy="78.0" r="3.6" fill="#e5383b"/><line class="" x1="298.5" y1="78.0" x2="298.5" y2="66.0" stroke="#999" stroke-width="0.8" stroke-linecap="round"/><text class="tl bgw" x="298.5" y="60.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">서울</text><line class="" x1="168.0" y1="140.0" x2="32.0" y2="140.0" stroke="#666" stroke-width="1.2" stroke-linecap="round"/><polygon class="" points="32.6,138.0 28.0,140.0 32.6,142.0" stroke="#666" stroke-width="1" fill="#666" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="192.0" y1="140.0" x2="328.0" y2="140.0" stroke="#666" stroke-width="1.2" stroke-linecap="round"/><polygon class="" points="327.4,142.0 332.0,140.0 327.4,138.0" stroke="#666" stroke-width="1" fill="#666" fill-opacity="1" stroke-linejoin="round"/><text class="tl" x="62.0" y="130.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">서쪽: 시간이 늦다</text><text class="tl" x="298.0" y="130.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">동쪽: 시간이 빠르다</text><g class="ov" data-s="1" data-a="draw"><path class="" d="M114.2,74.0 L114.2,18.0 L298.5,18.0 L298.5,74.0" stroke="#e5383b" stroke-width="1.3" fill="none" fill-opacity="1" stroke-dasharray="4 2" stroke-linejoin="round" stroke-linecap="round"/><rect x="148.6" y="8.5" width="115.4" height="18.5" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="153.6" y="17.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">75° + 135° = 210°</text></g><g class="ov" data-s="2" data-a="draw"><path class="" d="M114.2,74.0 L114.2,40.0 L298.5,40.0 L298.5,74.0" stroke="#e5383b" stroke-width="1.3" fill="none" fill-opacity="1" stroke-dasharray="4 2" stroke-linejoin="round" stroke-linecap="round"/><rect x="144.8" y="30.5" width="123.0" height="18.5" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="149.8" y="39.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">210° ÷ 15° = 14시간</text></g></svg></div></div></div><h2 class="ah">③ 쌍둥이 ② — 기출 원형 → 쌍둥이</h2><div class="ex" id="a6"><div class="exh">
+<div class="eh"><span class="no">6번</span><span class="tag">세계 지역화 사례</span><span class="tag">1단원 · 기출유형</span><span class="tag">기출 원형</span><span class="ok">정답 ⑤ 세계 지역화</span></div>
+<div class="qtext">다음 사례에 공통으로 나타나는 현상으로 가장 적절한 것은?<div class="cho"><span>① 관계적 위치</span><span>② 수리적 위치</span><span>③ 지역 간 고립</span><span>④ 시차</span><span>⑤ 세계 지역화</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: <b>세계적인</b> 회사 하나가 나라마다 <b>다른 메뉴</b>를 판다</li><li>묻는 것: 두 가지가 함께 나타나는 <span class="box">현상의 이름</span></li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">무엇이 같은가?</span>같은 세계적인 회사 → 세계 곳곳에 진출한 <b>세계화</b></li><li><span class="sh">무엇이 다른가?</span>인도는 종교, 우리나라 · 일본은 입맛 → 그 <b>지역 문화에 맞췄다(지역화)</b></li><li><span class="sh">둘이 함께</span>세계화 + 지역화 = <b>세계 지역화</b>(글로컬라이제이션) (⑤)</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">③을 골랐다면 거꾸로 읽은 것입니다. 회사가 여러 나라에 진출했으니 교류는 오히려 늘었어요. '세계 회사 + 우리 입맛 = 세계 지역화'로 외우세요. ①②는 위치를 나타내는 방법, ④는 경도에 따른 시간 차이라서 이 사례와 관계가 없습니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>세계화 · 지역화 · 세계 지역화</b><span class="kf"><b>세계화</b>: 세계가 하나의 생활권처럼 가까워지는 현상 (국가 간 의존성 증가, 문화가 섞이거나 비슷해짐)</span><span class="kf"><b>지역화</b>: 지역의 고유한 특성을 살려 경쟁력을 높이는 것 (지역 브랜드 · 지리적 표시제 · 지역 축제)</span><span class="kf"><b>세계 지역화</b>: 세계화와 지역화가 함께 나타남 (세계적 기업이 지역 입맛 · 문화에 맞춘 상품을 판매)</span><span class="km">외우는 법 · '세계 회사 + 우리 입맛 = 세계 지역화'</span></div></div>
+</div><div class="fx"><table class="dtab"><tr><th>지역</th><th>세계적인 패스트푸드 회사가 파는 메뉴</th></tr><tr><td>인도</td><td>쇠고기 대신 닭고기 · 채소로 만든 버거<span class="ov dtm" data-s="1">소를 신성시하는 힌두교 문화</span></td></tr><tr><td>우리나라</td><td>불고기 소스를 넣은 버거<span class="ov dtm" data-s="1">우리 입맛</span></td></tr><tr><td>일본</td><td>새우를 넣은 버거<span class="ov dtm" data-s="2">지역에 맞춘 상품 → 세계 지역화</span></td></tr></table></div></div></div><div class="ex" id="a7"><div class="exh">
+<div class="eh"><span class="no">7번</span><span class="tag">세계 지역화 (빈칸)</span><span class="tag">1단원 · 기출유형</span><span class="tag">쌍둥이 · 같은 개념 다른 자료</span><span class="ok">정답 ③ 세계 지역화</span></div>
+<div class="qtext">다음 글의 (가)에 들어갈 용어로 옳은 것은?<div class="jaryo">세계 여러 나라에 매장을 둔 한 커피 전문점은 우리나라에서 쑥 · 흑임자를 넣은 음료를, 이슬람교 신자가 많은 나라에서는 돼지고기를 뺀 음식을 판다. 이처럼 세계적인 상품이 각 지역의 문화와 입맛에 맞게 바뀌어 팔리는 현상을 (가)(이)라고 한다.</div><div class="cho"><span>① 세계화의 중단</span><span>② 공간적 상호 작용의 감소</span><span>③ 세계 지역화</span><span>④ 수리적 위치</span><span>⑤ 관계적 위치</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: '세계 여러 나라에 매장' + '각 지역의 문화와 입맛에 맞게'</li><li>묻는 것: (가)에 들어갈 <span class="box">용어</span></li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">세계화의 단서</span>세계 여러 나라에 매장 → 세계 시장에 진출(세계화)</li><li><span class="sh">지역화의 단서</span>우리나라 재료, 이슬람 문화(돼지고기 금지) → 지역에 맞춤(지역화)</li><li><span class="sh">이름</span>세계적인 상품이 지역에 맞게 바뀜 = <b>세계 지역화</b> (③)</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">원형(앞 문제)과 같은 개념을 글로 바꾼 쌍둥이입니다. 틀렸다면 '세계 + 지역'이 동시에 보이면 세계 지역화라고 표시해 두세요. ①②는 반대 방향 설명, ④⑤는 위치를 나타내는 말입니다. 이슬람교의 돼지고기 금지는 2단원에서 다시 나옵니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>세계화 · 지역화 · 세계 지역화</b><span class="kf"><b>세계화</b>: 세계가 하나의 생활권처럼 가까워지는 현상 (국가 간 의존성 증가, 문화가 섞이거나 비슷해짐)</span><span class="kf"><b>지역화</b>: 지역의 고유한 특성을 살려 경쟁력을 높이는 것 (지역 브랜드 · 지리적 표시제 · 지역 축제)</span><span class="kf"><b>세계 지역화</b>: 세계화와 지역화가 함께 나타남 (세계적 기업이 지역 입맛 · 문화에 맞춘 상품을 판매)</span><span class="km">외우는 법 · '세계 회사 + 우리 입맛 = 세계 지역화'</span></div></div>
+</div></div></div><h2 class="ah">④ 복합 — [보기] · 부정 질문 3단계 소거법</h2><div class="ex" id="a8"><div class="exh">
+<div class="eh"><span class="no">8번</span><span class="tag">세계화의 영향 (보기)</span><span class="tag">1단원 · 기출유형</span><span class="tag">복합 · 3단계 소거법</span><span class="ok">정답 ④ ㄱ, ㄴ, ㄹ</span></div>
+<div class="qtext">그림과 같은 변화가 가져온 결과로 옳은 것만을 [보기]에서 있는 대로 고른 것은?<div class="bogi"><span class="bl">보기</span>ㄱ. 나라와 나라 사이의 상호 의존성이 커졌다.<br>ㄴ. 여러 나라에 공장과 지사를 둔 기업의 활동이 늘어났다.<br>ㄷ. 다른 나라의 경제 위기가 우리나라에 전혀 영향을 주지 않게 되었다.<br>ㄹ. 세계 여러 지역의 문화가 섞이거나 비슷해지기도 한다.</div><div class="cho"><span>① ㄱ, ㄴ</span><span>② ㄱ, ㄷ</span><span>③ ㄴ, ㄹ</span><span>④ ㄱ, ㄴ, ㄹ</span><span>⑤ ㄴ, ㄷ, ㄹ</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 교통 · 통신 발달 → 공간적 상호 작용 증가 → 세계화</li><li>묻는 것: 결과로 <span class="box">옳은 것만 있는 대로</span> — ㄱ ~ ㄹ을 하나씩 O/X</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">ㄱ · ㄴ 판정</span>교류가 늘면 서로 기대는 정도(상호 의존성)가 커진다 → ㄱ <b>O</b> · 여러 나라에서 활동하는 기업이 늘었다 → ㄴ <b>O</b></li><li><span class="sh">ㄷ 판정 — 극단어</span>'전혀'가 보이면 의심! 의존성이 커졌으니 다른 나라 위기가 더 <b>빨리 퍼진다</b> → ㄷ <b>X</b></li><li><span class="sh">ㄹ 판정 → 고르기</span>문화가 섞이거나 비슷해진다 → ㄹ <b>O</b> → ㄱ, ㄴ, ㄹ (④)</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">⑤를 골랐다면 ㄷ의 '전혀'를 놓친 것입니다(함정 ③ 극단어). 복합 문제는 선택지를 먼저 보지 말고 ㄱ ~ ㄹ 옆에 O/X를 다 적은 다음에 고르세요. 세계화의 영향은 좋은 점(교류 · 선택 확대)과 걱정되는 점(위기 확산 · 문화 획일화)이 함께 나온다는 것까지 기억하세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>공간적 상호 작용</b><span class="kf">지역과 지역 사이에 <b>사람 · 물자 · 정보가 이동하고 교류</b>하는 것</span><span class="kf">교통 · 통신 발달 → 이동 시간과 비용 감소 → 교류 확대 → 지역 간 <b>상호 의존성 증가</b></span><span class="km">외우는 법 · '사람 · 물건 · 정보가 오간다'</span></div><div><b>세계화 · 지역화 · 세계 지역화</b><span class="kf"><b>세계화</b>: 세계가 하나의 생활권처럼 가까워지는 현상 (국가 간 의존성 증가, 문화가 섞이거나 비슷해짐)</span><span class="kf"><b>지역화</b>: 지역의 고유한 특성을 살려 경쟁력을 높이는 것 (지역 브랜드 · 지리적 표시제 · 지역 축제)</span><span class="kf"><b>세계 지역화</b>: 세계화와 지역화가 함께 나타남 (세계적 기업이 지역 입맛 · 문화에 맞춘 상품을 판매)</span><span class="km">외우는 법 · '세계 회사 + 우리 입맛 = 세계 지역화'</span></div><div><b>복합 문제 3단계 소거법</b><span class="kf">① 질문의 <b>부정어</b>(옳지 않은 · 아닌 · 모두 고른)에 동그라미</span><span class="kf">② [보기] ㄱ · ㄴ · ㄷ · ㄹ 옆에 하나씩 <b>O / X</b></span><span class="kf">③ <b>극단어</b>(모두 · 항상 · 전혀 · 반드시 · 오직)가 있는 문장은 의심하고 지우기</span><span class="km">외우는 법 · '동그라미 → OX → 극단어'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 340.0 80.0" style="max-width:340px" xmlns="http://www.w3.org/2000/svg"><rect x="17.3" y="22.2" width="89.5" height="35.5" rx="5" stroke="#5a6672" stroke-width="1.2" fill="#eef4ff" fill-opacity="1"/><text class="tl" x="62.0" y="33.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">교통 · 통신의</text><text class="tl" x="62.0" y="46.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">발달</text><rect x="134.1" y="22.2" width="75.8" height="35.5" rx="5" stroke="#5a6672" stroke-width="1.2" fill="#eef4ff" fill-opacity="1"/><text class="tl" x="172.0" y="33.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">공간적 상호</text><text class="tl" x="172.0" y="46.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">작용 증가</text><rect x="261.5" y="29.1" width="47.0" height="21.8" rx="5" stroke="#5a6672" stroke-width="1.2" fill="#fff4d6" fill-opacity="1"/><text class="tl" x="285.0" y="40.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">세계화</text><line class="" x1="109.7" y1="40.0" x2="125.5" y2="40.0" stroke="#3b4652" stroke-width="1.6" stroke-linecap="round"/><polygon class="" points="124.7,42.9 131.1,40.0 124.7,37.1" stroke="#3b4652" stroke-width="1" fill="#3b4652" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="212.9" y1="40.0" x2="252.9" y2="40.0" stroke="#3b4652" stroke-width="1.6" stroke-linecap="round"/><polygon class="" points="252.1,42.9 258.5,40.0 252.1,37.1" stroke="#3b4652" stroke-width="1" fill="#3b4652" fill-opacity="1" stroke-linejoin="round"/><g class="ov" data-s="1" data-a="fade"><rect x="132.1" y="20.2" width="79.8" height="39.5" rx="6" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/></g><g class="ov" data-s="2" data-a="fade"><rect x="259.5" y="27.1" width="51.0" height="25.8" rx="6" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/></g></svg></div></div></div>
+<h2 class="ah" id="core-ans">핵심 개념 12 정답 — 매일 같은 내용</h2><table class="akey"><tr><th>번호</th><th>단원</th><th>묻는 것</th><th>정답</th></tr><tr><td>1</td><td>1단원</td><td style='text-align:left'>위도가 정하는 것 / 경도가 정하는 것</td><td style='text-align:left'><b>위도 → 기온 · 계절 / 경도 → 시간(15°마다 1시간, 동쪽이 빠르다)</b></td></tr><tr><td>2</td><td>1단원</td><td style='text-align:left'>세계 지역화란?</td><td style='text-align:left'><b>세계화 + 지역화 (세계적 기업이 지역 입맛 · 문화에 맞춘 상품)</b></td></tr><tr><td>3</td><td>2단원</td><td style='text-align:left'>여름 계절풍 / 겨울 계절풍의 방향</td><td style='text-align:left'><b>여름: 바다 → 대륙(고온 다습, 벼농사) / 겨울: 대륙 → 바다(한랭 건조)</b></td></tr><tr><td>4</td><td>2단원</td><td style='text-align:left'>힌두교 vs 이슬람교</td><td style='text-align:left'><b>힌두교: 인도, 소를 신성시 / 이슬람교: 돼지고기 · 술 금지, 메카 방향 기도, 라마단</b></td></tr><tr><td>5</td><td>3단원</td><td style='text-align:left'>서안 해양성 기후의 원인 · 특징</td><td style='text-align:left'><b>편서풍 + 북대서양 난류 → 겨울 온화 · 연중 고른 비 → 낙농업 · 혼합 농업</b></td></tr><tr><td>6</td><td>3단원</td><td style='text-align:left'>지중해성 기후의 특징 · 농업</td><td style='text-align:left'><b>여름 고온 건조 · 겨울 온난 습윤 → 올리브 · 포도 · 코르크(수목 농업)</b></td></tr><tr><td>7</td><td>4단원</td><td style='text-align:left'>아프리카 기후 배열</td><td style='text-align:left'><b>적도 중심 남북 대칭: 열대 우림 → 사바나 → 스텝 → 사막 → 지중해성</b></td></tr><tr><td>8</td><td>4단원</td><td style='text-align:left'>직선 국경선의 원인 · 결과</td><td style='text-align:left'><b>유럽 열강의 식민 지배(민족 · 문화 무시) → 민족 분쟁 · 난민</b></td></tr><tr><td>9</td><td>5단원</td><td style='text-align:left'>앵글로아메리카 vs 라틴아메리카</td><td style='text-align:left'><b>리오그란데강 기준 / 앵글로: 영어 · 개신교 / 라틴: 스페인어 · 포르투갈어(브라질) · 가톨릭</b></td></tr><tr><td>10</td><td>5단원</td><td style='text-align:left'>초국적 기업의 공간적 분업</td><td style='text-align:left'><b>본사 · 연구소 → 선진국 / 생산 공장 → 임금이 싼 개발도상국</b></td></tr><tr><td>11</td><td>6단원</td><td style='text-align:left'>오스트레일리아의 계절 · 자원</td><td style='text-align:left'><b>남반구 → 계절이 우리와 반대(12월이 여름) · 철광석 · 석탄 수출, 아시아와 무역</b></td></tr><tr><td>12</td><td>6단원</td><td style='text-align:left'>북극 vs 남극</td><td style='text-align:left'><b>북극: 바다(북극해) · 이누이트 · 북극 항로 / 남극: 대륙 · 원주민 없음 · 남극 조약(평화적 과학 연구)</b></td></tr></table>
+<h2 class="ah">오늘의 핵심 개념 카드 — 읽고, 가리고, 소리 내어 말하기</h2><div class="cards"><div class="card"><h4>위치를 나타내는 두 방법</h4><div class="kf"><b>수리적 위치</b>: 위도 · 경도(숫자)로 나타낸 위치 → 변하지 않는다</div><div class="kf"><b>관계적 위치</b>: 주변 나라 · 대륙 · 바다와의 관계로 나타낸 위치 → 시대 · 상황에 따라 의미가 바뀐다</div><div class="why">왜? 숫자는 지구 어디서나 같은 기준이라 정확하고 변하지 않지만, '누구 옆에 있나'는 이웃 나라의 힘이나 교류가 바뀌면 그 의미도 달라진다.</div><div class="memo">외우는 법 · '숫자면 수리적, 이웃이면 관계적'</div><div class="trap">함정 · 관계적 위치도 위치 자체가 움직이는 것은 아니다. '의미'가 바뀐다.</div></div><div class="card"><h4>경도가 정하는 것 — 시간(시차)</h4><div class="kf"><b>본초 자오선</b>(경도 0°, 영국 런던 그리니치) 기준으로 동경 · 서경 각각 180°</div><div class="kf">지구는 24시간에 360° 돈다 → <b>경도 15°마다 1시간</b> 차이</div><div class="kf"><b>동쪽일수록 시간이 빠르다</b> · 우리나라 표준시는 동경 135° 기준</div><div class="why">왜? 해가 동쪽에서 뜨므로 동쪽 지역이 먼저 아침을 맞는다. 360° ÷ 24시간 = 15°.</div><div class="memo">외우는 법 · '경도 = 세로선 = 시간', '15도에 1시간'</div><div class="trap">함정 · 위도 차이로 시차를 계산하지 않는다.</div><svg class="fg " viewBox="0 0 360.0 150.0" style="max-width:360px" xmlns="http://www.w3.org/2000/svg"><line class="" x1="22.0" y1="78.0" x2="338.0" y2="78.0" stroke="#111" stroke-width="1.6" stroke-linecap="round"/><line class="" x1="22.0" y1="74.0" x2="22.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="22.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">180°</text><line class="" x1="61.5" y1="74.0" x2="61.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="61.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">135°W</text><line class="" x1="101.0" y1="74.0" x2="101.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="101.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">90°W</text><line class="" x1="140.5" y1="74.0" x2="140.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="140.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">45°W</text><line class="" x1="180.0" y1="74.0" x2="180.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="180.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">0°</text><line class="" x1="219.5" y1="74.0" x2="219.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="219.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">45°E</text><line class="" x1="259.0" y1="74.0" x2="259.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="259.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">90°E</text><line class="" x1="298.5" y1="74.0" x2="298.5" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="298.5" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">135°E</text><line class="" x1="338.0" y1="74.0" x2="338.0" y2="82.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/><text class="tl" x="338.0" y="92.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">180°</text><line class="" x1="180.0" y1="44.0" x2="180.0" y2="82.0" stroke="#1f6feb" stroke-width="1.4" stroke-dasharray="4 2" stroke-linecap="round"/><text class="tl" x="180.0" y="104.0" font-size="8.5" text-anchor="middle" dominant-baseline="middle" fill="#1f6feb" style="">본초 자오선</text><line class="" x1="338.0" y1="44.0" x2="338.0" y2="82.0" stroke="#7b3fe4" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/><line class="" x1="22.0" y1="44.0" x2="22.0" y2="82.0" stroke="#7b3fe4" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/><circle cx="180.0" cy="78.0" r="3.6" fill="#e5383b"/><line class="" x1="180.0" y1="78.0" x2="180.0" y2="66.0" stroke="#999" stroke-width="0.8" stroke-linecap="round"/><text class="tl bgw" x="180.0" y="60.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">런던</text><circle cx="298.5" cy="78.0" r="3.6" fill="#e5383b"/><line class="" x1="298.5" y1="78.0" x2="298.5" y2="49.0" stroke="#999" stroke-width="0.8" stroke-linecap="round"/><text class="tl bgw" x="298.5" y="43.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">서울</text><line class="" x1="168.0" y1="140.0" x2="32.0" y2="140.0" stroke="#666" stroke-width="1.2" stroke-linecap="round"/><polygon class="" points="32.6,138.0 28.0,140.0 32.6,142.0" stroke="#666" stroke-width="1" fill="#666" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="192.0" y1="140.0" x2="328.0" y2="140.0" stroke="#666" stroke-width="1.2" stroke-linecap="round"/><polygon class="" points="327.4,142.0 332.0,140.0 327.4,138.0" stroke="#666" stroke-width="1" fill="#666" fill-opacity="1" stroke-linejoin="round"/><text class="tl" x="62.0" y="130.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">서쪽: 시간이 늦다</text><text class="tl" x="298.0" y="130.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">동쪽: 시간이 빠르다</text><g class="ov" data-s="1" data-a="draw"><path class="" d="M180.0,74.0 L180.0,18.0 L298.5,18.0 L298.5,74.0" stroke="#e5383b" stroke-width="1.3" fill="none" fill-opacity="1" stroke-dasharray="4 2" stroke-linejoin="round" stroke-linecap="round"/><rect x="180.8" y="8.5" width="116.8" height="18.5" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="185.8" y="17.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">135° ÷ 15° = 9시간</text></g></svg></div><div class="card"><h4>위도가 정하는 것 — 기온과 계절</h4><div class="kf">적도(0°)에서 멀어질수록(고위도) 햇빛을 비스듬히 받아 대체로 <b>기온이 낮아진다</b></div><div class="kf">적도를 기준으로 <b>북반구와 남반구는 계절이 반대</b> (7월: 북반구 여름 · 남반구 겨울)</div><div class="why">왜? 같은 양의 햇빛이 고위도에서는 비스듬히 넓게 퍼져 땅이 덜 데워진다.</div><div class="memo">외우는 법 · '위도 = 위아래 = 기온 · 계절'</div><div class="trap">함정 · 시간(시차)은 위도가 아니라 경도가 정한다.</div><svg class="fg " viewBox="0 0 320.0 150.0" style="max-width:320px" xmlns="http://www.w3.org/2000/svg"><circle cx="80.0" cy="72.0" r="48.0" stroke="#111" stroke-width="1.4" fill="#f4f7fb" fill-opacity="1"/><line class="" x1="32.0" y1="72.0" x2="128.0" y2="72.0" stroke="#e5383b" stroke-width="1.4" stroke-linecap="round"/><text class="tl" x="130.0" y="71.0" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="">적도</text><text class="tl" x="80.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">7월</text><text class="tl" x="80.0" y="50.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">북반구</text><text class="tl" x="80.0" y="96.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">남반구</text><circle cx="240.0" cy="72.0" r="48.0" stroke="#111" stroke-width="1.4" fill="#f4f7fb" fill-opacity="1"/><line class="" x1="192.0" y1="72.0" x2="288.0" y2="72.0" stroke="#e5383b" stroke-width="1.4" stroke-linecap="round"/><text class="tl" x="290.0" y="71.0" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="">적도</text><text class="tl" x="240.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">1월</text><text class="tl" x="240.0" y="50.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">북반구</text><text class="tl" x="240.0" y="96.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">남반구</text><g class="ov" data-s="1" data-a="fade"><path class="" d="M32,72 A48,48 0 0 1 128,72 Z" stroke="none" stroke-width="0" fill="#f6b4a8" fill-opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/><path class="" d="M32,72 A48,48 0 0 0 128,72 Z" stroke="none" stroke-width="0" fill="#a9c9ee" fill-opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/><text class="tl bgw" x="80.0" y="63.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">여름</text><text class="tl bgw" x="80.0" y="83.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">겨울</text><rect x="34.7" y="130.9" width="90.6" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="39.7" y="139.0" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">7월: 북반구 여름</text></g><g class="ov" data-s="1" data-a="fade"><path class="" d="M192,72 A48,48 0 0 1 288,72 Z" stroke="none" stroke-width="0" fill="#a9c9ee" fill-opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/><path class="" d="M192,72 A48,48 0 0 0 288,72 Z" stroke="none" stroke-width="0" fill="#f6b4a8" fill-opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/><text class="tl bgw" x="240.0" y="63.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">겨울</text><text class="tl bgw" x="240.0" y="83.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">여름</text><rect x="194.7" y="130.9" width="90.6" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="199.7" y="139.0" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">1월: 남반구 여름</text></g></svg></div><div class="card"><h4>시차 계산 3단계</h4><div class="kf">① 경도 차: 둘 다 동경(또는 둘 다 서경)이면 <b>빼기</b>, 동경과 서경이면 <b>더하기</b></div><div class="kf">② 경도 차 ÷ 15 = 시차(시간)</div><div class="kf">③ 구하는 곳이 <b>동쪽이면 더하고, 서쪽이면 뺀다</b> → 날짜가 바뀌는지 확인</div><div class="why">왜? 동경과 서경은 본초 자오선의 반대편이라 0°를 지나 이어 붙여야 거리(각도)가 된다.</div><div class="memo">외우는 법 · '같은 쪽 빼고 다른 쪽 더하고 · 동쪽 더하고 서쪽 빼고'</div><div class="trap">함정 · 0시보다 작아지면 전날, 24시를 넘으면 다음 날. 날짜를 꼭 다시 쓴다.</div></div><div class="card"><h4>세계화 · 지역화 · 세계 지역화</h4><div class="kf"><b>세계화</b>: 세계가 하나의 생활권처럼 가까워지는 현상 (국가 간 의존성 증가, 문화가 섞이거나 비슷해짐)</div><div class="kf"><b>지역화</b>: 지역의 고유한 특성을 살려 경쟁력을 높이는 것 (지역 브랜드 · 지리적 표시제 · 지역 축제)</div><div class="kf"><b>세계 지역화</b>: 세계화와 지역화가 함께 나타남 (세계적 기업이 지역 입맛 · 문화에 맞춘 상품을 판매)</div><div class="why">왜? 세계 시장에 나가려면 세계 공통의 것이 필요하지만, 팔리려면 그 지역 사람에게 맞아야 한다.</div><div class="memo">외우는 법 · '세계 회사 + 우리 입맛 = 세계 지역화'</div><div class="trap">함정 · '전 세계 매장에서 똑같은 메뉴'는 세계 지역화가 아니라 획일화(세계화) 쪽이다.</div></div><div class="card"><h4>공간적 상호 작용</h4><div class="kf">지역과 지역 사이에 <b>사람 · 물자 · 정보가 이동하고 교류</b>하는 것</div><div class="kf">교통 · 통신 발달 → 이동 시간과 비용 감소 → 교류 확대 → 지역 간 <b>상호 의존성 증가</b></div><div class="why">왜? 빨리 · 싸게 오갈 수 있으면 더 멀리, 더 자주 주고받게 된다.</div><div class="memo">외우는 법 · '사람 · 물건 · 정보가 오간다'</div><div class="trap">함정 · 교통 · 통신이 발달하면 의존성은 '커진다'. 약해진다 · 고립된다는 반대 설명이다.</div></div><div class="card"><h4>복합 문제 3단계 소거법</h4><div class="kf">① 질문의 <b>부정어</b>(옳지 않은 · 아닌 · 모두 고른)에 동그라미</div><div class="kf">② [보기] ㄱ · ㄴ · ㄷ · ㄹ 옆에 하나씩 <b>O / X</b></div><div class="kf">③ <b>극단어</b>(모두 · 항상 · 전혀 · 반드시 · 오직)가 있는 문장은 의심하고 지우기</div><div class="why">왜? 복합 문제는 몰라서가 아니라 '한꺼번에 머릿속으로' 풀다가 틀린다. 문장을 하나씩 판정하면 쉬운 문제 여러 개가 된다.</div><div class="memo">외우는 법 · '동그라미 → OX → 극단어'</div><div class="trap">함정 · O/X를 다 적기 전에 선택지부터 보지 않는다. ㄱ만 보고 고르면 함정에 걸린다.</div></div></div>
+</div></div>
+<script>window.SHEET_CFG={"runHead": "중학교 1학년 사회 · Day 1 · 1단원 세계화 시대, 지리의 힘", "subtitle": "쉬운 확보 3 · 쌍둥이 2쌍 · 복합 1 (30분)", "footL": "사회 1학년", "openSteps": false};</script>
+<script></script>
+<script>(function () {
+  "use strict";
+  const CFG = window.SHEET_CFG || {};
+
+  /* ---------- 1. 문제지 A4 2단 배치 ---------- */
+  function paginate() {
+    const flow = document.getElementById("qflow");
+    const sheet = document.getElementById("sheet");
+    if (!flow || !sheet) return;
+    const blocks = Array.from(flow.children);
+    let pageNo = 0, page, cols, ci;
+    function newPage(first) {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      const head = first ? document.getElementById("ehead-tpl").innerHTML
+        : `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div>`;
+      page.innerHTML = head + '<div class="cols"><div class="col"></div><div class="col"></div></div>' +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      cols = page.querySelectorAll(".col");
+      ci = 0;
+    }
+    function newFull() {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      page.innerHTML = `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div><div class="fullp"></div>` +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      return page.querySelector(".fullp");
+    }
+    let first = true;
+    blocks.forEach((b) => {
+      if (b.classList.contains("fullpage")) {
+        const fp = newFull();
+        fp.appendChild(b);
+        page = null;
+        return;
+      }
+      if (!page || !cols) { newPage(first); first = false; }
+      if (b.classList.contains("colbreak") && cols[ci].children.length) { advance(); }
+      if (b.classList.contains("pagebreak") && (cols[0].children.length || cols[1].children.length)) { newPage(false); }
+      let col = cols[ci];
+      col.appendChild(b);
+      if (col.scrollHeight > col.clientHeight + 2 && col.children.length > 1) {
+        col.removeChild(b);
+        const prev = col.lastElementChild;
+        const orphan = prev && prev.classList.contains("secb") && col.children.length > 1 ? prev : null;
+        if (orphan) col.removeChild(orphan);   // 섹션 제목이 단 끝에 홀로 남지 않게 함께 이동
+        advance();
+        if (orphan) cols[ci].appendChild(orphan);
+        cols[ci].appendChild(b);
+      }
+    });
+    function advance() {
+      if (ci === 0) ci = 1; else { newPage(false); }
+    }
+    const pages = sheet.querySelectorAll(".page");
+    pages.forEach((p, i) => { const pn = p.querySelector(".pn"); if (pn) pn.textContent = `${i + 1} / ${pages.length}`; });
+    flow.remove();
+  }
+
+  /* ---------- 2. 해설 단계 재생 ---------- */
+  function setupPlayers() {
+    document.querySelectorAll(".ex").forEach((card) => {
+      const steps = Array.from(card.querySelectorAll(".steps li"));
+      const ovs = Array.from(card.querySelectorAll("[data-s]"));
+      const blks = Array.from(card.querySelectorAll(".blk"));
+      const cnt = card.querySelector(".cnt");
+      const n = steps.length;
+      let k = CFG.openSteps ? n : 0;
+      let timer = null;
+      function render() {
+        steps.forEach((li, i) => { li.classList.toggle("hid", i >= k); li.classList.toggle("cur", i === k - 1); });
+        ovs.forEach((o) => { const on = +o.dataset.s <= k; if (on && !o.classList.contains("on")) { o.classList.add("on"); } else if (!on) o.classList.remove("on"); });
+        const sortOn = ovs.some((o) => o.dataset.a === "sort" && +o.dataset.s <= k);
+        blks.forEach((g) => { g.style.transform = sortOn ? `translateX(${g.dataset.dx}px)` : "translateX(0px)"; });
+        if (cnt) cnt.textContent = `${k} / ${n} 단계`;
+      }
+      card.querySelector(".b-next")?.addEventListener("click", () => { if (k < n) { k++; render(); } });
+      card.querySelector(".b-prev")?.addEventListener("click", () => { if (k > 0) { k--; render(); } });
+      card.querySelector(".b-all")?.addEventListener("click", () => { k = n; render(); });
+      card.querySelector(".b-reset")?.addEventListener("click", () => { k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
+      card.querySelector(".b-play")?.addEventListener("click", () => {
+        if (timer) { clearInterval(timer); timer = null; return; }
+        k = 0; ovs.forEach((o) => o.classList.remove("on")); render();
+        timer = setInterval(() => { if (k >= n) { clearInterval(timer); timer = null; return; } k++; render(); }, 2200);
+      });
+      card._all = () => { k = n; render(); };
+      render();
+    });
+  }
+
+  /* ---------- 3. 인쇄 ---------- */
+  function setupPrint() {
+    const all = () => document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+    document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => {
+      document.body.classList.remove("print-q", "print-a");
+      if (b.dataset.print !== "all") document.body.classList.add("print-" + b.dataset.print);
+      all();
+      setTimeout(() => window.print(), 300);
+    }));
+    window.addEventListener("afterprint", () => document.body.classList.remove("print-q", "print-a"));
+    window.addEventListener("beforeprint", all);
+    document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => {
+      document.getElementById(b.dataset.goto)?.scrollIntoView({ behavior: "smooth" });
+    }));
+  }
+
+  /* ---------- 3-1. PDF 메뉴 · 저장 안내 ---------- */
+  function setupPdf() {
+    const m = document.querySelector(".pdfm"), modal = document.getElementById("pdf-modal");
+    if (!m) return;
+    m.querySelector(".pdf-toggle").addEventListener("click", (e) => { e.stopPropagation(); m.classList.toggle("open"); });
+    document.addEventListener("click", () => m.classList.remove("open"));
+    let kind = "all";
+    m.querySelectorAll("[data-pdfsave]").forEach((b) => b.addEventListener("click", () => { kind = b.dataset.pdfsave; modal.classList.add("show"); }));
+    modal.querySelector(".cancel").addEventListener("click", () => modal.classList.remove("show"));
+    modal.querySelector(".go").addEventListener("click", () => {
+      modal.classList.remove("show");
+      document.body.classList.remove("print-q", "print-a");
+      if (kind !== "all") document.body.classList.add("print-" + kind);
+      document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+      const old = document.title;
+      document.title = old.split(" — ")[0] + (kind === "q" ? " 문제지" : kind === "a" ? " 해설지" : " 전체");
+      setTimeout(() => { window.print(); document.title = old; }, 350);
+    });
+    // 미리 만든 PDF가 없으면(파일로 열었을 때 확인 불가) 링크는 그대로 둔다
+  }
+
+  /* ---------- 4. 타이머 ---------- */
+  function setupTimer() {
+    const box = document.querySelector(".timer");
+    if (!box) return;
+    const tv = box.querySelector(".tv");
+    let total = (+box.dataset.min || 45) * 60, left = total, h = null;
+    const show = () => { const m = Math.floor(left / 60), s = left % 60; tv.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; box.classList.toggle("warn", left <= 300 && left > 0); };
+    box.querySelector(".t-go").addEventListener("click", (e) => {
+      if (h) { clearInterval(h); h = null; e.target.textContent = "시작"; return; }
+      e.target.textContent = "멈춤";
+      h = setInterval(() => { if (left > 0) { left--; show(); } else { clearInterval(h); h = null; tv.textContent = "종료!"; } }, 1000);
+    });
+    box.querySelector(".t-rs").addEventListener("click", () => { clearInterval(h); h = null; left = total; box.querySelector(".t-go").textContent = "시작"; show(); });
+    show();
+  }
+
+  function init() {
+    paginate();
+    setupPlayers();
+    setupPrint();
+    setupPdf();
+    setupTimer();
+    if (window.SHEET_EXTRA) window.SHEET_EXTRA();
+  }
+  const go = () => (document.fonts && document.fonts.ready ? document.fonts.ready.then(init) : init());
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+</body></html>

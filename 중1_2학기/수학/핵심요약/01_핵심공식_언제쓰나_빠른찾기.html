@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>핵심 공식 빠른 찾기 — 핵심요약</title><style>/* ============ 기본 ============ */
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>핵심 공식 빠른 찾기 — 핵심요약</title><style>/* ============ 기본 ============ */
 :root{--ink:#111;--muted:#5b6270;--line:#222;--soft:#eef1f5;--red:#e5383b;--blue:#1f6feb;--grn:#1a9e5a;--org:#f08c00;--pur:#7b3fe4;
   --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","BatangChe",serif;
   --sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;}
@@ -278,7 +278,7 @@ body.compact .doc .fig img{max-height:70mm;width:auto;margin:0 auto}
 <h2 id="사용법-문제가-막힐-때-4단계">사용법 — 문제가 막힐 때 4단계</h2>
 <ol>
 <li>문제에서 <strong>신호 단어</strong>를 찾습니다 (예: "둘레", "지름", "평균이 ○일 때", "찢어진").</li>
-<li>§1 색인표에서 그 단어를 찾아 <strong>쓸 공식</strong>을 확인합니다.</li>
+<li>아래 <strong>1. 신호 단어 → 공식 색인</strong> 표에서 그 단어를 찾아 <strong>쓸 공식</strong>을 확인합니다.</li>
 <li>같은 줄의 <strong>함정</strong>을 읽고 풀이를 시작합니다.</li>
 <li>공식이 왜 그런지 모르겠으면 <a href="02_핵심공식_그림으로_이해하기.html"><code>「핵심 공식, 그림으로 이해하기」</code></a>에서 그림으로 다시 봅니다.</li>
 </ol>
@@ -406,7 +406,7 @@ body.compact .doc .fig img{max-height:70mm;width:auto;margin:0 auto}
 </tr>
 <tr>
 <td style="text-align: left;">"색칠한 부분의 넓이"</td>
-<td style="text-align: left;">큰 도형 − 작은 도형 (나뭇잎 = 사분원 2개 − 정사각형)</td>
+<td style="text-align: left;">큰 도형 − 작은 도형 (겹친 나뭇잎 = 사분원 2개의 합 − 정사각형)</td>
 <td style="text-align: left;">π</td>
 <td style="text-align: left;">π는 문자처럼 그대로</td>
 </tr>
@@ -604,7 +604,7 @@ body.compact .doc .fig img{max-height:70mm;width:auto;margin:0 auto}
 <tr>
 <td style="text-align: left;">꺾인 평행선</td>
 <td style="text-align: left;">평행선 사이에서 선이 꺾일 때</td>
-<td style="text-align: left;">위 30°, 아래 45° → 꺾인 각 <strong>75°</strong> / 2번 꺾임: 위 25°, 아래 35°, ∠Q = 75° → ∠P = 25° + 40° = <strong>65°</strong></td>
+<td style="text-align: left;">위 30°, 아래 45° → 꺾인 각 <strong>75°</strong> / 2번 꺾임: 위 25°, 아래 35°, ∠Q = 75° → Q의 위 조각 75° − 35° = 40° → ∠P = 25° + 40° = <strong>65°</strong></td>
 <td style="text-align: left;">보조선 없이 암산</td>
 </tr>
 <tr>
@@ -743,8 +743,8 @@ body.compact .doc .fig img{max-height:70mm;width:auto;margin:0 auto}
 </tr>
 <tr>
 <td style="text-align: left;">울타리 끈</td>
-<td style="text-align: left;">창고에 묶인 끈</td>
-<td style="text-align: left;">창고 4 × 2, 끈 6 → 27π + π + 4π = <strong>32π</strong></td>
+<td style="text-align: left;">창고 바깥 모퉁이에 묶인 끈</td>
+<td style="text-align: left;">창고 4 × 2(한 꼭짓점 바깥에 끈 6 묶음) → 27π + π + 4π = <strong>32π</strong></td>
 <td style="text-align: left;">모퉁이에서 남은 끈</td>
 </tr>
 </tbody>
@@ -919,7 +919,7 @@ body.compact .doc .fig img{max-height:70mm;width:auto;margin:0 auto}
 <td style="text-align: left;">평균, 개수</td>
 <td style="text-align: left;">모르는 값 x</td>
 <td style="text-align: left;">평균 × 개수 − 아는 값의 합</td>
-<td style="text-align: left;">위 §2-4 → <strong>8</strong></td>
+<td style="text-align: left;">위 2-4 통계 가족 예시 → <strong>8</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">도수, 상대도수</td>
@@ -1126,7 +1126,7 @@ body.compact .doc .fig img{max-height:70mm;width:auto;margin:0 auto}
       card.querySelector(".b-next")?.addEventListener("click", () => { if (k < n) { k++; render(); } });
       card.querySelector(".b-prev")?.addEventListener("click", () => { if (k > 0) { k--; render(); } });
       card.querySelector(".b-all")?.addEventListener("click", () => { k = n; render(); });
-      card.querySelector(".b-reset")?.addEventListener("click", () => { k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
+      card.querySelector(".b-reset")?.addEventListener("click", () => { if (timer) { clearInterval(timer); timer = null; } k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
       card.querySelector(".b-play")?.addEventListener("click", () => {
         if (timer) { clearInterval(timer); timer = null; return; }
         k = 0; ovs.forEach((o) => o.classList.remove("on")); render();

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 2 · Ⅱ-3 가상 공간에서 타인을 어떻게 대해야 할까? — 문제지 · 정답 해설</title><style>/* ============ 기본 ============ */
+:root{--ink:#111;--muted:#5b6270;--line:#222;--soft:#eef1f5;--red:#e5383b;--blue:#1f6feb;--grn:#1a9e5a;--org:#f08c00;--pur:#7b3fe4;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","BatangChe",serif;
+  --sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#d9dde3;color:var(--ink);font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;font-size:.86em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em}
+.frac>span:last-child{padding:0 .15em}
+.box{border:1.6px solid var(--red);padding:0 .25em;border-radius:3px}
+b{font-weight:700}
+
+/* ============ 도구 막대 (화면 전용) ============ */
+.toolbar{position:sticky;top:0;z-index:50;background:#20262e;color:#fff;display:flex;gap:8px;align-items:center;padding:8px 14px;flex-wrap:wrap;font-size:14px}
+.toolbar .ttl{font-weight:700;margin-right:auto}
+.toolbar button,.ctrl button{font-family:var(--sans);border:0;border-radius:7px;padding:6px 11px;font-size:13px;cursor:pointer;background:#e9edf2;color:#111}
+.toolbar button.pri{background:#ffd43b}
+.toolbar a{color:#9cc4ff}
+.timer{display:flex;align-items:center;gap:6px;background:#2f3741;border-radius:8px;padding:3px 8px}
+.timer .tv{font:700 18px/1 ui-monospace,Menlo,monospace;min-width:64px;text-align:center}
+.timer.warn .tv{color:#ff6b6b;animation:pulse 1s infinite}
+
+/* ============ A4 시험지 페이지 ============ */
+.sheet{padding:18px 0 40px}
+.page{width:210mm;height:297mm;margin:0 auto 18px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:11mm 11mm 9mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ehead{border:2px solid var(--line);margin-bottom:5mm}
+.ehead .r1{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.ehead .r2{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 10px 6px}
+.ehead .subj{font:800 30px/1 var(--serif);letter-spacing:.5em;padding-left:.5em}
+.ehead .day{font-size:14px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:4px 8px}
+.ehead .r3{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr 1.2fr;border-top:1px solid var(--line);font-size:12px}
+.ehead .r3 div{border-right:1px solid var(--line);padding:5px 7px;height:28px}
+.ehead .r3 div:last-child{border-right:0}
+.notice{font-size:11.5px;line-height:1.55;border:1px dashed #888;padding:5px 9px;margin-bottom:4mm;font-family:var(--serif)}
+.phead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-bottom:1.5px solid var(--line);padding-bottom:3px;margin-bottom:4mm}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;position:relative;min-height:0}
+.cols:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #555}
+.col{overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.pfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid #999;padding-top:3px;margin-top:3mm}
+.fullp{flex:1;min-height:0;overflow:hidden}
+
+/* 문제 */
+.q{font-family:var(--serif);font-size:13.6px;line-height:1.72;margin:0 0 6.5mm;break-inside:avoid}
+.q .qn{font-family:var(--sans);font-weight:800;font-size:15px;margin-right:4px}
+.q .pts{font-family:var(--sans);font-size:11.5px;font-weight:700;margin-left:4px;white-space:nowrap}
+.q .src{font-family:var(--sans);font-size:10px;color:#8a8f98;margin-left:4px}
+.q .fig{text-align:center;margin:5px 0 3px}
+.q .fig svg{width:100%;height:auto}
+.q .cho{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:2px 10px;margin-top:4px}
+.q .cho span{white-space:nowrap}
+.q .cho.c3{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:22px}
+.q .cho.c2{grid-template-columns:1fr 1fr}
+.q .cho.c1 span{white-space:normal}
+.q .cho.c1{grid-template-columns:1fr}
+.q .sub{margin:2px 0 0 4px}
+.q .ansline{margin-top:7px;border-bottom:1px solid #aaa;height:22px;font-size:11px;color:#999;font-family:var(--sans)}
+.q .wbox{border:1px solid #999;height:34mm;margin-top:6px;border-radius:2px;font-size:10.5px;color:#999;padding:3px 6px;font-family:var(--sans)}
+.q .oxbox{display:flex;gap:14px;margin-top:6px;font:800 16px/1 var(--sans)}
+.q .oxbox span{display:inline-grid;place-items:center;width:34px;height:30px;border:1.6px solid #333;border-radius:50%}
+.x .ic{background:#f08c00}
+.xbox{background:#fff8ec;border:1.5px solid #f3cf8f;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.rung{display:inline-block;font:700 10.5px/1 var(--sans);border-radius:999px;padding:3px 7px;margin-right:5px;vertical-align:2px}
+.rung.r1{background:#e7f0ff;color:#1f4fb3}.rung.r2{background:#e6f7ee;color:#11734a}.rung.r3{background:#fff1dc;color:#a35b00}.rung.ch{background:#fde7ea;color:#b4232b}.rung.rd{background:#efe8fd;color:#5a2bbf}
+.secb{font:800 13px/1.3 var(--sans);background:#20262e;color:#fff;padding:5px 9px;margin:0 0 4mm;border-radius:3px;break-after:avoid}
+.secb small{font-weight:500;opacity:.85;margin-left:6px}
+.tbl{border-collapse:collapse;margin:4px auto;font-size:12.5px;font-family:var(--sans)}
+.tbl th,.tbl td{border:1px solid #444;padding:3px 10px;text-align:center}
+.tbl th{background:#f0f2f5}
+.tbl.sl td.lv{text-align:left;letter-spacing:.35em}
+.tbl td.torn{background:repeating-linear-gradient(135deg,#f4f4f4 0 6px,#e3e3e3 6px 12px);min-width:60px;position:relative}
+.tbl td.torn:after{content:"(찢어짐)";font-size:10px;color:#999}
+.tbl td.torn .fillv{position:relative;z-index:2;background:#fff;padding:0 6px;font-weight:800;color:var(--red)}
+.tbl td.torn:has(.fillv.on):after{content:""}
+.tcap{font-size:11px;color:var(--muted);text-align:center}
+.blank12{width:100%;border-collapse:collapse;font-size:12.5px}
+.blank12 th,.blank12 td{border:1px solid #444;padding:5px 7px;vertical-align:top}
+.blank12 td.w{height:15mm}
+.omr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;font-size:12px}
+.omr div{border-bottom:1px solid #999;padding:3px 2px}
+
+/* ============ 해설지 ============ */
+.ans{width:210mm;margin:0 auto;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:12mm 12mm 14mm}
+.ahead{border:2px solid var(--line);text-align:center;padding:8px;margin-bottom:6mm}
+.ahead h1{font:800 22px/1.3 var(--serif);margin:0}
+.ahead p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.akey{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6mm}
+.akey td,.akey th{border:1px solid #555;padding:4px 6px;text-align:center}
+.akey th{background:#f0f2f5}
+.how{background:#f6f8fb;border:1px solid #d6dce4;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:1.6;margin-bottom:6mm}
+.ex{border:1.5px solid #c9d1dc;border-radius:10px;margin:0 0 7mm;break-inside:avoid;overflow:hidden}
+.ex .eh{display:flex;align-items:center;gap:8px;background:#20262e;color:#fff;padding:7px 12px;font-size:13.5px}
+.ex .eh .no{font-weight:800;font-size:16px}
+.ex .eh .tag{background:#3a4350;border-radius:5px;padding:2px 7px;font-size:11.5px}
+.ex .eh .ok{margin-left:auto;background:#ffd43b;color:#111;border-radius:6px;padding:3px 9px;font-weight:800}
+.ex .eb{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;padding:10px 12px}
+.ex .eb.nofig{grid-template-columns:1fr}
+.ex .qtext{margin:10px 12px 0;font-family:var(--serif);font-size:13px;line-height:1.65;background:#fafbfc;border-left:4px solid #c9d1dc;padding:6px 10px}
+.ex .qtext .cho{display:flex;flex-wrap:wrap;gap:4px 16px}
+.blk-t{font:800 13px/1.3 var(--sans);margin:8px 0 4px;display:flex;align-items:center;gap:6px}
+.blk-t .ic{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;color:#fff;font-size:12px}
+.u .ic{background:#1f6feb}.s .ic{background:#1a9e5a}.w .ic{background:#e5383b}.k .ic{background:#7b3fe4}
+.u ul{margin:2px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:6px 8px 6px 34px;margin:4px 0;border-radius:7px;font-size:13px;line-height:1.6;background:#f3f8f5;transition:opacity .4s,transform .4s}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:8px;top:7px;width:19px;height:19px;border-radius:50%;background:var(--grn);color:#fff;font:700 11px/19px var(--sans);text-align:center}
+.steps li .sh{font-weight:800;color:#11734a;margin-right:4px}
+.steps li.hid{opacity:0;transform:translateY(6px);height:0;padding:0 8px 0 34px;margin:0;overflow:hidden}
+.steps li.cur{outline:2px solid var(--grn);background:#e3f4ea}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.ctrl button{padding:5px 10px;font-size:12px}
+.ctrl button.nx{background:#1a9e5a;color:#fff}
+.ctrl .cnt{font-size:11.5px;color:var(--muted);align-self:center;margin-left:4px}
+.wbox2{background:#fff4f4;border:1.5px solid #f3b4b6;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.kbox{background:#f6f1ff;border:1.5px solid #cdb8f7;border-radius:8px;padding:6px 10px;font-size:12.8px;line-height:1.6}
+.kbox .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;display:block;margin:2px 0}
+.kbox .km{color:#5a2bbf}
+.fx{position:sticky;top:60px;align-self:start;text-align:center}
+.fx svg{width:100%;height:auto;background:#fff;border:1px solid #e3e7ed;border-radius:8px}
+.rub{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.rub td,.rub th{border:1px solid #bbb;padding:4px 6px}
+.rub th{background:#f3f4f6}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1.5px solid #cdb8f7;border-radius:10px;padding:8px 10px;break-inside:avoid;background:#fcfaff}
+.card h4{margin:0 0 4px;font-size:14px;color:#5a2bbf}
+.card .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.7}
+.card .why,.card .memo,.card .trap{font-size:12.3px;line-height:1.55;margin-top:4px}
+.card .memo{color:#5a2bbf;font-weight:700}
+.card .trap{color:#b4232b}
+.card svg{width:100%;max-width:220px;height:auto;display:block;margin:4px auto 0}
+h2.ah{font:800 17px/1.3 var(--sans);border-bottom:2px solid #20262e;padding-bottom:4px;margin:8mm 0 4mm}
+
+/* ============ SVG 오버레이 애니메이션 ============ */
+.fg .tl{font-family:var(--serif)}
+.fg .bgw{paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ov{opacity:0;transition:opacity .45s}
+.ov.on{opacity:1}
+.ov.on[data-a="draw"] line,.ov.on[data-a="draw"] path,.ov.on[data-a="draw"] polyline{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.3s ease forwards}
+.ov.on[data-a="pop"]{animation:pop .55s ease}
+.ov.on[data-a="pulse"]{animation:pulse 1.1s ease 2}
+.ov.hlc{display:none}.ov.hlc.on{display:inline;color:var(--red);font-weight:800;background:#ffe3e3;border-radius:3px}
+.ov.hlc.on+.base-under{display:none}
+.blk{transition:transform 1.1s cubic-bezier(.5,.1,.2,1);transform-box:fill-box}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+g.ov[data-a="pop"]{transform-box:fill-box;transform-origin:center}
+
+/* ============ PDF 메뉴 · 안내 창 (화면 전용) ============ */
+.pdfm{position:relative}
+.pdfm .menu{display:none;position:absolute;right:0;top:110%;background:#fff;color:#111;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:6px;min-width:210px;z-index:60}
+.pdfm.open .menu{display:block}
+.pdfm .menu a,.pdfm .menu button{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:6px;color:#111;text-decoration:none;font-size:13px;background:none}
+.pdfm .menu a:hover,.pdfm .menu button:hover{background:#eef1f5}
+.pdfm .menu hr{border:0;border-top:1px solid #e3e7ed;margin:4px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:80}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:12px;padding:18px 20px;max-width:440px;font-size:14px;line-height:1.7}
+.modal .box h3{margin:0 0 8px;font-size:16px}
+.modal .box ol{margin:4px 0 10px;padding-left:20px}
+.modal .box .row{display:flex;gap:8px;justify-content:flex-end}
+.modal .box button{border:0;border-radius:7px;padding:7px 13px;font-size:13px;cursor:pointer;background:#e9edf2}
+.modal .box button.pri{background:#1a9e5a;color:#fff;font-weight:700}
+
+/* ============ 인쇄 (A4) ============ */
+@page{size:A4;margin:0}
+@page sheet{size:A4;margin:0}
+@page ans{size:A4;margin:14mm 12mm 15mm 12mm;
+  @bottom-center{content:"정답 및 해설 · " counter(page);font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}
+@media print{
+  html,body{background:#fff;width:auto}
+  .toolbar,.ctrl,.noprint,.modal{display:none!important}
+  .sheet{padding:0}
+  .page{page:sheet;margin:0;box-shadow:none;break-after:page}
+  .sheet .page:last-child{break-after:auto}
+  .ans-wrap{page:ans;break-before:page}
+  .ans{box-shadow:none;width:auto;margin:0;padding:0}
+  .ahead,h2.ah{break-after:avoid}
+  h2.ah{margin:5mm 0 3mm;font-size:15px}
+  .how{margin-bottom:4mm;font-size:11.5px}
+  /* 해설 카드: 쪽 사이로 이어질 수 있게 하되, 작은 덩어리는 쪼개지 않음 */
+  .ex{break-inside:auto;margin-bottom:4mm;border-width:1.2px}
+  .ex .eh{break-after:avoid;padding:5px 10px;font-size:12.5px}
+  .ex .eb{grid-template-columns:1.5fr 1fr;gap:8px;padding:6px 9px}
+  .exh{break-inside:avoid;break-after:avoid}
+  .ex .qtext{font-size:12.3px;padding:4px 8px;margin:6px 9px 0}
+  .ecol>.blk-t.u,.ecol>.blk-t.u+ul{break-after:avoid}
+  .blk-t{margin:5px 0 3px;font-size:12px;break-after:avoid}
+  .u ul{font-size:12px;line-height:1.5;break-inside:avoid}
+  .steps li{font-size:12px;line-height:1.5;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li:before{top:5px}
+  .wbox2,.kbox{font-size:11.8px;line-height:1.5;padding:4px 8px}
+  .kbox .kf{font-size:12.5px}
+  .fx svg{max-height:62mm}
+  .steps li,.wbox2,.kbox,.xbox,.rub,.card,.akey tr,.fx{break-inside:avoid}
+  .cards{gap:6px}
+  .card{padding:6px 8px}
+  .card .why,.card .memo,.card .trap{font-size:11.5px}
+  .ov{opacity:1!important;animation:none!important;transition:none!important}
+  .ov *{animation:none!important;stroke-dashoffset:0!important}
+  .blk{transition:none!important}
+  .ov.hlc{display:inline}
+  .steps li.hid{opacity:1;transform:none;height:auto;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li.cur{outline:none}
+  .fx{position:static}
+  #scorer select{display:none}
+  body.print-q .ans-wrap{display:none}
+  body.print-a .sheet{display:none}
+  body.print-a .ans-wrap{break-before:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+.bogi{border:1.3px solid #333;border-radius:3px;margin:6px 0 4px;padding:9px 10px 6px;position:relative;font-size:13px;line-height:1.7}
+.bogi .bl{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;font:800 12px/1 var(--sans);letter-spacing:.3em}
+.ex .bogi{background:#fff}
+.jaryo{border:1px solid #888;background:#fafafa;margin:6px 0 4px;padding:7px 10px;font-size:12.8px;line-height:1.65}
+.jaryo .bl{display:block;font:800 11.5px/1.2 var(--sans);color:#333;margin-bottom:3px}
+.dtab{border-collapse:collapse;margin:4px auto;font:12px/1.45 var(--sans);width:100%}
+.dtab th,.dtab td{border:1px solid #777;padding:3px 6px;text-align:center;vertical-align:middle}
+.dtab th{background:#eef1f5}
+.dtab caption{caption-side:top;font-weight:700;font-size:11.5px;margin-bottom:2px;text-align:left}
+.dtm{display:block;color:#d62828;font-weight:800;font-size:11px}
+.fx .dtab{background:#fff}
+u{text-decoration-thickness:1.4px;text-underline-offset:2px}
+</style>
+<style>@page ans{@top-left{content:"Day 2 · Ⅱ-3 가상 공간에서 타인을 어떻게 대해야 할까? · 정답 및 해설";font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}@top-right{content:"중학교 1학년 도덕";font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}</style></head>
+<body>
+<div class="toolbar"><span class="ttl">Day 2 · Ⅱ-3 가상 공간에서 타인을 어떻게 대해야 할까? · 쉬운 확보 2 · 쌍둥이 1쌍 · 복합 쌍둥이 1쌍 (20분)</span>
+<button data-goto="sheet">문제지</button><button data-goto="answers">정답·해설</button>
+<button data-print="q">🖨 문제지 인쇄</button><button data-print="a">🖨 해설지 인쇄</button><button data-print="all">🖨 전체 인쇄</button>
+<span class="pdfm"><button class="pri pdf-toggle">📄 PDF ▾</button><div class="menu">
+<button data-pdfsave="q">💾 지금 화면 → 문제지 PDF로 저장</button><button data-pdfsave="a">💾 지금 화면 → 해설지 PDF로 저장</button><button data-pdfsave="all">💾 지금 화면 → 전체 PDF로 저장</button></div></span>
+<span class="timer" data-min="20">⏱ <span class="tv"></span><button class="t-go">시작</button><button class="t-rs">↺</button></span><a href="../index.html">목차</a></div>
+<div class="modal" id="pdf-modal"><div class="box"><h3>PDF로 저장하기</h3>인쇄 창이 열리면 아래처럼 설정한 뒤 [저장]을 누르세요.
+<ol><li>대상(프린터): <b>PDF로 저장</b></li><li>용지 크기: <b>A4</b> · 여백: <b>기본값</b> · 배율: <b>기본값(100%)</b></li><li>옵션: <b>배경 그래픽</b> 체크 · 머리글과 바닥글 해제</li></ol>
+<div class="row"><button class="cancel">취소</button><button class="pri go">인쇄 창 열기</button></div></div></div>
+<template id="ehead-tpl"><div class="ehead"><div class="r1"><span>2026학년도 2학기 기말고사 대비 · 중학교 1학년 · 도덕① (미래엔) 86–175쪽</span><span>D-7 · 20분</span></div>
+<div class="r2"><span class="subj">도덕</span><span class="day">Day 2 · Ⅱ-3 가상 공간에서 타인을 어떻게 대해야 할까?</span></div>
+<div class="r3"><div>1학년</div><div>&nbsp;&nbsp;반</div><div>&nbsp;&nbsp;번</div><div>이름</div><div>시간</div><div>점수</div></div></div>
+<div class="notice">※ 오늘 20분 루틴: ① 핵심 개념 10 (3분, 매일 같은 내용) → ② 쉬운 확보 2문항 (2분, 다 맞히기) → ③ 쌍둥이 1쌍 (4분: 기출 원형을 풀고 채점 → 틀리면 해설 ① 문제 이해만 읽고 쌍둥이) → ④ 복합 쌍둥이 1쌍 (5분, 3단계 소거법) → ⑤ 채점 · 틀린 문제의 '틀렸다면 여기!' 읽기 (6분). 모든 문제: 질문의 부정어에 동그라미 → 선택지 · 학생 말마다 O/X → 극단어 · 이기적 이유 지우기.</div></template>
+<div class="sheet" id="sheet"></div>
+<div id="qflow" style="position:absolute;left:-9999px;top:0;width:90mm"><div class="fullpage"><div class="secb">① 매일 같은 3분 — 핵심 개념 10<small>보고 소리 내어 읽기</small></div><table class="blank12"><tr><th>번호</th><th>단원</th><th>묻는 것</th><th>내가 쓴 답 (보지 않고)</th></tr><tr><td style="text-align:center;width:11mm">1</td><td style="width:24mm;text-align:center">Ⅱ-2 우정</td><td style="width:56mm">아리스토텔레스의 우정 세 가지와 참된 우정</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">2</td><td style="width:24mm;text-align:center">Ⅱ-2 우정</td><td style="width:56mm">나 전달법의 3요소</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">3</td><td style="width:24mm;text-align:center">Ⅱ-3 가상 공간</td><td style="width:56mm">가상 공간의 특성</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">4</td><td style="width:24mm;text-align:center">Ⅱ-3 가상 공간</td><td style="width:56mm">가상 공간에서 지킬 도덕 원칙 4가지</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">5</td><td style="width:24mm;text-align:center">Ⅲ-1 인권</td><td style="width:56mm">인간 존엄성</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">6</td><td style="width:24mm;text-align:center">Ⅲ-1 인권</td><td style="width:56mm">인권의 특성 4가지</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">7</td><td style="width:24mm;text-align:center">Ⅲ-2 문화</td><td style="width:56mm">문화를 바라보는 세 태도</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">8</td><td style="width:24mm;text-align:center">Ⅲ-2 문화</td><td style="width:56mm">문화 상대주의의 한계와 기준</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">9</td><td style="width:24mm;text-align:center">Ⅲ-3 통일</td><td style="width:56mm">분단 비용 vs 통일 비용</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">10</td><td style="width:24mm;text-align:center">Ⅲ-3 통일</td><td style="width:56mm">통일이 필요한 이유</td><td class="w" style="height:14mm"></td></tr></table><div class="secb" style="margin-top:4mm">함정 7종 — 모든 문제의 마지막 3초 검사</div><div style="font-size:12px;line-height:1.75;border:1px solid #444;padding:5px 8px"><b>① 부정 질문</b> '옳지 않은 · 아닌'에 동그라미 · <b>② 있는 대로 고르기</b> [보기] · 학생 말 하나씩 O/X 먼저 · <b>③ 극단어</b> '무조건 · 항상 · 오직 · 절대'는 의심 · <b>④ 이기적 이유</b> '나만 · 이익만 · 편하니까'는 도덕적 근거가 아니다 · <b>⑤ 짝 바꿔치기</b> 자문화 중심 ↔ 문화 사대 · 통일 비용 ↔ 분단 비용 · 천부성 ↔ 보편성 · <b>⑥ 입장 헷갈림</b> 갑 · 을 · 교사 중 누구의 말인지 이름에 표시 · <b>⑦ 반쪽만 맞는 문장</b> 앞은 맞고 뒤('~이므로 ~해야 한다')가 틀린 문장</div></div><div class="secb">② 쉬운 확보 — 개념 하나로 바로 맞히는 문제<small>1문항 1분 · 실수 0개가 목표</small></div><div class="q" id="q1"><span class="qn">1.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>가상 공간의 특성 가운데 <b>한 사람이 올린 글이 짧은 시간 안에 여러 사람에게 빠르게 퍼져 나가는 특성</b>을 무엇이라고 하는가?<span class="src">Ⅱ-3 가상 공간 · 기출유형</span><div class="cho c2"><span>① 빠른 전파 · 확산</span><span>② 익명성</span><span>③ 개방성</span><span>④ 시간 · 공간을 넘어섬</span><span>⑤ 기록이 오래 남음</span></div></div><div class="q" id="q2"><span class="qn">2.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>다음 대화에서 교사가 강조한 가상 공간의 도덕 원칙으로 가장 적절한 것은?<span class="src">Ⅱ-3 가상 공간 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 124.6" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><circle cx="22.0" cy="16.0" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,40.8 Q10.8,26.0 22.0,26.0 Q33.2,26.0 34.0,40.8 Z" stroke="#444" stroke-width="1.2" fill="#7aa6d8" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="47.8" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">교사</text><rect x="52.0" y="4.0" width="274.0" height="55.6" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,14.0 43.0,19.0 52.5,25.0" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="15.0" x2="52.6" y2="24.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="16.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">온라인에 쓴 글은 많은 사람이 보고 오래 남아. 글을</text><text class="tl" x="60.0" y="31.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">올리기 전에 내 말과 행동이 어떤 결과를 가져올지 먼저</text><text class="tl" x="60.0" y="45.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">생각해 보렴.</text><circle cx="22.0" cy="80.6" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,105.4 Q10.8,90.6 22.0,90.6 Q33.2,90.6 34.0,105.4 Z" stroke="#444" stroke-width="1.2" fill="#e39a4a" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="112.4" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">학생</text><rect x="52.0" y="68.6" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,78.6 43.0,83.6 52.5,89.6" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="79.6" x2="52.6" y2="88.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="82.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">그러니까 내가 쓴 글의 결과는 내가 감당해야 한다는</text><text class="tl" x="60.0" y="97.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">말씀이시군요.</text></svg></div><div class="cho c3"><span>① 존중</span><span>② 정의</span><span>③ 해악 금지</span><span>④ 네티켓</span><span>⑤ 책임</span></div></div><div class="secb">③ 쌍둥이 — 기출 원형 → 쌍둥이<small>원형을 틀렸다면 해설 ①만 읽고 쌍둥이로</small></div><div class="q" id="q3"><span class="qn">3.</span><span class="rung r3">기출 원형</span>그림은 가상 공간의 특성을 설명한 카드이다. (가)~(다)에 해당하는 특성을 바르게 짝지은 것은?<span class="src">Ⅱ-3 가상 공간 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 87.6" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="8.0" y="4.0" width="99.3" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="8.0" y="4.0" width="99.3" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="8.0" y="14.0" width="99.3" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="57.7" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(가)</text><text class="tl" x="15.0" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">신원이 드러나지</text><text class="tl" x="15.0" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">않은 채 글을 쓸 수</text><text class="tl" x="15.0" y="59.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">있다.</text><rect x="115.3" y="4.0" width="99.3" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="115.3" y="4.0" width="99.3" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="115.3" y="14.0" width="99.3" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="165.0" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(나)</text><text class="tl" x="122.3" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">장소와 시간의 제약</text><text class="tl" x="122.3" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">없이 세계 어디와도</text><text class="tl" x="122.3" y="59.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">연결된다.</text><rect x="222.7" y="4.0" width="99.3" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="222.7" y="4.0" width="99.3" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="222.7" y="14.0" width="99.3" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="272.3" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(다)</text><text class="tl" x="229.7" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">한번 올린 글은</text><text class="tl" x="229.7" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">지워도 캡처 등으로</text><text class="tl" x="229.7" y="59.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">오래 남는다.</text></svg></div><div class="cho c1"><span>① (가) 개방성 / (나) 익명성 / (다) 빠른 전파 · 확산</span><span>② (가) 익명성 / (나) 시간 · 공간을 넘어섬 / (다) 기록이 오래 남음</span><span>③ (가) 시간 · 공간을 넘어섬 / (나) 빠른 전파 · 확산 / (다) 익명성</span><span>④ (가) 기록이 오래 남음 / (나) 개방성 / (다) 익명성</span><span>⑤ (가) 빠른 전파 · 확산 / (나) 기록이 오래 남음 / (다) 시간 · 공간을 넘어섬</span></div></div><div class="q" id="q4"><span class="qn">4.</span><span class="rung r2">쌍둥이 · 같은 개념 다른 자료</span>다음 게시판에서 상대를 깎아내리는 댓글이 쉽게 달린 까닭과 가장 관련이 깊은 가상 공간의 특성은?<span class="src">Ⅱ-3 가상 공간 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 166.6" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="2.0" y="2.0" width="326.0" height="162.6" rx="12" stroke="#6b7785" stroke-width="1.6" fill="#ffffff" fill-opacity="1"/><rect x="2.0" y="2.0" width="326.0" height="22.0" rx="12" stroke="#6b7785" stroke-width="0" fill="#e9eef4" fill-opacity="1"/><rect x="2.0" y="14.0" width="326.0" height="10.0" rx="0" stroke="#6b7785" stroke-width="0" fill="#e9eef4" fill-opacity="1"/><line class="" x1="2.0" y1="24.0" x2="328.0" y2="24.0" stroke="#6b7785" stroke-width="1" stroke-linecap="round"/><text class="tl" x="165.0" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">자유 게시판</text><rect x="10.0" y="30.0" width="310.0" height="43.9" rx="5" stroke="#b8c2cc" stroke-width="1" fill="#f7f9fc" fill-opacity="1"/><circle cx="23.0" cy="42.0" r="7.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="35.0" y="42.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">글쓴이</text><text class="tl" x="20.0" y="60.2" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">발표 준비가 너무 힘들어요. 다들 어떻게 하세요?</text><circle cx="20.0" cy="90.9" r="7.0" stroke="#888" stroke-width="1" fill="#e8edf3" fill-opacity="1"/><text class="tl" x="34.0" y="86.9" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#333" style="font-weight:700;">ㅇㅇ</text><text class="tl" x="34.0" y="102.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">이런 글 올리는 애는 진짜 한심하다.</text><line class="" x1="30.0" y1="116.2" x2="320.0" y2="116.2" stroke="#e3e6ea" stroke-width="0.8" stroke-linecap="round"/><circle cx="20.0" cy="129.7" r="7.0" stroke="#888" stroke-width="1" fill="#e8edf3" fill-opacity="1"/><text class="tl" x="34.0" y="125.7" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#333" style="font-weight:700;">ㅁㅁ</text><text class="tl" x="34.0" y="140.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">ㅋㅋ 누군지 몰라도 글 수준이 보인다.</text><line class="" x1="30.0" y1="155.1" x2="320.0" y2="155.1" stroke="#e3e6ea" stroke-width="0.8" stroke-linecap="round"/></svg></div><div class="cho c2"><span>① 익명성</span><span>② 개방성</span><span>③ 시간 · 공간을 넘어섬</span><span>④ 빠른 전파 · 확산</span><span>⑤ 기록이 오래 남음</span></div></div><div class="secb">④ 복합 쌍둥이 — [보기] · 대화 3단계 소거법<small>동그라미 → O/X → 극단어 · 이기적 이유 지우기</small></div><div class="q" id="q5"><span class="qn">5.</span><span class="rung ch">복합 · 3단계 소거법</span>다음 표는 가상 공간에서 있었던 사례이다. 사례와 도덕 원칙을 연결한 내용 가운데 옳은 것만을 [보기]에서 있는 대로 고른 것은?<span class="src">Ⅱ-3 가상 공간 · 기출유형</span><div class="fig"><table class="dtab"><tr><th>사례</th><th>행동</th></tr><tr><td>(가)</td><td>돈을 내야 하는 음원을 허락 없이 내려받아 친구들에게 나누어 줌</td></tr><tr><td>(나)</td><td>출처를 확인하지 않은 소문 글을 여러 단체 대화방에 퍼 나름</td></tr><tr><td>(다)</td><td>익명 게시판에 쓴 글이니 그 결과는 나와 상관없다고 생각함</td></tr><tr><td>(라)</td><td>댓글로 상대의 외모를 놀리는 말을 적음</td></tr></table></div><div class="bogi"><span class="bl">보기</span>ㄱ. (가)는 남의 저작물을 존중하지 않는 행동이므로 <b>정의</b> 원칙과 관련된다.<br>ㄴ. (나)는 남에게 피해를 줄 수 있으므로 <b>해악 금지</b> 원칙과 관련된다.<br>ㄷ. (다)는 자신이 쓴 글의 결과에 책임지는 태도이므로 <b>책임</b> 원칙을 잘 지킨 것이다.<br>ㄹ. (라)는 상대의 인격을 존중하지 않는 행동이므로 <b>존중</b> 원칙과 관련된다.</div><div class="cho c3"><span>① ㄱ, ㄴ</span><span>② ㄱ, ㄷ</span><span>③ ㄴ, ㄹ</span><span>④ ㄱ, ㄴ, ㄹ</span><span>⑤ ㄷ, ㄹ</span></div></div><div class="q" id="q6"><span class="qn">6.</span><span class="rung r2">쌍둥이 · 같은 개념 다른 자료</span>다음은 단체 대화방의 대화이다. 이 상황에 대해 바르게 말한 학생만을 있는 대로 고른 것은?<span class="src">Ⅱ-3 가상 공간 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 177.4" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="2.0" y="2.0" width="326.0" height="173.4" rx="12" stroke="#6b7785" stroke-width="1.6" fill="#ffffff" fill-opacity="1"/><rect x="2.0" y="2.0" width="326.0" height="22.0" rx="12" stroke="#6b7785" stroke-width="0" fill="#e9eef4" fill-opacity="1"/><rect x="2.0" y="14.0" width="326.0" height="10.0" rx="0" stroke="#6b7785" stroke-width="0" fill="#e9eef4" fill-opacity="1"/><line class="" x1="2.0" y1="24.0" x2="328.0" y2="24.0" stroke="#6b7785" stroke-width="1" stroke-linecap="round"/><text class="tl" x="165.0" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">단체 대화방</text><circle cx="19.0" cy="39.0" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="34.0" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">은서</text><rect x="32.0" y="41.0" width="234.1" height="37.7" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="52.5" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">준이만 빼고 우리끼리 새 방 만들자. 걔 말</text><text class="tl" x="39.0" y="66.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">너무 많아.</text><circle cx="19.0" cy="94.7" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="89.7" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">민지</text><rect x="32.0" y="96.7" width="192.1" height="23.9" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="108.2" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">ㅋㅋ 좋아. 준이한테는 말하지 말자.</text><circle cx="19.0" cy="136.6" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="131.6" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">준이</text><rect x="32.0" y="138.6" width="164.6" height="23.9" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="150.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">왜 나만 빼? 나 뭐 잘못했어?</text></svg></div><div class="bogi"><span class="bl">보기</span>갑: 준이를 대화방에서 빼자는 것은 상대의 인격을 존중하지 않는 행동이므로 <b>존중</b> 원칙에 어긋난다.<br>을: 여럿이 그렇게 하니까 나도 준이를 빼는 것이 친구 사이의 <b>책임</b> 있는 행동이다.<br>병: 나만 가만히 있으면 내가 피해를 보지 않으니, 대화방 일에 상관하지 않는 것이 가장 이롭다.<br>정: 준이가 상처받지 않도록 말리고 함께 따돌리지 않는 것은 <b>해악 금지</b> 원칙을 실천하는 것이다.</div><div class="cho c3"><span>① 갑, 을</span><span>② 을, 병</span><span>③ 갑, 정</span><span>④ 병, 정</span><span>⑤ 갑, 병, 정</span></div></div></div>
+<div class="ans-wrap" id="answers"><div class="ans">
+<div class="ahead"><h1>Day 2 · Ⅱ-3 가상 공간에서 타인을 어떻게 대해야 할까? · 정답 및 해설</h1><p>쉬운 확보 2 · 쌍둥이 1쌍 · 복합 쌍둥이 1쌍 (20분)</p></div>
+<div class="how">각 문제는 ① 문제 이해 → ② 단계별 풀이(‘다음 단계 ▶’를 눌러 한 단계씩, 그림도 함께 움직임) → ③ 틀렸다면 여기! → ④ 핵심 개념 순서입니다. 먼저 스스로 풀고, 막히면 한 단계만 열어 본 뒤 다시 풀어 보세요.</div>
+<h2 class="ah">한눈에 보는 정답표</h2><table class="akey"><tr><th>번호</th><th>정답</th><th>번호</th><th>정답</th><th>번호</th><th>정답</th><th>번호</th><th>정답</th></tr><tr><td><a href="#a1">1</a></td><td>① 빠른 전파 · 확산</td><td><a href="#a2">2</a></td><td>⑤ 책임</td><td><a href="#a3">3</a></td><td>②</td><td><a href="#a4">4</a></td><td>① 익명성</td></tr><tr><td><a href="#a5">5</a></td><td>④ ㄱ, ㄴ, ㄹ</td><td><a href="#a6">6</a></td><td>③ 갑, 정</td></tr></table>
+<h2 class="ah">② 쉬운 확보 — 개념 하나로 바로 맞히는 문제</h2><div class="ex" id="a1"><div class="exh">
+<div class="eh"><span class="no">1번</span><span class="tag">가상 공간의 특성 (뜻 찾기)</span><span class="tag">Ⅱ-3 가상 공간 · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ① 빠른 전파 · 확산</span></div>
+<div class="qtext">가상 공간의 특성 가운데 <b>한 사람이 올린 글이 짧은 시간 안에 여러 사람에게 빠르게 퍼져 나가는 특성</b>을 무엇이라고 하는가?<div class="cho"><span>① 빠른 전파 · 확산</span><span>② 익명성</span><span>③ 개방성</span><span>④ 시간 · 공간을 넘어섬</span><span>⑤ 기록이 오래 남음</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 한 사람의 글이 짧은 시간 안에 여러 사람에게 퍼지는 모습에 대한 설명</li><li>묻는 것: 가상 공간의 특성 중 <span class="box">이 특성의 이름</span></li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">핵심 낱말 찾기</span>'짧은 시간 안에', '여러 사람에게', '빠르게 퍼져' → 전달되는 <b>속도와 범위</b>에 관한 특성</li><li><span class="sh">정답 고르기</span>① <b>빠른 전파 · 확산</b> → 짧은 시간에 많은 사람에게 퍼지는 특성 (정답)</li><li><span class="sh">나머지 지우기</span>② 익명성 = 신원이 드러나지 않음 · ③ 개방성 = 누구나 쉽게 접근함 · ④ 시간 · 공간을 넘어섬 = 장소와 시간의 제약이 없음 · ⑤ 기록이 오래 남음 = 한번 남은 자료가 계속 남음</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②를 골랐다면 '익명성'을 '퍼짐'과 연결한 것입니다. 익명성은 <b>글쓴이의 신원이 드러나지 않는 특성</b>이에요. ③ 개방성은 '누구나 볼 수 있다'는 뜻이고, 퍼지는 속도를 말하는 낱말은 <b>빠른 전파 · 확산</b>입니다. 다섯 특성은 '익명성(누가) · 개방성(누구나) · 시공간 초월(어디서) · 빠른 전파(얼마나 빨리) · 기록(얼마나 오래)'로 외우세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>가상 공간의 특성</b><span class="kf"><b>익명성</b> · <b>개방성</b> · <b>시공간을 넘어섬</b>: 신원이 드러나지 않고, 누구나 쉽게 접근하며, 장소와 시간의 제약이 없다</span><span class="kf"><b>빠른 전파 · 확산</b> · <b>기록이 오래 남음</b>: 짧은 시간에 많은 사람에게 퍼지고, 지워도 남아 되돌리기 어렵다</span><span class="km">외우는 법 · '익명(누가) · 개방(누구나) · 시공간(어디서) · 전파(얼마나 빨리) · 기록(얼마나 오래)'</span></div></div>
+</div></div></div><div class="ex" id="a2"><div class="exh">
+<div class="eh"><span class="no">2번</span><span class="tag">가상 공간의 도덕 원칙 (대화 · 판단)</span><span class="tag">Ⅱ-3 가상 공간 · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ⑤ 책임</span></div>
+<div class="qtext">다음 대화에서 교사가 강조한 가상 공간의 도덕 원칙으로 가장 적절한 것은?<div class="cho"><span>① 존중</span><span>② 정의</span><span>③ 해악 금지</span><span>④ 네티켓</span><span>⑤ 책임</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 교사의 말(글과 행동의 결과를 먼저 생각하라)과 학생이 정리한 말(결과는 내가 감당한다)</li><li>묻는 것: 교사가 강조한 가상 공간의 도덕 원칙 — <span class="box">내 글 · 행동의 결과를 지는 원칙</span></li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">교사 말의 핵심</span>'오래 남는다', '결과를 먼저 생각해 보렴' → 말과 행동의 <b>결과</b>를 강조한다</li><li><span class="sh">학생의 정리</span>'결과는 내가 감당한다' → <b>내가 한 행동의 결과를 내가 진다</b>는 뜻</li><li><span class="sh">선택지 대조</span>내 글 · 행동의 결과에 대한 책임 → <b>책임</b> (⑤). ③ 해악 금지는 '남에게 피해를 주지 않음'이고, ④ 네티켓은 온라인 예절이라 원칙 이름이 아니다</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">③ 해악 금지를 골랐다면 '남에게 피해를 주면 안 된다'를 떠올린 것입니다. 교사의 말은 <b>피해를 주지 말라</b>가 아니라 <b>내가 한 말과 행동의 결과를 내가 감당하라</b>는 말입니다. 원칙 네 개는 '존중 = 인격 · 사생활', '책임 = 내 글 · 행동의 결과', '정의 = 남의 권리 · 저작물', '해악 금지 = 피해 주지 않기'로 외우세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>가상 공간에서 지킬 도덕 원칙 4가지</b><span class="kf"><b>존중</b>: 타인의 인격과 사생활을 존중한다 · <b>책임</b>: 내 글과 행동의 결과를 내가 감당한다</span><span class="kf"><b>정의</b>: 공정하게 행동하고 남의 권리 · 저작물을 존중한다 · <b>해악 금지</b>: 남에게 피해를 주지 않는다</span><span class="km">외우는 법 · '존(사람) · 책(결과) · 정(권리) · 해(피해)'</span></div><div><b>네티켓 · 디지털 시민성</b><span class="kf"><b>네티켓</b>: 온라인에서 지켜야 할 예절, 상대를 존중하는 말과 행동</span><span class="kf"><b>디지털 시민성</b>: 가상 공간에서도 책임 있는 시민으로서 권리와 책임을 함께 지키는 자세</span><span class="km">외우는 법 · '예절(네티켓) + 책임 있는 시민(디지털 시민성)'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 147.6" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><circle cx="22.0" cy="16.0" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,40.8 Q10.8,26.0 22.0,26.0 Q33.2,26.0 34.0,40.8 Z" stroke="#444" stroke-width="1.2" fill="#7aa6d8" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="47.8" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">교사</text><rect x="52.0" y="4.0" width="274.0" height="55.6" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,14.0 43.0,19.0 52.5,25.0" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="15.0" x2="52.6" y2="24.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="16.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">온라인에 쓴 글은 많은 사람이 보고 오래 남아. 글을</text><text class="tl" x="60.0" y="31.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">올리기 전에 내 말과 행동이 어떤 결과를 가져올지 먼저</text><text class="tl" x="60.0" y="45.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">생각해 보렴.</text><circle cx="22.0" cy="91.6" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,116.4 Q10.8,101.6 22.0,101.6 Q33.2,101.6 34.0,116.4 Z" stroke="#444" stroke-width="1.2" fill="#e39a4a" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="123.4" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">학생</text><rect x="52.0" y="79.6" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,89.6 43.0,94.6 52.5,100.6" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="90.6" x2="52.6" y2="99.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="93.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">그러니까 내가 쓴 글의 결과는 내가 감당해야 한다는</text><text class="tl" x="60.0" y="108.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">말씀이시군요.</text><g class="ov" data-s="1" data-a="pop"><rect x="50.0" y="2.0" width="278.0" height="59.6" rx="8" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="201.3" y="62.4" width="122.7" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="206.3" y="70.6" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">행동의 결과를 먼저 생각</text></g><g class="ov" data-s="2" data-a="pop"><rect x="50.0" y="77.6" width="278.0" height="48.0" rx="8" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="235.7" y="126.4" width="88.3" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="240.7" y="134.6" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">결과를 내가 감당</text></g></svg></div></div></div><h2 class="ah">③ 쌍둥이 — 기출 원형 → 쌍둥이</h2><div class="ex" id="a3"><div class="exh">
+<div class="eh"><span class="no">3번</span><span class="tag">가상 공간의 특성 (카드 짝짓기)</span><span class="tag">Ⅱ-3 가상 공간 · 기출유형</span><span class="tag">기출 원형</span><span class="ok">정답 ②</span></div>
+<div class="qtext">그림은 가상 공간의 특성을 설명한 카드이다. (가)~(다)에 해당하는 특성을 바르게 짝지은 것은?<div class="cho"><span>① (가) 개방성 / (나) 익명성 / (다) 빠른 전파 · 확산</span><span>② (가) 익명성 / (나) 시간 · 공간을 넘어섬 / (다) 기록이 오래 남음</span><span>③ (가) 시간 · 공간을 넘어섬 / (나) 빠른 전파 · 확산 / (다) 익명성</span><span>④ (가) 기록이 오래 남음 / (나) 개방성 / (다) 익명성</span><span>⑤ (가) 빠른 전파 · 확산 / (나) 기록이 오래 남음 / (다) 시간 · 공간을 넘어섬</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 가상 공간의 특성을 설명한 카드 세 장 (가) (나) (다)</li><li>묻는 것: 각 카드가 가리키는 특성을 <span class="box">짝을 맞춰</span> 고르기</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">(가) 판정</span>'신원이 드러나지 않은 채' → 누가 썼는지 알기 어려움 = <b>익명성</b></li><li><span class="sh">(나) 판정</span>'장소와 시간의 제약 없이 세계 어디와도' → <b>시간 · 공간을 넘어섬</b></li><li><span class="sh">(다) 판정 → 짝 고르기</span>'지워도 캡처 등으로 오래 남는다' → <b>기록이 오래 남음</b>. 세 특성이 모두 맞는 ②가 정답</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①이나 ③을 골랐다면 '익명'과 '개방'을, 또는 '전파'와 '시공간'을 섞은 것입니다. 개방성은 <b>누구나 쉽게 접근한다</b>는 뜻이고, 익명성은 <b>신원이 드러나지 않는다</b>는 뜻이에요. 빠른 전파 · 확산은 <b>짧은 시간에 퍼지는 속도</b>, 기록이 오래 남음은 <b>지워도 남는 것</b>입니다. 카드를 한 장씩 낱말로 바꾼 뒤 짝을 맞추세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>가상 공간의 특성</b><span class="kf"><b>익명성</b> · <b>개방성</b> · <b>시공간을 넘어섬</b>: 신원이 드러나지 않고, 누구나 쉽게 접근하며, 장소와 시간의 제약이 없다</span><span class="kf"><b>빠른 전파 · 확산</b> · <b>기록이 오래 남음</b>: 짧은 시간에 많은 사람에게 퍼지고, 지워도 남아 되돌리기 어렵다</span><span class="km">외우는 법 · '익명(누가) · 개방(누구나) · 시공간(어디서) · 전파(얼마나 빨리) · 기록(얼마나 오래)'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 103.6" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="8.0" y="4.0" width="99.3" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="8.0" y="4.0" width="99.3" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="8.0" y="14.0" width="99.3" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="57.7" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(가)</text><text class="tl" x="15.0" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">신원이 드러나지</text><text class="tl" x="15.0" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">않은 채 글을 쓸 수</text><text class="tl" x="15.0" y="59.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">있다.</text><rect x="115.3" y="4.0" width="99.3" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="115.3" y="4.0" width="99.3" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="115.3" y="14.0" width="99.3" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="165.0" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(나)</text><text class="tl" x="122.3" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">장소와 시간의 제약</text><text class="tl" x="122.3" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">없이 세계 어디와도</text><text class="tl" x="122.3" y="59.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">연결된다.</text><rect x="222.7" y="4.0" width="99.3" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="222.7" y="4.0" width="99.3" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="222.7" y="14.0" width="99.3" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="272.3" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(다)</text><text class="tl" x="229.7" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">한번 올린 글은</text><text class="tl" x="229.7" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">지워도 캡처 등으로</text><text class="tl" x="229.7" y="59.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">오래 남는다.</text><g class="ov" data-s="1" data-a="pop"><rect x="6.0" y="2.0" width="103.3" height="75.6" rx="7" stroke="#e5383b" stroke-width="2" fill="none" fill-opacity="1"/><text class="tl" x="57.7" y="86.6" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">익명성</text></g><g class="ov" data-s="2" data-a="pop"><rect x="113.3" y="2.0" width="103.3" height="75.6" rx="7" stroke="#e5383b" stroke-width="2" fill="none" fill-opacity="1"/><text class="tl" x="165.0" y="86.6" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">시간 · 공간을 넘어섬</text></g><g class="ov" data-s="3" data-a="pop"><rect x="220.7" y="2.0" width="103.3" height="75.6" rx="7" stroke="#e5383b" stroke-width="2" fill="none" fill-opacity="1"/><text class="tl" x="272.3" y="86.6" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">기록이 오래 남음</text></g></svg></div></div></div><div class="ex" id="a4"><div class="exh">
+<div class="eh"><span class="no">4번</span><span class="tag">자유 게시판 악성 댓글 (쌍둥이)</span><span class="tag">Ⅱ-3 가상 공간 · 기출유형</span><span class="tag">쌍둥이 · 같은 개념 다른 자료</span><span class="ok">정답 ① 익명성</span></div>
+<div class="qtext">다음 게시판에서 상대를 깎아내리는 댓글이 쉽게 달린 까닭과 가장 관련이 깊은 가상 공간의 특성은?<div class="cho"><span>① 익명성</span><span>② 개방성</span><span>③ 시간 · 공간을 넘어섬</span><span>④ 빠른 전파 · 확산</span><span>⑤ 기록이 오래 남음</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 신원이 드러나지 않는 게시판 글 한 개와 상대를 깎아내리는 댓글 두 개</li><li>묻는 것: 악성 댓글이 쉽게 달린 <span class="box">까닭</span>과 관련된 특성 — 댓글 작성자 표시를 본다</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">작성자 확인</span>글쓴이와 댓글 작성자가 'ㅇㅇ · ㅁㅁ'으로만 표시되어 누가 썼는지 신원이 드러나지 않는다</li><li><span class="sh">댓글 확인</span>'한심하다', '글 수준이 보인다' → 상대를 깎아내리는 <b>악성 댓글</b>. 자신이 누구인지 드러나지 않아 책임을 덜 느꼈을 것이다</li><li><span class="sh">선택지 대조</span><b>익명성</b>(①) = 신원이 드러나지 않음 → 정답. ② 개방성은 누구나 볼 수 있다는 뜻이라 함부로 쓰게 된 까닭이 아니다</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②를 골랐다면 '많은 사람이 본다'를 떠올린 것입니다. 글이 많이 보이는 것(개방성)과 <b>내가 누군지 숨기고 함부로 쓰게 되는 것</b>(익명성)은 다릅니다. ⑤ 기록이 오래 남음은 지워도 남는 특성이에요. 이 문제의 핵심은 '책임 없이 쓰게 되는 이유'입니다. '신원 비공개 → 책임 의식 약화 → 악성 댓글'의 흐름으로 외우세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>가상 공간의 특성</b><span class="kf"><b>익명성</b> · <b>개방성</b> · <b>시공간을 넘어섬</b>: 신원이 드러나지 않고, 누구나 쉽게 접근하며, 장소와 시간의 제약이 없다</span><span class="kf"><b>빠른 전파 · 확산</b> · <b>기록이 오래 남음</b>: 짧은 시간에 많은 사람에게 퍼지고, 지워도 남아 되돌리기 어렵다</span><span class="km">외우는 법 · '익명(누가) · 개방(누구나) · 시공간(어디서) · 전파(얼마나 빨리) · 기록(얼마나 오래)'</span></div><div><b>사이버 폭력 (악성 댓글 · 사이버 따돌림 · 명예 훼손)</b><span class="kf"><b>악성 댓글</b>: 익명을 이용해 상대를 깎아내리는 말 · <b>사이버 따돌림</b>: 대화방 등에서 특정인을 빼고 함께 무시하는 행동</span><span class="kf"><b>명예 훼손</b>: 근거 없이 남의 평판을 떨어뜨리는 행동 → 가상 공간의 폭력도 현실의 폭력처럼 깊은 상처를 준다</span><span class="km">외우는 법 · '익명 → 책임 없는 말 → 상처'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 199.6" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="2.0" y="2.0" width="326.0" height="195.6" rx="12" stroke="#6b7785" stroke-width="1.6" fill="#ffffff" fill-opacity="1"/><rect x="2.0" y="2.0" width="326.0" height="22.0" rx="12" stroke="#6b7785" stroke-width="0" fill="#e9eef4" fill-opacity="1"/><rect x="2.0" y="14.0" width="326.0" height="10.0" rx="0" stroke="#6b7785" stroke-width="0" fill="#e9eef4" fill-opacity="1"/><line class="" x1="2.0" y1="24.0" x2="328.0" y2="24.0" stroke="#6b7785" stroke-width="1" stroke-linecap="round"/><text class="tl" x="165.0" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">자유 게시판</text><rect x="10.0" y="30.0" width="310.0" height="43.9" rx="5" stroke="#b8c2cc" stroke-width="1" fill="#f7f9fc" fill-opacity="1"/><circle cx="23.0" cy="42.0" r="7.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="35.0" y="42.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">글쓴이</text><text class="tl" x="20.0" y="60.2" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">발표 준비가 너무 힘들어요. 다들 어떻게 하세요?</text><circle cx="20.0" cy="101.9" r="7.0" stroke="#888" stroke-width="1" fill="#e8edf3" fill-opacity="1"/><text class="tl" x="34.0" y="97.9" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#333" style="font-weight:700;">ㅇㅇ</text><text class="tl" x="34.0" y="113.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">이런 글 올리는 애는 진짜 한심하다.</text><line class="" x1="30.0" y1="132.7" x2="320.0" y2="132.7" stroke="#e3e6ea" stroke-width="0.8" stroke-linecap="round"/><circle cx="20.0" cy="151.7" r="7.0" stroke="#888" stroke-width="1" fill="#e8edf3" fill-opacity="1"/><text class="tl" x="34.0" y="147.7" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#333" style="font-weight:700;">ㅁㅁ</text><text class="tl" x="34.0" y="162.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">ㅋㅋ 누군지 몰라도 글 수준이 보인다.</text><line class="" x1="30.0" y1="182.6" x2="320.0" y2="182.6" stroke="#e3e6ea" stroke-width="0.8" stroke-linecap="round"/><g class="ov" data-s="1" data-a="pop"><rect x="8.0" y="28.0" width="314.0" height="47.9" rx="7" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="153.4" y="74.7" width="166.6" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="158.4" y="82.9" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">누가 썼는지 신원이 드러나지 않음</text></g><g class="ov" data-s="2" data-a="pop"><rect x="28.0" y="87.9" width="294.0" height="35.9" rx="7" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="178.3" y="122.6" width="141.7" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="183.3" y="130.7" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">상대를 깎아내리는 악성 댓글</text></g></svg></div></div></div><h2 class="ah">④ 복합 쌍둥이 — [보기] · 대화 3단계 소거법</h2><div class="ex" id="a5"><div class="exh">
+<div class="eh"><span class="no">5번</span><span class="tag">사례와 도덕 원칙 연결 ([보기] 소거법)</span><span class="tag">Ⅱ-3 가상 공간 · 기출유형</span><span class="tag">복합 · 3단계 소거법</span><span class="ok">정답 ④ ㄱ, ㄴ, ㄹ</span></div>
+<div class="qtext">다음 표는 가상 공간에서 있었던 사례이다. 사례와 도덕 원칙을 연결한 내용 가운데 옳은 것만을 [보기]에서 있는 대로 고른 것은?<div class="bogi"><span class="bl">보기</span>ㄱ. (가)는 남의 저작물을 존중하지 않는 행동이므로 <b>정의</b> 원칙과 관련된다.<br>ㄴ. (나)는 남에게 피해를 줄 수 있으므로 <b>해악 금지</b> 원칙과 관련된다.<br>ㄷ. (다)는 자신이 쓴 글의 결과에 책임지는 태도이므로 <b>책임</b> 원칙을 잘 지킨 것이다.<br>ㄹ. (라)는 상대의 인격을 존중하지 않는 행동이므로 <b>존중</b> 원칙과 관련된다.</div><div class="cho"><span>① ㄱ, ㄴ</span><span>② ㄱ, ㄷ</span><span>③ ㄴ, ㄹ</span><span>④ ㄱ, ㄴ, ㄹ</span><span>⑤ ㄷ, ㄹ</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 사례 (가)~(라)의 행동과 [보기] ㄱ~ㄹ의 원칙 연결 문장</li><li>묻는 것: 옳은 것만 <span class="box">있는 대로</span> — ㄱ ~ ㄹ을 하나씩 O / X로 판정</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">ㄱ · ㄴ 판정 — 사례와 원칙</span>(가) 남의 음원을 허락 없이 나누기 → <b>정의</b>(남의 권리 · 저작물 존중) → ㄱ <b>O</b> / (나) 확인 안 한 소문 퍼 나르기 → <b>해악 금지</b> → ㄴ <b>O</b></li><li><span class="sh">ㄷ 판정 — 이기적 생각</span>(다) '결과는 나와 상관없다'는 책임을 피하는 태도 → <b>책임 원칙에 어긋난다</b> → ㄷ <b>X</b> (②·⑤ 지우기)</li><li><span class="sh">ㄹ 판정 → 고르기</span>(라) 상대의 외모를 놀림 → <b>존중</b> 원칙 위반 → ㄹ <b>O</b> → ㄱ, ㄴ, ㄹ (④). ①은 ㄹ을 빠뜨렸다</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②나 ⑤를 골랐다면 ㄷ을 맞다고 본 것입니다. 익명이라 <b>결과가 나와 상관없다</b>는 생각은 책임 원칙과 반대입니다(함정 ④ 이기적 이유). ①이나 ③을 골랐다면 ㄹ(상대 인격 존중)이나 ㄱ(저작물 존중)을 빼먹은 것이에요. 네 원칙은 <b>존중</b>(인격 · 사생활), <b>책임</b>(내 글 · 행동의 결과), <b>정의</b>(남의 권리 · 저작물), <b>해악 금지</b>(피해 주지 않기)입니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>가상 공간에서 지킬 도덕 원칙 4가지</b><span class="kf"><b>존중</b>: 타인의 인격과 사생활을 존중한다 · <b>책임</b>: 내 글과 행동의 결과를 내가 감당한다</span><span class="kf"><b>정의</b>: 공정하게 행동하고 남의 권리 · 저작물을 존중한다 · <b>해악 금지</b>: 남에게 피해를 주지 않는다</span><span class="km">외우는 법 · '존(사람) · 책(결과) · 정(권리) · 해(피해)'</span></div><div><b>저작물 바르게 쓰기 (저작권 · 출처 표시)</b><span class="kf"><b>저작권</b>: 음악 · 영화 · 글 · 사진 같은 저작물은 만든 사람의 권리이므로, 허락 없이 내려받거나 나누면 침해다</span><span class="kf"><b>바르게 쓰기</b>: 허락을 받고, 출처를 밝히며, 필요한 만큼만 인용한다</span><span class="km">외우는 법 · '허락 · 출처 · 필요한 만큼'</span></div><div><b>미디어 리터러시 (정보의 출처 · 사실 확인)</b><span class="kf">정보를 받으면 <b>출처가 어디인지, 사실인지</b> 먼저 확인하고, 근거 없는 내용은 퍼 나르지 않는다</span><span class="kf"><b>허위 정보(가짜 뉴스)</b>는 빠르게 퍼지고 되돌리기 어려우므로, 공유하기 전에 멈춘다</span><span class="km">외우는 법 · '출처 → 사실 → 그다음 공유'</span></div></div>
+</div><div class="fx"><table class="dtab"><tr><th>사례</th><th>행동</th></tr><tr><td>(가)</td><td>돈을 내야 하는 음원을 허락 없이 내려받아 친구들에게 나누어 줌<span class="ov dtm" data-s="1">정의 (저작물)</span></td></tr><tr><td>(나)</td><td>출처를 확인하지 않은 소문 글을 여러 단체 대화방에 퍼 나름<span class="ov dtm" data-s="1">해악 금지</span></td></tr><tr><td>(다)</td><td>익명 게시판에 쓴 글이니 그 결과는 나와 상관없다고 생각함<span class="ov dtm" data-s="2">책임 위반</span></td></tr><tr><td>(라)</td><td>댓글로 상대의 외모를 놀리는 말을 적음<span class="ov dtm" data-s="3">존중 위반</span></td></tr></table></div></div></div><div class="ex" id="a6"><div class="exh">
+<div class="eh"><span class="no">6번</span><span class="tag">단체 대화방 따돌림 (학생 의견 고르기)</span><span class="tag">Ⅱ-3 가상 공간 · 기출유형</span><span class="tag">쌍둥이 · 같은 개념 다른 자료</span><span class="ok">정답 ③ 갑, 정</span></div>
+<div class="qtext">다음은 단체 대화방의 대화이다. 이 상황에 대해 바르게 말한 학생만을 있는 대로 고른 것은?<div class="bogi"><span class="bl">보기</span>갑: 준이를 대화방에서 빼자는 것은 상대의 인격을 존중하지 않는 행동이므로 <b>존중</b> 원칙에 어긋난다.<br>을: 여럿이 그렇게 하니까 나도 준이를 빼는 것이 친구 사이의 <b>책임</b> 있는 행동이다.<br>병: 나만 가만히 있으면 내가 피해를 보지 않으니, 대화방 일에 상관하지 않는 것이 가장 이롭다.<br>정: 준이가 상처받지 않도록 말리고 함께 따돌리지 않는 것은 <b>해악 금지</b> 원칙을 실천하는 것이다.</div><div class="cho"><span>① 갑, 을</span><span>② 을, 병</span><span>③ 갑, 정</span><span>④ 병, 정</span><span>⑤ 갑, 병, 정</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 은서와 민지가 준이를 대화방에서 빼자고 정하고, 준이가 상처받는 상황과 네 학생의 의견</li><li>묻는 것: 바르게 말한 학생을 <span class="box">있는 대로</span> — 이름 옆에 O / X를 먼저 적기</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">갑 판정</span>준이의 인격을 존중하지 않는 행동이라는 말은 맞다 → 갑 <b>O</b></li><li><span class="sh">을 · 병 판정</span>을: '여럿이 그러니까'는 <b>집단을 따라 하는 것</b> → 책임 있는 행동이 아니다 → 을 <b>X</b> / 병: 내가 피해 보지 않으려는 <b>이기적 이유</b> → 병 <b>X</b></li><li><span class="sh">정 판정 → 고르기</span>정: 준이를 말리고 함께 따돌리지 않음 → <b>해악 금지</b> 실천 → 정 <b>O</b> → 갑, 정 (③)</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①이나 ⑤를 골랐다면 을이나 병의 말을 맞다고 본 것입니다. '여럿이 그러니까', '나만 피해 보지 않으면'처럼 <b>집단을 따라 하거나 나의 이익만 생각하는 말</b>은 도덕적 근거가 되지 않습니다(함정 ④ 이기적 이유). 단체 대화방에서 한 사람을 빼는 일은 상대의 <b>인격을 존중하지 않고 상처를 주는</b> 행동이에요. 이름 옆에 O / X를 다 적은 뒤에 선택지를 보세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>사이버 폭력 (악성 댓글 · 사이버 따돌림 · 명예 훼손)</b><span class="kf"><b>악성 댓글</b>: 익명을 이용해 상대를 깎아내리는 말 · <b>사이버 따돌림</b>: 대화방 등에서 특정인을 빼고 함께 무시하는 행동</span><span class="kf"><b>명예 훼손</b>: 근거 없이 남의 평판을 떨어뜨리는 행동 → 가상 공간의 폭력도 현실의 폭력처럼 깊은 상처를 준다</span><span class="km">외우는 법 · '익명 → 책임 없는 말 → 상처'</span></div><div><b>가상 공간에서 지킬 도덕 원칙 4가지</b><span class="kf"><b>존중</b>: 타인의 인격과 사생활을 존중한다 · <b>책임</b>: 내 글과 행동의 결과를 내가 감당한다</span><span class="kf"><b>정의</b>: 공정하게 행동하고 남의 권리 · 저작물을 존중한다 · <b>해악 금지</b>: 남에게 피해를 주지 않는다</span><span class="km">외우는 법 · '존(사람) · 책(결과) · 정(권리) · 해(피해)'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 210.4" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="2.0" y="2.0" width="326.0" height="206.4" rx="12" stroke="#6b7785" stroke-width="1.6" fill="#ffffff" fill-opacity="1"/><rect x="2.0" y="2.0" width="326.0" height="22.0" rx="12" stroke="#6b7785" stroke-width="0" fill="#e9eef4" fill-opacity="1"/><rect x="2.0" y="14.0" width="326.0" height="10.0" rx="0" stroke="#6b7785" stroke-width="0" fill="#e9eef4" fill-opacity="1"/><line class="" x1="2.0" y1="24.0" x2="328.0" y2="24.0" stroke="#6b7785" stroke-width="1" stroke-linecap="round"/><text class="tl" x="165.0" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">단체 대화방</text><circle cx="19.0" cy="39.0" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="34.0" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">은서</text><rect x="32.0" y="41.0" width="234.1" height="37.7" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="52.5" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">준이만 빼고 우리끼리 새 방 만들자. 걔 말</text><text class="tl" x="39.0" y="66.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">너무 많아.</text><circle cx="19.0" cy="105.7" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="100.7" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">민지</text><rect x="32.0" y="107.7" width="192.1" height="23.9" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="119.2" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">ㅋㅋ 좋아. 준이한테는 말하지 말자.</text><circle cx="19.0" cy="158.6" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="153.6" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">준이</text><rect x="32.0" y="160.6" width="164.6" height="23.9" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="172.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">왜 나만 빼? 나 뭐 잘못했어?</text><g class="ov" data-s="1" data-a="pop"><rect x="30.0" y="39.0" width="238.1" height="41.7" rx="7" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="133.9" y="79.6" width="132.2" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="138.9" y="87.7" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">한 사람을 따돌리자는 제안</text></g><g class="ov" data-s="2" data-a="pop"><rect x="30.0" y="158.6" width="168.6" height="27.9" rx="7" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="123.7" y="185.3" width="72.9" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="128.7" y="193.4" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">상처받는 사람</text></g></svg></div></div></div>
+<h2 class="ah" id="core-ans">핵심 개념 10 정답 — 매일 같은 내용</h2><table class="akey"><tr><th>번호</th><th>단원</th><th>묻는 것</th><th>정답</th></tr><tr><td>1</td><td>Ⅱ-2 우정</td><td style='text-align:left'>아리스토텔레스의 우정 세 가지와 참된 우정</td><td style='text-align:left'><b>이익 · 즐거움 · 덕에 기초한 우정 → 덕에 기초한 우정이 참된 우정(오래 간다)</b></td></tr><tr><td>2</td><td>Ⅱ-2 우정</td><td style='text-align:left'>나 전달법의 3요소</td><td style='text-align:left'><b>상대의 행동(사실) + 나의 감정 + 나의 바람 (상대를 비난하는 너 전달법 X)</b></td></tr><tr><td>3</td><td>Ⅱ-3 가상 공간</td><td style='text-align:left'>가상 공간의 특성</td><td style='text-align:left'><b>익명성 · 개방성 · 시공간을 넘어섬 · 빠른 전파 · 기록이 오래 남음</b></td></tr><tr><td>4</td><td>Ⅱ-3 가상 공간</td><td style='text-align:left'>가상 공간에서 지킬 도덕 원칙 4가지</td><td style='text-align:left'><b>존중 · 책임 · 정의 · 해악 금지</b></td></tr><tr><td>5</td><td>Ⅲ-1 인권</td><td style='text-align:left'>인간 존엄성</td><td style='text-align:left'><b>인간은 인간이라는 이유만으로 존엄하다 → 수단이 아닌 목적으로 대한다</b></td></tr><tr><td>6</td><td>Ⅲ-1 인권</td><td style='text-align:left'>인권의 특성 4가지</td><td style='text-align:left'><b>천부성(태어날 때부터) · 보편성(누구나) · 불가침성(빼앗을 수 없음) · 항구성(영원히)</b></td></tr><tr><td>7</td><td>Ⅲ-2 문화</td><td style='text-align:left'>문화를 바라보는 세 태도</td><td style='text-align:left'><b>자문화 중심주의(내 문화만 우월) · 문화 사대주의(남의 문화만 우월) · 문화 상대주의(그 사회의 맥락에서 이해)</b></td></tr><tr><td>8</td><td>Ⅲ-2 문화</td><td style='text-align:left'>문화 상대주의의 한계와 기준</td><td style='text-align:left'><b>인권 · 인간 존엄성을 해치는 문화까지 인정하지 않는다(극단적 문화 상대주의 경계) → 기준은 보편 윤리</b></td></tr><tr><td>9</td><td>Ⅲ-3 통일</td><td style='text-align:left'>분단 비용 vs 통일 비용</td><td style='text-align:left'><b>분단 비용: 소모적 · 분단이 계속되는 한 계속 / 통일 비용: 투자적 · 한시적 → 통일 후 통일 편익</b></td></tr><tr><td>10</td><td>Ⅲ-3 통일</td><td style='text-align:left'>통일이 필요한 이유</td><td style='text-align:left'><b>이산가족의 고통 해소(인도주의) · 민족 동질성 회복 · 전쟁 위협 해소(평화) · 경제 발전</b></td></tr></table>
+<h2 class="ah">오늘의 핵심 개념 카드 — 읽고, 가리고, 소리 내어 말하기</h2><div class="cards"><div class="card"><h4>가상 공간의 특성</h4><div class="kf"><b>익명성</b> · <b>개방성</b> · <b>시공간을 넘어섬</b>: 신원이 드러나지 않고, 누구나 쉽게 접근하며, 장소와 시간의 제약이 없다</div><div class="kf"><b>빠른 전파 · 확산</b> · <b>기록이 오래 남음</b>: 짧은 시간에 많은 사람에게 퍼지고, 지워도 남아 되돌리기 어렵다</div><div class="why">왜? 가상 공간은 얼굴을 보지 않고 빠르게 퍼지며 기록이 남으므로, 말과 행동의 결과가 현실보다 크고 오래 남는다.</div><div class="memo">외우는 법 · '익명(누가) · 개방(누구나) · 시공간(어디서) · 전파(얼마나 빨리) · 기록(얼마나 오래)'</div><div class="trap">함정 · 개방성(누구나 볼 수 있음)을 익명성(신원을 숨김)과 섞지 않는다.</div></div><div class="card"><h4>가상 공간에서 지킬 도덕 원칙 4가지</h4><div class="kf"><b>존중</b>: 타인의 인격과 사생활을 존중한다 · <b>책임</b>: 내 글과 행동의 결과를 내가 감당한다</div><div class="kf"><b>정의</b>: 공정하게 행동하고 남의 권리 · 저작물을 존중한다 · <b>해악 금지</b>: 남에게 피해를 주지 않는다</div><div class="why">왜? 가상 공간은 얼굴이 보이지 않아 규범이 약해지기 쉬우므로, 현실에서 지키는 도덕을 원칙으로 세워 행동의 기준으로 삼는다.</div><div class="memo">외우는 법 · '존(사람) · 책(결과) · 정(권리) · 해(피해)'</div><div class="trap">함정 · 책임(결과를 내가 감당)과 해악 금지(피해 주지 않기)를 섞지 않는다. 익명이라 책임이 없다는 생각은 틀리다.</div></div><div class="card"><h4>네티켓 · 디지털 시민성</h4><div class="kf"><b>네티켓</b>: 온라인에서 지켜야 할 예절, 상대를 존중하는 말과 행동</div><div class="kf"><b>디지털 시민성</b>: 가상 공간에서도 책임 있는 시민으로서 권리와 책임을 함께 지키는 자세</div><div class="why">왜? 가상 공간도 사회의 한 부분이므로 현실의 시민처럼 행동해야 모두가 편하게 소통할 수 있다.</div><div class="memo">외우는 법 · '예절(네티켓) + 책임 있는 시민(디지털 시민성)'</div><div class="trap">함정 · 네티켓은 예절이고 도덕 원칙 4가지와 같은 것이 아니다. 예절만 지키면 된다는 생각은 틀리다.</div></div><div class="card"><h4>사이버 폭력 (악성 댓글 · 사이버 따돌림 · 명예 훼손)</h4><div class="kf"><b>악성 댓글</b>: 익명을 이용해 상대를 깎아내리는 말 · <b>사이버 따돌림</b>: 대화방 등에서 특정인을 빼고 함께 무시하는 행동</div><div class="kf"><b>명예 훼손</b>: 근거 없이 남의 평판을 떨어뜨리는 행동 → 가상 공간의 폭력도 현실의 폭력처럼 깊은 상처를 준다</div><div class="why">왜? 얼굴이 보이지 않으면 상대의 아픔이 잘 느껴지지 않아 함부로 말하기 쉽다. 그러나 상처는 똑같이 남는다.</div><div class="memo">외우는 법 · '익명 → 책임 없는 말 → 상처'</div><div class="trap">함정 · '장난이었다', '다들 그랬다'는 이유는 사이버 폭력을 정당화하지 못한다.</div></div><div class="card"><h4>저작물 바르게 쓰기 (저작권 · 출처 표시)</h4><div class="kf"><b>저작권</b>: 음악 · 영화 · 글 · 사진 같은 저작물은 만든 사람의 권리이므로, 허락 없이 내려받거나 나누면 침해다</div><div class="kf"><b>바르게 쓰기</b>: 허락을 받고, 출처를 밝히며, 필요한 만큼만 인용한다</div><div class="why">왜? 창작자가 노력의 대가를 받을 권리를 지키고, 남의 노력을 공정하게 존중하기 위해서다.</div><div class="memo">외우는 법 · '허락 · 출처 · 필요한 만큼'</div><div class="trap">함정 · 돈을 받지 않고 나누어 주어도, 허락 없이 퍼뜨리면 저작권 침해이다.</div></div><div class="card"><h4>미디어 리터러시 (정보의 출처 · 사실 확인)</h4><div class="kf">정보를 받으면 <b>출처가 어디인지, 사실인지</b> 먼저 확인하고, 근거 없는 내용은 퍼 나르지 않는다</div><div class="kf"><b>허위 정보(가짜 뉴스)</b>는 빠르게 퍼지고 되돌리기 어려우므로, 공유하기 전에 멈춘다</div><div class="why">왜? 가상 공간에서는 누가 만든 정보인지 알기 어렵고 전파가 빠르기 때문에, 받은 사람이 비판적으로 판단해야 피해가 줄어든다.</div><div class="memo">외우는 법 · '출처 → 사실 → 그다음 공유'</div><div class="trap">함정 · '많은 사람이 공유했으니 사실이다'는 틀리다. 인기가 사실을 증명하지 않는다.</div></div></div>
+</div></div>
+<script>window.SHEET_CFG={"runHead": "중학교 1학년 도덕 · Day 2 · Ⅱ-3 가상 공간에서 타인을 어떻게 대해야 할까?", "subtitle": "쉬운 확보 2 · 쌍둥이 1쌍 · 복합 쌍둥이 1쌍 (20분)", "footL": "도덕 1학년", "openSteps": false};</script>
+<script></script>
+<script>(function () {
+  "use strict";
+  const CFG = window.SHEET_CFG || {};
+
+  /* ---------- 1. 문제지 A4 2단 배치 ---------- */
+  function paginate() {
+    const flow = document.getElementById("qflow");
+    const sheet = document.getElementById("sheet");
+    if (!flow || !sheet) return;
+    const blocks = Array.from(flow.children);
+    let pageNo = 0, page, cols, ci;
+    function newPage(first) {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      const head = first ? document.getElementById("ehead-tpl").innerHTML
+        : `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div>`;
+      page.innerHTML = head + '<div class="cols"><div class="col"></div><div class="col"></div></div>' +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      cols = page.querySelectorAll(".col");
+      ci = 0;
+    }
+    function newFull() {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      page.innerHTML = `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div><div class="fullp"></div>` +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      return page.querySelector(".fullp");
+    }
+    let first = true;
+    blocks.forEach((b) => {
+      if (b.classList.contains("fullpage")) {
+        const fp = newFull();
+        fp.appendChild(b);
+        page = null;
+        return;
+      }
+      if (!page || !cols) { newPage(first); first = false; }
+      if (b.classList.contains("colbreak") && cols[ci].children.length) { advance(); }
+      if (b.classList.contains("pagebreak") && (cols[0].children.length || cols[1].children.length)) { newPage(false); }
+      let col = cols[ci];
+      col.appendChild(b);
+      if (col.scrollHeight > col.clientHeight + 2 && col.children.length > 1) {
+        col.removeChild(b);
+        const prev = col.lastElementChild;
+        const orphan = prev && prev.classList.contains("secb") && col.children.length > 1 ? prev : null;
+        if (orphan) col.removeChild(orphan);   // 섹션 제목이 단 끝에 홀로 남지 않게 함께 이동
+        advance();
+        if (orphan) cols[ci].appendChild(orphan);
+        cols[ci].appendChild(b);
+      }
+    });
+    function advance() {
+      if (ci === 0) ci = 1; else { newPage(false); }
+    }
+    const pages = sheet.querySelectorAll(".page");
+    pages.forEach((p, i) => { const pn = p.querySelector(".pn"); if (pn) pn.textContent = `${i + 1} / ${pages.length}`; });
+    flow.remove();
+  }
+
+  /* ---------- 2. 해설 단계 재생 ---------- */
+  function setupPlayers() {
+    document.querySelectorAll(".ex").forEach((card) => {
+      const steps = Array.from(card.querySelectorAll(".steps li"));
+      const ovs = Array.from(card.querySelectorAll("[data-s]"));
+      const blks = Array.from(card.querySelectorAll(".blk"));
+      const cnt = card.querySelector(".cnt");
+      const n = steps.length;
+      let k = CFG.openSteps ? n : 0;
+      let timer = null;
+      function render() {
+        steps.forEach((li, i) => { li.classList.toggle("hid", i >= k); li.classList.toggle("cur", i === k - 1); });
+        ovs.forEach((o) => { const on = +o.dataset.s <= k; if (on && !o.classList.contains("on")) { o.classList.add("on"); } else if (!on) o.classList.remove("on"); });
+        const sortOn = ovs.some((o) => o.dataset.a === "sort" && +o.dataset.s <= k);
+        blks.forEach((g) => { g.style.transform = sortOn ? `translateX(${g.dataset.dx}px)` : "translateX(0px)"; });
+        if (cnt) cnt.textContent = `${k} / ${n} 단계`;
+      }
+      card.querySelector(".b-next")?.addEventListener("click", () => { if (k < n) { k++; render(); } });
+      card.querySelector(".b-prev")?.addEventListener("click", () => { if (k > 0) { k--; render(); } });
+      card.querySelector(".b-all")?.addEventListener("click", () => { k = n; render(); });
+      card.querySelector(".b-reset")?.addEventListener("click", () => { k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
+      card.querySelector(".b-play")?.addEventListener("click", () => {
+        if (timer) { clearInterval(timer); timer = null; return; }
+        k = 0; ovs.forEach((o) => o.classList.remove("on")); render();
+        timer = setInterval(() => { if (k >= n) { clearInterval(timer); timer = null; return; } k++; render(); }, 2200);
+      });
+      card._all = () => { k = n; render(); };
+      render();
+    });
+  }
+
+  /* ---------- 3. 인쇄 ---------- */
+  function setupPrint() {
+    const all = () => document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+    document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => {
+      document.body.classList.remove("print-q", "print-a");
+      if (b.dataset.print !== "all") document.body.classList.add("print-" + b.dataset.print);
+      all();
+      setTimeout(() => window.print(), 300);
+    }));
+    window.addEventListener("afterprint", () => document.body.classList.remove("print-q", "print-a"));
+    window.addEventListener("beforeprint", all);
+    document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => {
+      document.getElementById(b.dataset.goto)?.scrollIntoView({ behavior: "smooth" });
+    }));
+  }
+
+  /* ---------- 3-1. PDF 메뉴 · 저장 안내 ---------- */
+  function setupPdf() {
+    const m = document.querySelector(".pdfm"), modal = document.getElementById("pdf-modal");
+    if (!m) return;
+    m.querySelector(".pdf-toggle").addEventListener("click", (e) => { e.stopPropagation(); m.classList.toggle("open"); });
+    document.addEventListener("click", () => m.classList.remove("open"));
+    let kind = "all";
+    m.querySelectorAll("[data-pdfsave]").forEach((b) => b.addEventListener("click", () => { kind = b.dataset.pdfsave; modal.classList.add("show"); }));
+    modal.querySelector(".cancel").addEventListener("click", () => modal.classList.remove("show"));
+    modal.querySelector(".go").addEventListener("click", () => {
+      modal.classList.remove("show");
+      document.body.classList.remove("print-q", "print-a");
+      if (kind !== "all") document.body.classList.add("print-" + kind);
+      document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+      const old = document.title;
+      document.title = old.split(" — ")[0] + (kind === "q" ? " 문제지" : kind === "a" ? " 해설지" : " 전체");
+      setTimeout(() => { window.print(); document.title = old; }, 350);
+    });
+    // 미리 만든 PDF가 없으면(파일로 열었을 때 확인 불가) 링크는 그대로 둔다
+  }
+
+  /* ---------- 4. 타이머 ---------- */
+  function setupTimer() {
+    const box = document.querySelector(".timer");
+    if (!box) return;
+    const tv = box.querySelector(".tv");
+    let total = (+box.dataset.min || 45) * 60, left = total, h = null;
+    const show = () => { const m = Math.floor(left / 60), s = left % 60; tv.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; box.classList.toggle("warn", left <= 300 && left > 0); };
+    box.querySelector(".t-go").addEventListener("click", (e) => {
+      if (h) { clearInterval(h); h = null; e.target.textContent = "시작"; return; }
+      e.target.textContent = "멈춤";
+      h = setInterval(() => { if (left > 0) { left--; show(); } else { clearInterval(h); h = null; tv.textContent = "종료!"; } }, 1000);
+    });
+    box.querySelector(".t-rs").addEventListener("click", () => { clearInterval(h); h = null; left = total; box.querySelector(".t-go").textContent = "시작"; show(); });
+    show();
+  }
+
+  function init() {
+    paginate();
+    setupPlayers();
+    setupPrint();
+    setupPdf();
+    setupTimer();
+    if (window.SHEET_EXTRA) window.SHEET_EXTRA();
+  }
+  const go = () => (document.fonts && document.fonts.ready ? document.fonts.ready.then(init) : init());
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+</body></html>

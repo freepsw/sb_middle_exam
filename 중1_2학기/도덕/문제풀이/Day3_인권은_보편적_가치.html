@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 3 · Ⅲ-1 인권은 보편적 가치일까? — 문제지 · 정답 해설</title><style>/* ============ 기본 ============ */
+:root{--ink:#111;--muted:#5b6270;--line:#222;--soft:#eef1f5;--red:#e5383b;--blue:#1f6feb;--grn:#1a9e5a;--org:#f08c00;--pur:#7b3fe4;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","BatangChe",serif;
+  --sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#d9dde3;color:var(--ink);font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;font-size:.86em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em}
+.frac>span:last-child{padding:0 .15em}
+.box{border:1.6px solid var(--red);padding:0 .25em;border-radius:3px}
+b{font-weight:700}
+
+/* ============ 도구 막대 (화면 전용) ============ */
+.toolbar{position:sticky;top:0;z-index:50;background:#20262e;color:#fff;display:flex;gap:8px;align-items:center;padding:8px 14px;flex-wrap:wrap;font-size:14px}
+.toolbar .ttl{font-weight:700;margin-right:auto}
+.toolbar button,.ctrl button{font-family:var(--sans);border:0;border-radius:7px;padding:6px 11px;font-size:13px;cursor:pointer;background:#e9edf2;color:#111}
+.toolbar button.pri{background:#ffd43b}
+.toolbar a{color:#9cc4ff}
+.timer{display:flex;align-items:center;gap:6px;background:#2f3741;border-radius:8px;padding:3px 8px}
+.timer .tv{font:700 18px/1 ui-monospace,Menlo,monospace;min-width:64px;text-align:center}
+.timer.warn .tv{color:#ff6b6b;animation:pulse 1s infinite}
+
+/* ============ A4 시험지 페이지 ============ */
+.sheet{padding:18px 0 40px}
+.page{width:210mm;height:297mm;margin:0 auto 18px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:11mm 11mm 9mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ehead{border:2px solid var(--line);margin-bottom:5mm}
+.ehead .r1{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.ehead .r2{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 10px 6px}
+.ehead .subj{font:800 30px/1 var(--serif);letter-spacing:.5em;padding-left:.5em}
+.ehead .day{font-size:14px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:4px 8px}
+.ehead .r3{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr 1.2fr;border-top:1px solid var(--line);font-size:12px}
+.ehead .r3 div{border-right:1px solid var(--line);padding:5px 7px;height:28px}
+.ehead .r3 div:last-child{border-right:0}
+.notice{font-size:11.5px;line-height:1.55;border:1px dashed #888;padding:5px 9px;margin-bottom:4mm;font-family:var(--serif)}
+.phead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-bottom:1.5px solid var(--line);padding-bottom:3px;margin-bottom:4mm}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;position:relative;min-height:0}
+.cols:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #555}
+.col{overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.pfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid #999;padding-top:3px;margin-top:3mm}
+.fullp{flex:1;min-height:0;overflow:hidden}
+
+/* 문제 */
+.q{font-family:var(--serif);font-size:13.6px;line-height:1.72;margin:0 0 6.5mm;break-inside:avoid}
+.q .qn{font-family:var(--sans);font-weight:800;font-size:15px;margin-right:4px}
+.q .pts{font-family:var(--sans);font-size:11.5px;font-weight:700;margin-left:4px;white-space:nowrap}
+.q .src{font-family:var(--sans);font-size:10px;color:#8a8f98;margin-left:4px}
+.q .fig{text-align:center;margin:5px 0 3px}
+.q .fig svg{width:100%;height:auto}
+.q .cho{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:2px 10px;margin-top:4px}
+.q .cho span{white-space:nowrap}
+.q .cho.c3{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:22px}
+.q .cho.c2{grid-template-columns:1fr 1fr}
+.q .cho.c1 span{white-space:normal}
+.q .cho.c1{grid-template-columns:1fr}
+.q .sub{margin:2px 0 0 4px}
+.q .ansline{margin-top:7px;border-bottom:1px solid #aaa;height:22px;font-size:11px;color:#999;font-family:var(--sans)}
+.q .wbox{border:1px solid #999;height:34mm;margin-top:6px;border-radius:2px;font-size:10.5px;color:#999;padding:3px 6px;font-family:var(--sans)}
+.q .oxbox{display:flex;gap:14px;margin-top:6px;font:800 16px/1 var(--sans)}
+.q .oxbox span{display:inline-grid;place-items:center;width:34px;height:30px;border:1.6px solid #333;border-radius:50%}
+.x .ic{background:#f08c00}
+.xbox{background:#fff8ec;border:1.5px solid #f3cf8f;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.rung{display:inline-block;font:700 10.5px/1 var(--sans);border-radius:999px;padding:3px 7px;margin-right:5px;vertical-align:2px}
+.rung.r1{background:#e7f0ff;color:#1f4fb3}.rung.r2{background:#e6f7ee;color:#11734a}.rung.r3{background:#fff1dc;color:#a35b00}.rung.ch{background:#fde7ea;color:#b4232b}.rung.rd{background:#efe8fd;color:#5a2bbf}
+.secb{font:800 13px/1.3 var(--sans);background:#20262e;color:#fff;padding:5px 9px;margin:0 0 4mm;border-radius:3px;break-after:avoid}
+.secb small{font-weight:500;opacity:.85;margin-left:6px}
+.tbl{border-collapse:collapse;margin:4px auto;font-size:12.5px;font-family:var(--sans)}
+.tbl th,.tbl td{border:1px solid #444;padding:3px 10px;text-align:center}
+.tbl th{background:#f0f2f5}
+.tbl.sl td.lv{text-align:left;letter-spacing:.35em}
+.tbl td.torn{background:repeating-linear-gradient(135deg,#f4f4f4 0 6px,#e3e3e3 6px 12px);min-width:60px;position:relative}
+.tbl td.torn:after{content:"(찢어짐)";font-size:10px;color:#999}
+.tbl td.torn .fillv{position:relative;z-index:2;background:#fff;padding:0 6px;font-weight:800;color:var(--red)}
+.tbl td.torn:has(.fillv.on):after{content:""}
+.tcap{font-size:11px;color:var(--muted);text-align:center}
+.blank12{width:100%;border-collapse:collapse;font-size:12.5px}
+.blank12 th,.blank12 td{border:1px solid #444;padding:5px 7px;vertical-align:top}
+.blank12 td.w{height:15mm}
+.omr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;font-size:12px}
+.omr div{border-bottom:1px solid #999;padding:3px 2px}
+
+/* ============ 해설지 ============ */
+.ans{width:210mm;margin:0 auto;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:12mm 12mm 14mm}
+.ahead{border:2px solid var(--line);text-align:center;padding:8px;margin-bottom:6mm}
+.ahead h1{font:800 22px/1.3 var(--serif);margin:0}
+.ahead p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.akey{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6mm}
+.akey td,.akey th{border:1px solid #555;padding:4px 6px;text-align:center}
+.akey th{background:#f0f2f5}
+.how{background:#f6f8fb;border:1px solid #d6dce4;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:1.6;margin-bottom:6mm}
+.ex{border:1.5px solid #c9d1dc;border-radius:10px;margin:0 0 7mm;break-inside:avoid;overflow:hidden}
+.ex .eh{display:flex;align-items:center;gap:8px;background:#20262e;color:#fff;padding:7px 12px;font-size:13.5px}
+.ex .eh .no{font-weight:800;font-size:16px}
+.ex .eh .tag{background:#3a4350;border-radius:5px;padding:2px 7px;font-size:11.5px}
+.ex .eh .ok{margin-left:auto;background:#ffd43b;color:#111;border-radius:6px;padding:3px 9px;font-weight:800}
+.ex .eb{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;padding:10px 12px}
+.ex .eb.nofig{grid-template-columns:1fr}
+.ex .qtext{margin:10px 12px 0;font-family:var(--serif);font-size:13px;line-height:1.65;background:#fafbfc;border-left:4px solid #c9d1dc;padding:6px 10px}
+.ex .qtext .cho{display:flex;flex-wrap:wrap;gap:4px 16px}
+.blk-t{font:800 13px/1.3 var(--sans);margin:8px 0 4px;display:flex;align-items:center;gap:6px}
+.blk-t .ic{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;color:#fff;font-size:12px}
+.u .ic{background:#1f6feb}.s .ic{background:#1a9e5a}.w .ic{background:#e5383b}.k .ic{background:#7b3fe4}
+.u ul{margin:2px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:6px 8px 6px 34px;margin:4px 0;border-radius:7px;font-size:13px;line-height:1.6;background:#f3f8f5;transition:opacity .4s,transform .4s}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:8px;top:7px;width:19px;height:19px;border-radius:50%;background:var(--grn);color:#fff;font:700 11px/19px var(--sans);text-align:center}
+.steps li .sh{font-weight:800;color:#11734a;margin-right:4px}
+.steps li.hid{opacity:0;transform:translateY(6px);height:0;padding:0 8px 0 34px;margin:0;overflow:hidden}
+.steps li.cur{outline:2px solid var(--grn);background:#e3f4ea}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.ctrl button{padding:5px 10px;font-size:12px}
+.ctrl button.nx{background:#1a9e5a;color:#fff}
+.ctrl .cnt{font-size:11.5px;color:var(--muted);align-self:center;margin-left:4px}
+.wbox2{background:#fff4f4;border:1.5px solid #f3b4b6;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.kbox{background:#f6f1ff;border:1.5px solid #cdb8f7;border-radius:8px;padding:6px 10px;font-size:12.8px;line-height:1.6}
+.kbox .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;display:block;margin:2px 0}
+.kbox .km{color:#5a2bbf}
+.fx{position:sticky;top:60px;align-self:start;text-align:center}
+.fx svg{width:100%;height:auto;background:#fff;border:1px solid #e3e7ed;border-radius:8px}
+.rub{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.rub td,.rub th{border:1px solid #bbb;padding:4px 6px}
+.rub th{background:#f3f4f6}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1.5px solid #cdb8f7;border-radius:10px;padding:8px 10px;break-inside:avoid;background:#fcfaff}
+.card h4{margin:0 0 4px;font-size:14px;color:#5a2bbf}
+.card .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.7}
+.card .why,.card .memo,.card .trap{font-size:12.3px;line-height:1.55;margin-top:4px}
+.card .memo{color:#5a2bbf;font-weight:700}
+.card .trap{color:#b4232b}
+.card svg{width:100%;max-width:220px;height:auto;display:block;margin:4px auto 0}
+h2.ah{font:800 17px/1.3 var(--sans);border-bottom:2px solid #20262e;padding-bottom:4px;margin:8mm 0 4mm}
+
+/* ============ SVG 오버레이 애니메이션 ============ */
+.fg .tl{font-family:var(--serif)}
+.fg .bgw{paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ov{opacity:0;transition:opacity .45s}
+.ov.on{opacity:1}
+.ov.on[data-a="draw"] line,.ov.on[data-a="draw"] path,.ov.on[data-a="draw"] polyline{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.3s ease forwards}
+.ov.on[data-a="pop"]{animation:pop .55s ease}
+.ov.on[data-a="pulse"]{animation:pulse 1.1s ease 2}
+.ov.hlc{display:none}.ov.hlc.on{display:inline;color:var(--red);font-weight:800;background:#ffe3e3;border-radius:3px}
+.ov.hlc.on+.base-under{display:none}
+.blk{transition:transform 1.1s cubic-bezier(.5,.1,.2,1);transform-box:fill-box}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+g.ov[data-a="pop"]{transform-box:fill-box;transform-origin:center}
+
+/* ============ PDF 메뉴 · 안내 창 (화면 전용) ============ */
+.pdfm{position:relative}
+.pdfm .menu{display:none;position:absolute;right:0;top:110%;background:#fff;color:#111;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:6px;min-width:210px;z-index:60}
+.pdfm.open .menu{display:block}
+.pdfm .menu a,.pdfm .menu button{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:6px;color:#111;text-decoration:none;font-size:13px;background:none}
+.pdfm .menu a:hover,.pdfm .menu button:hover{background:#eef1f5}
+.pdfm .menu hr{border:0;border-top:1px solid #e3e7ed;margin:4px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:80}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:12px;padding:18px 20px;max-width:440px;font-size:14px;line-height:1.7}
+.modal .box h3{margin:0 0 8px;font-size:16px}
+.modal .box ol{margin:4px 0 10px;padding-left:20px}
+.modal .box .row{display:flex;gap:8px;justify-content:flex-end}
+.modal .box button{border:0;border-radius:7px;padding:7px 13px;font-size:13px;cursor:pointer;background:#e9edf2}
+.modal .box button.pri{background:#1a9e5a;color:#fff;font-weight:700}
+
+/* ============ 인쇄 (A4) ============ */
+@page{size:A4;margin:0}
+@page sheet{size:A4;margin:0}
+@page ans{size:A4;margin:14mm 12mm 15mm 12mm;
+  @bottom-center{content:"정답 및 해설 · " counter(page);font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}
+@media print{
+  html,body{background:#fff;width:auto}
+  .toolbar,.ctrl,.noprint,.modal{display:none!important}
+  .sheet{padding:0}
+  .page{page:sheet;margin:0;box-shadow:none;break-after:page}
+  .sheet .page:last-child{break-after:auto}
+  .ans-wrap{page:ans;break-before:page}
+  .ans{box-shadow:none;width:auto;margin:0;padding:0}
+  .ahead,h2.ah{break-after:avoid}
+  h2.ah{margin:5mm 0 3mm;font-size:15px}
+  .how{margin-bottom:4mm;font-size:11.5px}
+  /* 해설 카드: 쪽 사이로 이어질 수 있게 하되, 작은 덩어리는 쪼개지 않음 */
+  .ex{break-inside:auto;margin-bottom:4mm;border-width:1.2px}
+  .ex .eh{break-after:avoid;padding:5px 10px;font-size:12.5px}
+  .ex .eb{grid-template-columns:1.5fr 1fr;gap:8px;padding:6px 9px}
+  .exh{break-inside:avoid;break-after:avoid}
+  .ex .qtext{font-size:12.3px;padding:4px 8px;margin:6px 9px 0}
+  .ecol>.blk-t.u,.ecol>.blk-t.u+ul{break-after:avoid}
+  .blk-t{margin:5px 0 3px;font-size:12px;break-after:avoid}
+  .u ul{font-size:12px;line-height:1.5;break-inside:avoid}
+  .steps li{font-size:12px;line-height:1.5;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li:before{top:5px}
+  .wbox2,.kbox{font-size:11.8px;line-height:1.5;padding:4px 8px}
+  .kbox .kf{font-size:12.5px}
+  .fx svg{max-height:62mm}
+  .steps li,.wbox2,.kbox,.xbox,.rub,.card,.akey tr,.fx{break-inside:avoid}
+  .cards{gap:6px}
+  .card{padding:6px 8px}
+  .card .why,.card .memo,.card .trap{font-size:11.5px}
+  .ov{opacity:1!important;animation:none!important;transition:none!important}
+  .ov *{animation:none!important;stroke-dashoffset:0!important}
+  .blk{transition:none!important}
+  .ov.hlc{display:inline}
+  .steps li.hid{opacity:1;transform:none;height:auto;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li.cur{outline:none}
+  .fx{position:static}
+  #scorer select{display:none}
+  body.print-q .ans-wrap{display:none}
+  body.print-a .sheet{display:none}
+  body.print-a .ans-wrap{break-before:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+.bogi{border:1.3px solid #333;border-radius:3px;margin:6px 0 4px;padding:9px 10px 6px;position:relative;font-size:13px;line-height:1.7}
+.bogi .bl{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;font:800 12px/1 var(--sans);letter-spacing:.3em}
+.ex .bogi{background:#fff}
+.jaryo{border:1px solid #888;background:#fafafa;margin:6px 0 4px;padding:7px 10px;font-size:12.8px;line-height:1.65}
+.jaryo .bl{display:block;font:800 11.5px/1.2 var(--sans);color:#333;margin-bottom:3px}
+.dtab{border-collapse:collapse;margin:4px auto;font:12px/1.45 var(--sans);width:100%}
+.dtab th,.dtab td{border:1px solid #777;padding:3px 6px;text-align:center;vertical-align:middle}
+.dtab th{background:#eef1f5}
+.dtab caption{caption-side:top;font-weight:700;font-size:11.5px;margin-bottom:2px;text-align:left}
+.dtm{display:block;color:#d62828;font-weight:800;font-size:11px}
+.fx .dtab{background:#fff}
+u{text-decoration-thickness:1.4px;text-underline-offset:2px}
+</style>
+<style>@page ans{@top-left{content:"Day 3 · Ⅲ-1 인권은 보편적 가치일까? · 정답 및 해설";font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}@top-right{content:"중학교 1학년 도덕";font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}</style></head>
+<body>
+<div class="toolbar"><span class="ttl">Day 3 · Ⅲ-1 인권은 보편적 가치일까? · 쉬운 확보 2 · 쌍둥이 1쌍 · 복합 쌍둥이 1쌍 (20분)</span>
+<button data-goto="sheet">문제지</button><button data-goto="answers">정답·해설</button>
+<button data-print="q">🖨 문제지 인쇄</button><button data-print="a">🖨 해설지 인쇄</button><button data-print="all">🖨 전체 인쇄</button>
+<span class="pdfm"><button class="pri pdf-toggle">📄 PDF ▾</button><div class="menu">
+<button data-pdfsave="q">💾 지금 화면 → 문제지 PDF로 저장</button><button data-pdfsave="a">💾 지금 화면 → 해설지 PDF로 저장</button><button data-pdfsave="all">💾 지금 화면 → 전체 PDF로 저장</button></div></span>
+<span class="timer" data-min="20">⏱ <span class="tv"></span><button class="t-go">시작</button><button class="t-rs">↺</button></span><a href="../index.html">목차</a></div>
+<div class="modal" id="pdf-modal"><div class="box"><h3>PDF로 저장하기</h3>인쇄 창이 열리면 아래처럼 설정한 뒤 [저장]을 누르세요.
+<ol><li>대상(프린터): <b>PDF로 저장</b></li><li>용지 크기: <b>A4</b> · 여백: <b>기본값</b> · 배율: <b>기본값(100%)</b></li><li>옵션: <b>배경 그래픽</b> 체크 · 머리글과 바닥글 해제</li></ol>
+<div class="row"><button class="cancel">취소</button><button class="pri go">인쇄 창 열기</button></div></div></div>
+<template id="ehead-tpl"><div class="ehead"><div class="r1"><span>2026학년도 2학기 기말고사 대비 · 중학교 1학년 · 도덕① (미래엔) 86–175쪽</span><span>D-6 · 20분</span></div>
+<div class="r2"><span class="subj">도덕</span><span class="day">Day 3 · Ⅲ-1 인권은 보편적 가치일까?</span></div>
+<div class="r3"><div>1학년</div><div>&nbsp;&nbsp;반</div><div>&nbsp;&nbsp;번</div><div>이름</div><div>시간</div><div>점수</div></div></div>
+<div class="notice">※ 오늘 20분 루틴: ① 핵심 개념 10 (3분, 매일 같은 내용) → ② 쉬운 확보 2문항 (2분, 다 맞히기) → ③ 쌍둥이 1쌍 (4분: 기출 원형을 풀고 채점 → 틀리면 해설 ① 문제 이해만 읽고 쌍둥이) → ④ 복합 쌍둥이 1쌍 (5분, 3단계 소거법) → ⑤ 채점 · 틀린 문제의 '틀렸다면 여기!' 읽기 (6분). 모든 문제: 질문의 부정어에 동그라미 → 선택지 · 학생 말마다 O/X → 극단어 · 이기적 이유 지우기.</div></template>
+<div class="sheet" id="sheet"></div>
+<div id="qflow" style="position:absolute;left:-9999px;top:0;width:90mm"><div class="fullpage"><div class="secb">① 매일 같은 3분 — 핵심 개념 10<small>보고 읽은 뒤 1–4번만 가리고 말하기</small></div><table class="blank12"><tr><th>번호</th><th>단원</th><th>묻는 것</th><th>내가 쓴 답 (보지 않고)</th></tr><tr><td style="text-align:center;width:11mm">1</td><td style="width:24mm;text-align:center">Ⅱ-2 우정</td><td style="width:56mm">아리스토텔레스의 우정 세 가지와 참된 우정</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">2</td><td style="width:24mm;text-align:center">Ⅱ-2 우정</td><td style="width:56mm">나 전달법의 3요소</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">3</td><td style="width:24mm;text-align:center">Ⅱ-3 가상 공간</td><td style="width:56mm">가상 공간의 특성</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">4</td><td style="width:24mm;text-align:center">Ⅱ-3 가상 공간</td><td style="width:56mm">가상 공간에서 지킬 도덕 원칙 4가지</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">5</td><td style="width:24mm;text-align:center">Ⅲ-1 인권</td><td style="width:56mm">인간 존엄성</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">6</td><td style="width:24mm;text-align:center">Ⅲ-1 인권</td><td style="width:56mm">인권의 특성 4가지</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">7</td><td style="width:24mm;text-align:center">Ⅲ-2 문화</td><td style="width:56mm">문화를 바라보는 세 태도</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">8</td><td style="width:24mm;text-align:center">Ⅲ-2 문화</td><td style="width:56mm">문화 상대주의의 한계와 기준</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">9</td><td style="width:24mm;text-align:center">Ⅲ-3 통일</td><td style="width:56mm">분단 비용 vs 통일 비용</td><td class="w" style="height:14mm"></td></tr><tr><td style="text-align:center;width:11mm">10</td><td style="width:24mm;text-align:center">Ⅲ-3 통일</td><td style="width:56mm">통일이 필요한 이유</td><td class="w" style="height:14mm"></td></tr></table><div class="secb" style="margin-top:4mm">함정 7종 — 모든 문제의 마지막 3초 검사</div><div style="font-size:12px;line-height:1.75;border:1px solid #444;padding:5px 8px"><b>① 부정 질문</b> '옳지 않은 · 아닌'에 동그라미 · <b>② 있는 대로 고르기</b> [보기] · 학생 말 하나씩 O/X 먼저 · <b>③ 극단어</b> '무조건 · 항상 · 오직 · 절대'는 의심 · <b>④ 이기적 이유</b> '나만 · 이익만 · 편하니까'는 도덕적 근거가 아니다 · <b>⑤ 짝 바꿔치기</b> 자문화 중심 ↔ 문화 사대 · 통일 비용 ↔ 분단 비용 · 천부성 ↔ 보편성 · <b>⑥ 입장 헷갈림</b> 갑 · 을 · 교사 중 누구의 말인지 이름에 표시 · <b>⑦ 반쪽만 맞는 문장</b> 앞은 맞고 뒤('~이므로 ~해야 한다')가 틀린 문장</div></div><div class="secb">② 쉬운 확보 — 개념 하나로 바로 맞히는 문제<small>1문항 1분 · 실수 0개가 목표</small></div><div class="q" id="q1"><span class="qn">1.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>다음 [자료]를 읽고 갑의 태도에 대한 설명으로 가장 적절한 것은?<div class="jaryo">회사 대표 갑은 직원을 회사의 이익을 얻기 위한 도구로만 여긴다. 그래서 직원이 아파도 쉬지 못하게 하고, 실적을 올리는 데만 이용한다.</div><span class="src">Ⅲ-1 인권 · 기출유형</span><div class="cho c1"><span>① 직원을 이익을 얻는 수단이 아니라 목적으로 대하고 있다.</span><span>② 직원의 건강과 휴식을 최우선으로 존중하고 있다.</span><span>③ 직원을 수단으로만 대하여 인간 존엄성을 존중하지 않고 있다.</span><span>④ 직원의 권리를 보장하기 위해 합리적인 규칙을 지키고 있다.</span><span>⑤ 직원을 인격적 존재로 여기며 서로의 인권을 배려하고 있다.</span></div></div><div class="q" id="q2"><span class="qn">2.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>다음 카드 (가) ~ (라)는 인권의 특성을 설명한 것이다. (가)가 설명하는 인권의 특성으로 가장 적절한 것은?<span class="src">Ⅲ-1 인권 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 169.2" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="8.0" y="4.0" width="153.0" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="8.0" y="4.0" width="153.0" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="8.0" y="14.0" width="153.0" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="84.5" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(가)</text><text class="tl" x="15.0" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">태어날 때부터 누구나 가지는</text><text class="tl" x="15.0" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">권리이며, 국가가 준 것이</text><text class="tl" x="15.0" y="59.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">아니다.</text><rect x="169.0" y="4.0" width="153.0" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="169.0" y="4.0" width="153.0" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="169.0" y="14.0" width="153.0" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="245.5" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(나)</text><text class="tl" x="176.0" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">인종 · 성별 · 나이와 관계없이</text><text class="tl" x="176.0" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">모든 사람에게 적용된다.</text><rect x="8.0" y="85.6" width="153.0" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="8.0" y="85.6" width="153.0" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="8.0" y="95.6" width="153.0" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="84.5" y="95.1" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(다)</text><text class="tl" x="15.0" y="113.7" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">누구도 함부로 빼앗거나 침해할</text><text class="tl" x="15.0" y="127.6" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">수 없다.</text><rect x="169.0" y="85.6" width="153.0" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="169.0" y="85.6" width="153.0" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="169.0" y="95.6" width="153.0" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="245.5" y="95.1" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(라)</text><text class="tl" x="176.0" y="113.7" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">시대가 바뀌어도 사라지지 않고</text><text class="tl" x="176.0" y="127.6" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">계속 지켜져야 한다.</text></svg></div><div class="cho c3"><span>① 천부성</span><span>② 보편성</span><span>③ 불가침성</span><span>④ 항구성</span><span>⑤ 지역성</span></div></div><div class="secb">③ 쌍둥이 — 기출 원형 → 쌍둥이<small>원형을 틀렸다면 해설 ①만 읽고 쌍둥이로</small></div><div class="q" id="q3"><span class="qn">3.</span><span class="rung r3">기출 원형</span>다음 대화에서 지아의 말에 드러난 태도를 가장 잘 나타낸 것은?<span class="src">Ⅲ-1 인권 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 178.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><circle cx="22.0" cy="16.0" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,40.8 Q10.8,26.0 22.0,26.0 Q33.2,26.0 34.0,40.8 Z" stroke="#444" stroke-width="1.2" fill="#7aa6d8" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="47.8" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">민수</text><rect x="52.0" y="4.0" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,14.0 43.0,19.0 52.5,25.0" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="15.0" x2="52.6" y2="24.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="18.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">엘리베이터가 고장 났네. 그냥 계단으로 올라가면 되지</text><text class="tl" x="60.0" y="32.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">뭐.</text><circle cx="22.0" cy="75.0" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,99.8 Q10.8,85.0 22.0,85.0 Q33.2,85.0 34.0,99.8 Z" stroke="#444" stroke-width="1.2" fill="#e39a4a" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="106.8" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">지아</text><rect x="52.0" y="63.0" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,73.0 43.0,78.0 52.5,84.0" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="74.0" x2="52.6" y2="83.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="77.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">잠깐, 휠체어를 타거나 유모차를 끄는 사람은 계단을 못</text><text class="tl" x="60.0" y="91.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">올라가잖아. 그 사람들은 어떻게 하지?</text><circle cx="22.0" cy="134.0" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,158.8 Q10.8,144.0 22.0,144.0 Q33.2,144.0 34.0,158.8 Z" stroke="#444" stroke-width="1.2" fill="#6fbf73" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="165.8" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">민수</text><rect x="52.0" y="122.0" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,132.0 43.0,137.0 52.5,143.0" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="133.0" x2="52.6" y2="142.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="136.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">그러게, 나는 생각 못 했네. 관리실에 고장 알리는</text><text class="tl" x="60.0" y="150.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">문자부터 보낼게.</text></svg></div><div class="cho c1"><span>① 자기가 편한 방법만 생각하는 태도</span><span>② 힘든 사람은 스스로 이겨 내야 한다는 태도</span><span>③ 소수의 불편은 무시해도 된다는 태도</span><span>④ 사회적 약자의 불편을 알아차리고 공감하는 인권 감수성</span><span>⑤ 시설 관리는 나와 상관없는 일이라는 태도</span></div></div><div class="q" id="q4"><span class="qn">4.</span><span class="rung r2">쌍둥이 · 같은 개념 다른 자료</span>다음은 체육대회 준비를 위한 단체 대화방의 대화이다. 대화에서 인권 감수성이 가장 잘 드러난 말은?<span class="src">Ⅲ-1 인권 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 291.7" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="2.0" y="2.0" width="326.0" height="287.7" rx="12" stroke="#6b7785" stroke-width="1.6" fill="#ffffff" fill-opacity="1"/><rect x="2.0" y="2.0" width="326.0" height="22.0" rx="12" stroke="#6b7785" stroke-width="0" fill="#e9eef4" fill-opacity="1"/><rect x="2.0" y="14.0" width="326.0" height="10.0" rx="0" stroke="#6b7785" stroke-width="0" fill="#e9eef4" fill-opacity="1"/><line class="" x1="2.0" y1="24.0" x2="328.0" y2="24.0" stroke="#6b7785" stroke-width="1" stroke-linecap="round"/><text class="tl" x="165.0" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">체육대회 준비 대화방</text><circle cx="19.0" cy="39.0" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="34.0" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">서연</text><rect x="32.0" y="41.0" width="235.5" height="37.7" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="52.5" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">체육대회 안내문은 사진으로만 올릴게. 다들</text><text class="tl" x="39.0" y="66.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">확인해 줘!</text><circle cx="19.0" cy="94.7" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="89.7" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">민호</text><rect x="32.0" y="96.7" width="230.1" height="23.9" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="108.2" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">사진이면 되지, 뭐. 굳이 바꿀 필요 있나?</text><circle cx="19.0" cy="136.6" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="131.6" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">다현</text><rect x="32.0" y="138.6" width="214.5" height="37.7" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="150.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">체육대회 기대된다! 빨리 날짜가 됐으면</text><text class="tl" x="39.0" y="163.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">좋겠다.</text><rect x="168.4" y="183.3" width="151.6" height="23.9" rx="8" stroke="#c9b458" stroke-width="1" fill="#fff3b0" fill-opacity="1"/><text class="tl" x="175.4" y="194.8" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">알겠어, 나도 저장해 둘게.</text><circle cx="19.0" cy="223.2" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="218.2" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">준호</text><rect x="32.0" y="225.2" width="227.6" height="51.6" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="236.7" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">사진으로만 올리면 화면 읽기 프로그램을</text><text class="tl" x="39.0" y="250.5" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">쓰는 친구는 내용을 알 수 없잖아. 글로도</text><text class="tl" x="39.0" y="264.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">같이 올려 줄래?</text></svg></div><div class="cho c1"><span>① 서연: “체육대회 안내문은 사진으로만 올릴게. 다들 확인해 줘!”</span><span>② 민호: “사진이면 되지, 뭐. 굳이 바꿀 필요 있나?”</span><span>③ 다현: “체육대회 기대된다! 빨리 날짜가 됐으면 좋겠다.”</span><span>④ 나: “알겠어, 나도 저장해 둘게.”</span><span>⑤ 준호: “사진으로만 올리면 화면 읽기 프로그램을 쓰는 친구는 내용을 알 수 없잖아. 글로도 같이 올려 줄래?”</span></div></div><div class="secb">④ 복합 쌍둥이 — [보기] · 대화 3단계 소거법<small>동그라미 → O/X → 극단어 · 이기적 이유 지우기</small></div><div class="q" id="q5"><span class="qn">5.</span><span class="rung ch">복합 · 3단계 소거법</span>다음 [자료]를 읽고, 학생들이 한 말 중 바르게 말한 학생만을 있는 대로 고른 것은?<div class="jaryo">긴급 재난 방송과 일부 공공 안내 영상에 자막이나 수어 통역이 없어, 청각 장애인이 중요한 안전 정보를 제때 알기 어렵다.</div><span class="src">Ⅲ-1 인권 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 242.6" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><circle cx="22.0" cy="16.0" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,40.8 Q10.8,26.0 22.0,26.0 Q33.2,26.0 34.0,40.8 Z" stroke="#444" stroke-width="1.2" fill="#7aa6d8" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="47.8" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">갑</text><rect x="52.0" y="4.0" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,14.0 43.0,19.0 52.5,25.0" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="15.0" x2="52.6" y2="24.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="18.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">청각 장애인은 방송을 보기 어려우니 가족이 대신 알려</text><text class="tl" x="60.0" y="32.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">주는 것으로 충분해.</text><circle cx="22.0" cy="75.0" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,99.8 Q10.8,85.0 22.0,85.0 Q33.2,85.0 34.0,99.8 Z" stroke="#444" stroke-width="1.2" fill="#e39a4a" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="106.8" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">을</text><rect x="52.0" y="63.0" width="274.0" height="55.6" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,73.0 43.0,78.0 52.5,84.0" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="74.0" x2="52.6" y2="83.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="75.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">안전 정보를 아는 것은 누구에게나 보장되어야 할</text><text class="tl" x="60.0" y="90.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">권리이므로, 자막과 수어 통역을 의무화하는 제도가</text><text class="tl" x="60.0" y="104.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">필요해.</text><circle cx="22.0" cy="139.6" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,164.4 Q10.8,149.6 22.0,149.6 Q33.2,149.6 34.0,164.4 Z" stroke="#444" stroke-width="1.2" fill="#6fbf73" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="171.4" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">병</text><rect x="52.0" y="127.6" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,137.6 43.0,142.6 52.5,148.6" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="138.6" x2="52.6" y2="147.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="141.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">나도 일상에서 불편을 겪는 이웃의 처지를 떠올리며</text><text class="tl" x="60.0" y="156.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">공감하고 배려하는 태도를 가져야겠어.</text><circle cx="22.0" cy="198.6" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,223.4 Q10.8,208.6 22.0,208.6 Q33.2,208.6 34.0,223.4 Z" stroke="#444" stroke-width="1.2" fill="#c5a3e8" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="230.4" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">정</text><rect x="52.0" y="186.6" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,196.6 43.0,201.6 52.5,207.6" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="197.6" x2="52.6" y2="206.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="200.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">이용하는 소수만을 위해 자막과 수어 통역을 지원하는</text><text class="tl" x="60.0" y="215.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">것은 다수에게 불공평한 특혜일 뿐이야.</text></svg></div><div class="cho c3"><span>① 갑, 을</span><span>② 을, 병</span><span>③ 갑, 정</span><span>④ 병, 정</span><span>⑤ 갑, 을, 병</span></div></div><div class="q" id="q6"><span class="qn">6.</span><span class="rung r2">쌍둥이 · 같은 개념 다른 자료</span>다음 [보기]는 인권에 대한 내용이다. 옳은 것만을 [보기]에서 있는 대로 고른 것은?<span class="src">Ⅲ-1 인권 · 기출유형</span><div class="bogi"><span class="bl">보기</span>ㄱ. 1948년 세계 인권 선언은 모든 사람이 태어날 때부터 자유롭고, 존엄성과 권리에서 평등하다고 선언하였다.<br>ㄴ. 장애인 편의 시설을 마련하고 차별을 막는 법과 제도를 만드는 것은 국가와 사회의 역할이다.<br>ㄷ. 인권 침해는 나라 안의 문제이므로, 국제 사회가 협력할 필요는 없다.<br>ㄹ. 내 권리는 다른 사람의 인권을 침해하더라도 제한받지 않으므로, 나의 편의를 먼저 챙겨야 한다.</div><div class="cho "><span>① ㄱ, ㄴ</span><span>② ㄱ, ㄷ</span><span>③ ㄴ, ㄷ</span><span>④ ㄴ, ㄹ</span><span>⑤ ㄷ, ㄹ</span></div></div></div>
+<div class="ans-wrap" id="answers"><div class="ans">
+<div class="ahead"><h1>Day 3 · Ⅲ-1 인권은 보편적 가치일까? · 정답 및 해설</h1><p>쉬운 확보 2 · 쌍둥이 1쌍 · 복합 쌍둥이 1쌍 (20분)</p></div>
+<div class="how">각 문제는 ① 문제 이해 → ② 단계별 풀이(‘다음 단계 ▶’를 눌러 한 단계씩, 그림도 함께 움직임) → ③ 틀렸다면 여기! → ④ 핵심 개념 순서입니다. 먼저 스스로 풀고, 막히면 한 단계만 열어 본 뒤 다시 풀어 보세요.</div>
+<h2 class="ah">한눈에 보는 정답표</h2><table class="akey"><tr><th>번호</th><th>정답</th><th>번호</th><th>정답</th><th>번호</th><th>정답</th><th>번호</th><th>정답</th></tr><tr><td><a href="#a1">1</a></td><td>③</td><td><a href="#a2">2</a></td><td>① 천부성</td><td><a href="#a3">3</a></td><td>④</td><td><a href="#a4">4</a></td><td>⑤</td></tr><tr><td><a href="#a5">5</a></td><td>② 을, 병</td><td><a href="#a6">6</a></td><td>① ㄱ, ㄴ</td></tr></table>
+<h2 class="ah">② 쉬운 확보 — 개념 하나로 바로 맞히는 문제</h2><div class="ex" id="a1"><div class="exh">
+<div class="eh"><span class="no">1번</span><span class="tag">인간 존엄성 (수단 · 목적)</span><span class="tag">Ⅲ-1 인권 · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ③</span></div>
+<div class="qtext">다음 [자료]를 읽고 갑의 태도에 대한 설명으로 가장 적절한 것은?<div class="jaryo">회사 대표 갑은 직원을 회사의 이익을 얻기 위한 도구로만 여긴다. 그래서 직원이 아파도 쉬지 못하게 하고, 실적을 올리는 데만 이용한다.</div><div class="cho"><span>① 직원을 이익을 얻는 수단이 아니라 목적으로 대하고 있다.</span><span>② 직원의 건강과 휴식을 최우선으로 존중하고 있다.</span><span>③ 직원을 수단으로만 대하여 인간 존엄성을 존중하지 않고 있다.</span><span>④ 직원의 권리를 보장하기 위해 합리적인 규칙을 지키고 있다.</span><span>⑤ 직원을 인격적 존재로 여기며 서로의 인권을 배려하고 있다.</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 회사 대표 갑이 직원을 이익을 얻는 도구로만 보고, 아파도 쉬지 못하게 하는 상황</li><li>묻는 것: 갑의 태도가 <span class="box">인간 존엄성</span>과 어떻게 관련되는지 설명한 것</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">자료의 핵심 낱말</span>'이익을 얻기 위한 <b>도구</b>로만 여긴다' → 사람을 <b>수단</b>으로 대하고 있다</li><li><span class="sh">옳은 원리 떠올리기</span>인간은 <b>인간이라는 이유만으로</b> 존엄하므로 <b>목적</b>으로 대해야 한다 → 갑의 태도는 그 반대다</li><li><span class="sh">오답 소거 → 정답</span>①은 '목적'이라고 반대로 읽었고, ②·④·⑤는 직원의 건강·권리·인격을 존중한다는 내용이라 자료와 반대다. <b>③</b> 정답</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①을 골랐다면 '수단'과 '목적'을 뒤바꿔 읽은 것입니다(짝 바꿔치기). 이익을 얻으려고 사람을 도구로 쓰는 것이 <b>수단</b>, 사람 자체를 존중하는 것이 <b>목적</b>이에요. 인간 존엄성은 능력이나 쓸모와 관계없이 <b>인간이라는 이유만으로</b> 주어진다는 점을 기억하세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>인간 존엄성 (수단이 아닌 목적)</b><span class="kf">인간은 <b>인간이라는 이유만으로</b> 존엄하다. 능력 · 재산 · 쓸모와 관계없다</span><span class="kf">사람을 이익이나 편리를 위한 <b>수단</b>으로만 대하면 인간 존엄성을 해친다 → 사람은 <b>목적</b>으로 존중해야 한다</span><span class="km">외우는 법 · '이유 없이 존엄 · 수단 X 목적 O'</span></div></div>
+</div></div></div><div class="ex" id="a2"><div class="exh">
+<div class="eh"><span class="no">2번</span><span class="tag">인권의 특성 카드</span><span class="tag">Ⅲ-1 인권 · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ① 천부성</span></div>
+<div class="qtext">다음 카드 (가) ~ (라)는 인권의 특성을 설명한 것이다. (가)가 설명하는 인권의 특성으로 가장 적절한 것은?<div class="cho"><span>① 천부성</span><span>② 보편성</span><span>③ 불가침성</span><span>④ 항구성</span><span>⑤ 지역성</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 인권의 특성을 설명한 카드 (가) ~ (라)</li><li>묻는 것: <span class="box">(가)</span>가 설명하는 인권의 특성</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">(가)의 단서 찾기</span>'태어날 때부터 누구나 가지는 권리', '국가가 준 것이 아니다' → <b>천부성</b></li><li><span class="sh">소거하기</span>(나) 보편성 · (다) 불가침성 · (라) 항구성은 다른 카드의 설명이다. '지역성'은 인권의 특성이 아니다 → <b>① 천부성</b></li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②나 ③을 골랐다면 카드 번호와 특성을 엇갈리게 읽은 것입니다. '누구에게나 적용'은 보편성, '빼앗을 수 없다'는 불가침성이에요. 외우는 요령은 <b>'태어날 때 · 누구에게나 · 빼앗지 못함 · 언제나'</b> 네 낱말입니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>인권의 의미와 특성 4가지</b><span class="kf"><b>인권</b>: 인간답게 살기 위해 누려야 할 기본적 권리</span><span class="kf"><b>천부성</b>(태어날 때부터 가짐) · <b>보편성</b>(누구에게나 적용) · <b>불가침성</b>(빼앗거나 침해할 수 없음) · <b>항구성</b>(시대가 바뀌어도 계속 지켜져야 함)</span><span class="km">외우는 법 · '태어날 때 · 누구에게나 · 빼앗지 못함 · 언제나'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 201.2" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="8.0" y="4.0" width="153.0" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="8.0" y="4.0" width="153.0" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="8.0" y="14.0" width="153.0" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="84.5" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(가)</text><text class="tl" x="15.0" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">태어날 때부터 누구나 가지는</text><text class="tl" x="15.0" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">권리이며, 국가가 준 것이</text><text class="tl" x="15.0" y="59.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">아니다.</text><rect x="169.0" y="4.0" width="153.0" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="169.0" y="4.0" width="153.0" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="169.0" y="14.0" width="153.0" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="245.5" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(나)</text><text class="tl" x="176.0" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">인종 · 성별 · 나이와 관계없이</text><text class="tl" x="176.0" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">모든 사람에게 적용된다.</text><rect x="8.0" y="101.6" width="153.0" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="8.0" y="101.6" width="153.0" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="8.0" y="111.6" width="153.0" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="84.5" y="111.1" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(다)</text><text class="tl" x="15.0" y="129.7" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">누구도 함부로 빼앗거나 침해할</text><text class="tl" x="15.0" y="143.6" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">수 없다.</text><rect x="169.0" y="101.6" width="153.0" height="71.6" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="169.0" y="101.6" width="153.0" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="169.0" y="111.6" width="153.0" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="245.5" y="111.1" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(라)</text><text class="tl" x="176.0" y="129.7" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">시대가 바뀌어도 사라지지 않고</text><text class="tl" x="176.0" y="143.6" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">계속 지켜져야 한다.</text><g class="ov" data-s="1" data-a="pop"><rect x="6.0" y="2.0" width="157.0" height="75.6" rx="7" stroke="#e5383b" stroke-width="2" fill="none" fill-opacity="1"/><text class="tl" x="84.5" y="86.6" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">천부성</text></g></svg></div></div></div><h2 class="ah">③ 쌍둥이 — 기출 원형 → 쌍둥이</h2><div class="ex" id="a3"><div class="exh">
+<div class="eh"><span class="no">3번</span><span class="tag">인권 감수성 대화 (원형)</span><span class="tag">Ⅲ-1 인권 · 기출유형</span><span class="tag">기출 원형</span><span class="ok">정답 ④</span></div>
+<div class="qtext">다음 대화에서 지아의 말에 드러난 태도를 가장 잘 나타낸 것은?<div class="cho"><span>① 자기가 편한 방법만 생각하는 태도</span><span>② 힘든 사람은 스스로 이겨 내야 한다는 태도</span><span>③ 소수의 불편은 무시해도 된다는 태도</span><span>④ 사회적 약자의 불편을 알아차리고 공감하는 인권 감수성</span><span>⑤ 시설 관리는 나와 상관없는 일이라는 태도</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 엘리베이터가 고장 난 상황에서 민수와 지아가 나눈 대화</li><li>묻는 것: 지아의 말에 드러난 <span class="box">태도</span>의 이름</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">민수의 말 확인</span>'그냥 계단으로 올라가면 되지' → 자기 입장에서만 생각한 말</li><li><span class="sh">지아의 말에서 찾기</span>'휠체어를 타거나 유모차를 끄는 사람은 계단을 못 올라가잖아' → 다른 사람이 겪는 불편을 <b>알아차림</b> · '그 사람들은 어떻게 하지?' → 그 사람의 처지에서 생각하는 <b>공감</b></li><li><span class="sh">정답 고르기</span>알아차림 + 공감 → <b>④ 인권 감수성</b>. ①·②·③·⑤는 자기 편의, 스스로 해결, 무시, 무관심처럼 상대의 처지를 생각하지 않는 태도다</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①이나 ⑤를 골랐다면 민수의 말투를 지아의 태도로 착각한 것입니다. 인권 감수성은 <b>주변 사람의 불편을 알아차리는 것(알아차림)</b> 과 <b>그 입장에서 생각하는 것(공감)</b> 입니다. 외우는 법: '누가 불편할까?'를 먼저 묻는다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>인권 감수성</b><span class="kf">일상에서 <b>인권 문제를 알아차리고</b>, 그 사람의 입장에서 <b>공감</b>하는 능력</span><span class="kf">예: 엘리베이터 고장을 알아차리고 불편한 사람을 떠올림 · 사진으로만 된 안내문을 글로도 올려 달라고 말함</span><span class="kf">법이 있어도 사람들의 마음이 무심하면 차별이 남는다. 그래서 인권 보장의 출발점이 된다</span><span class="km">외우는 법 · '알아차림 + 공감 + 방법 제안'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 212.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><circle cx="22.0" cy="16.0" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,40.8 Q10.8,26.0 22.0,26.0 Q33.2,26.0 34.0,40.8 Z" stroke="#444" stroke-width="1.2" fill="#7aa6d8" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="47.8" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">민수</text><rect x="52.0" y="4.0" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,14.0 43.0,19.0 52.5,25.0" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="15.0" x2="52.6" y2="24.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="18.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">엘리베이터가 고장 났네. 그냥 계단으로 올라가면 되지</text><text class="tl" x="60.0" y="32.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">뭐.</text><circle cx="22.0" cy="86.0" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,110.8 Q10.8,96.0 22.0,96.0 Q33.2,96.0 34.0,110.8 Z" stroke="#444" stroke-width="1.2" fill="#e39a4a" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="117.8" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">지아</text><rect x="52.0" y="74.0" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,84.0 43.0,89.0 52.5,95.0" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="85.0" x2="52.6" y2="94.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="88.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">잠깐, 휠체어를 타거나 유모차를 끄는 사람은 계단을 못</text><text class="tl" x="60.0" y="102.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">올라가잖아. 그 사람들은 어떻게 하지?</text><circle cx="22.0" cy="156.0" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,180.8 Q10.8,166.0 22.0,166.0 Q33.2,166.0 34.0,180.8 Z" stroke="#444" stroke-width="1.2" fill="#6fbf73" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="187.8" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">민수</text><rect x="52.0" y="144.0" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,154.0 43.0,159.0 52.5,165.0" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="155.0" x2="52.6" y2="164.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="158.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">그러게, 나는 생각 못 했네. 관리실에 고장 알리는</text><text class="tl" x="60.0" y="172.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">문자부터 보낼게.</text><g class="ov" data-s="2" data-a="pop"><rect x="50.0" y="72.0" width="278.0" height="48.0" rx="8" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="204.9" y="120.9" width="119.1" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="209.9" y="129.0" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">불편을 알아차림 → 공감</text></g></svg></div></div></div><div class="ex" id="a4"><div class="exh">
+<div class="eh"><span class="no">4번</span><span class="tag">인권 감수성 대화 (쌍둥이)</span><span class="tag">Ⅲ-1 인권 · 기출유형</span><span class="tag">쌍둥이 · 같은 개념 다른 자료</span><span class="ok">정답 ⑤</span></div>
+<div class="qtext">다음은 체육대회 준비를 위한 단체 대화방의 대화이다. 대화에서 인권 감수성이 가장 잘 드러난 말은?<div class="cho"><span>① 서연: “체육대회 안내문은 사진으로만 올릴게. 다들 확인해 줘!”</span><span>② 민호: “사진이면 되지, 뭐. 굳이 바꿀 필요 있나?”</span><span>③ 다현: “체육대회 기대된다! 빨리 날짜가 됐으면 좋겠다.”</span><span>④ 나: “알겠어, 나도 저장해 둘게.”</span><span>⑤ 준호: “사진으로만 올리면 화면 읽기 프로그램을 쓰는 친구는 내용을 알 수 없잖아. 글로도 같이 올려 줄래?”</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 체육대회 안내문을 사진으로만 올리려는 대화방의 다섯 가지 말</li><li>묻는 것: 인권 감수성이 <span class="box">가장 잘 드러난</span> 말</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">자기 기준의 말 지우기</span>서연 · 민호는 '사진이면 충분하다'는 자기 기준 → 지운다. 다현은 자기 기대만 말했고, 나는 동의만 했다</li><li><span class="sh">준호의 말에서 찾기</span>'화면 읽기 프로그램을 쓰는 친구는 <b>내용을 알 수 없잖아</b>' → 눈이 불편한 친구가 겪을 불편을 <b>알아차림</b> · '글로도 같이 올려 줄래?' → 불편을 줄이는 <b>방법을 제안</b></li><li><span class="sh">정답 확정</span>알아차림 + 공감 · 제안이 함께 있는 <b>⑤ 준호</b>가 정답</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①이나 ②를 골랐다면 '사진으로 올리면 다들 볼 수 있다'는 <b>자기 기준</b>으로 읽은 것입니다. 인권 감수성은 '내가 편하면 되는가?'가 아니라 '<b>누가 불편할까?</b>'를 묻는 능력입니다. 좋은 분위기의 말(다현)이나 동의만 하는 말(나)도 불편한 사람을 떠올리지 않으면 정답이 아닙니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>인권 감수성</b><span class="kf">일상에서 <b>인권 문제를 알아차리고</b>, 그 사람의 입장에서 <b>공감</b>하는 능력</span><span class="kf">예: 엘리베이터 고장을 알아차리고 불편한 사람을 떠올림 · 사진으로만 된 안내문을 글로도 올려 달라고 말함</span><span class="kf">법이 있어도 사람들의 마음이 무심하면 차별이 남는다. 그래서 인권 보장의 출발점이 된다</span><span class="km">외우는 법 · '알아차림 + 공감 + 방법 제안'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 346.7" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="2.0" y="2.0" width="326.0" height="342.7" rx="12" stroke="#6b7785" stroke-width="1.6" fill="#ffffff" fill-opacity="1"/><rect x="2.0" y="2.0" width="326.0" height="22.0" rx="12" stroke="#6b7785" stroke-width="0" fill="#e9eef4" fill-opacity="1"/><rect x="2.0" y="14.0" width="326.0" height="10.0" rx="0" stroke="#6b7785" stroke-width="0" fill="#e9eef4" fill-opacity="1"/><line class="" x1="2.0" y1="24.0" x2="328.0" y2="24.0" stroke="#6b7785" stroke-width="1" stroke-linecap="round"/><text class="tl" x="165.0" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">체육대회 준비 대화방</text><circle cx="19.0" cy="39.0" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="34.0" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">서연</text><rect x="32.0" y="41.0" width="235.5" height="37.7" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="52.5" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">체육대회 안내문은 사진으로만 올릴게. 다들</text><text class="tl" x="39.0" y="66.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">확인해 줘!</text><circle cx="19.0" cy="105.7" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="100.7" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">민호</text><rect x="32.0" y="107.7" width="230.1" height="23.9" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="119.2" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">사진이면 되지, 뭐. 굳이 바꿀 필요 있나?</text><circle cx="19.0" cy="158.6" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="153.6" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">다현</text><rect x="32.0" y="160.6" width="214.5" height="37.7" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="172.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">체육대회 기대된다! 빨리 날짜가 됐으면</text><text class="tl" x="39.0" y="185.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">좋겠다.</text><rect x="168.4" y="216.3" width="151.6" height="23.9" rx="8" stroke="#c9b458" stroke-width="1" fill="#fff3b0" fill-opacity="1"/><text class="tl" x="175.4" y="227.8" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">알겠어, 나도 저장해 둘게.</text><circle cx="19.0" cy="267.2" r="8.0" stroke="#888" stroke-width="1" fill="#d6dee8" fill-opacity="1"/><text class="tl" x="32.0" y="262.2" font-size="9" text-anchor="start" dominant-baseline="middle" fill="#444" style="font-weight:700;">준호</text><rect x="32.0" y="269.2" width="227.6" height="51.6" rx="8" stroke="#aab4be" stroke-width="1" fill="#fff" fill-opacity="1"/><text class="tl" x="39.0" y="280.7" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">사진으로만 올리면 화면 읽기 프로그램을</text><text class="tl" x="39.0" y="294.5" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">쓰는 친구는 내용을 알 수 없잖아. 글로도</text><text class="tl" x="39.0" y="308.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">같이 올려 줄래?</text><g class="ov" data-s="2" data-a="pop"><rect x="30.0" y="267.2" width="231.6" height="55.6" rx="7" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="100.2" y="321.6" width="159.3" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="105.2" y="329.7" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">눈이 불편한 친구의 처지 · 제안</text></g></svg></div></div></div><h2 class="ah">④ 복합 쌍둥이 — [보기] · 대화 3단계 소거법</h2><div class="ex" id="a5"><div class="exh">
+<div class="eh"><span class="no">5번</span><span class="tag">청각 장애인의 정보 접근권 (학생 의견 고르기)</span><span class="tag">Ⅲ-1 인권 · 기출유형</span><span class="tag">복합 · 3단계 소거법</span><span class="ok">정답 ② 을, 병</span></div>
+<div class="qtext">다음 [자료]를 읽고, 학생들이 한 말 중 바르게 말한 학생만을 있는 대로 고른 것은?<div class="jaryo">긴급 재난 방송과 일부 공공 안내 영상에 자막이나 수어 통역이 없어, 청각 장애인이 중요한 안전 정보를 제때 알기 어렵다.</div><div class="cho"><span>① 갑, 을</span><span>② 을, 병</span><span>③ 갑, 정</span><span>④ 병, 정</span><span>⑤ 갑, 을, 병</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 재난 방송·안내 영상에 자막·수어 통역이 없는 사례 + 학생 네 명의 의견</li><li>묻는 것: 바르게 말한 학생을 <span class="box">있는 대로</span> — 이름 옆에 O / X를 하나씩 판정</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">갑 판정</span>'가족이 대신 알려 주는 것으로 충분해' → 사회 · 국가의 책임을 가족에게 떠넘김 → <b>X</b></li><li><span class="sh">을 · 병 판정</span>을: 안전 정보 접근은 누구나 누릴 기본 권리 → 자막 · 수어 통역 제도가 필요함 → <b>O</b> / 병: 불편한 이웃의 처지를 생각하는 <b>공감 · 배려</b> → <b>O</b></li><li><span class="sh">정 판정 → 고르기</span>정: 약자를 위한 편의 제공을 '불공평한 특혜'로 봄 → 특혜가 아니라 기본 권리를 함께 누리게 하는 보장이므로 <b>X</b> → <b>을, 병 (②)</b></li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">④나 ⑤를 골랐다면 정이나 갑의 말을 O로 본 것입니다. 장애인 편의 시설이나 수어 통역은 소수에게 주는 <b>특혜</b>가 아니라, 누구나 똑같이 기본 권리를 누릴 수 있도록 돕는 <b>인권 보장</b>입니다. 인권 보장은 가족의 책임만이 아니라 법과 제도(국가 · 사회)의 책임이기도 합니다. 외우는 법: 사회적 약자의 권리 = <b>제도 + 공감 · 배려</b>.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>사회적 약자의 인권 보호</b><span class="kf"><b>사회적 약자</b>: 장애인 · 노인 · 아동 · 이주민처럼 스스로 권리를 지키기 어려운 사람들</span><span class="kf">이동권처럼 기본적 권리가 실제로 누려지도록 <b>편의 시설 · 제도</b>가 필요하다</span><span class="kf">편견과 차별은 인권을 침해한다 → <b>고정 관념을 버리고</b> 역지사지하기</span><span class="km">외우는 법 · '약자 = 제도 + 편견 버리기'</span></div><div><b>인권 보장을 위한 노력</b><span class="kf"><b>개인</b>: 인권 감수성을 기르고, 다른 사람의 인권을 <b>존중</b>한다</span><span class="kf"><b>사회 · 국가</b>: 인권을 보장하는 <b>법과 제도</b>를 마련하고 차별을 막는다</span><span class="kf"><b>국제 사회</b>: 인권 침해를 막기 위해 <b>협력</b>한다 (인권 문제는 나라 밖에서도 일어난다)</span><span class="kf">내 권리도 다른 사람의 인권을 침해하면 <b>제한될 수 있다</b></span><span class="km">외우는 법 · '나 · 우리 · 세계 — 존중 · 제도 · 협력'</span></div><div><b>복합 문제 3단계 소거법</b><span class="kf">① 질문의 <b>부정어</b>(옳지 않은 · 아닌 · 있는 대로 고른)에 동그라미</span><span class="kf">② [보기] ㄱ · ㄴ · ㄷ · ㄹ, 학생 말 갑 · 을 · 병 · 정 옆에 하나씩 <b>O / X</b></span><span class="kf">③ <b>극단어</b>(무조건 · 항상 · 오직 · 절대)와 <b>이기적 이유</b>(나만 · 이익만 · 편하니까)가 있는 문장은 의심하고 지우기</span><span class="km">외우는 법 · '동그라미 → OX → 극단어 · 이기심 지우기'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 287.6" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><circle cx="22.0" cy="16.0" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,40.8 Q10.8,26.0 22.0,26.0 Q33.2,26.0 34.0,40.8 Z" stroke="#444" stroke-width="1.2" fill="#7aa6d8" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="47.8" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">갑</text><rect x="52.0" y="4.0" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,14.0 43.0,19.0 52.5,25.0" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="15.0" x2="52.6" y2="24.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="18.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">청각 장애인은 방송을 보기 어려우니 가족이 대신 알려</text><text class="tl" x="60.0" y="32.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">주는 것으로 충분해.</text><circle cx="22.0" cy="86.0" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,110.8 Q10.8,96.0 22.0,96.0 Q33.2,96.0 34.0,110.8 Z" stroke="#444" stroke-width="1.2" fill="#e39a4a" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="117.8" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">을</text><rect x="52.0" y="74.0" width="274.0" height="55.6" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,84.0 43.0,89.0 52.5,95.0" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="85.0" x2="52.6" y2="94.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="86.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">안전 정보를 아는 것은 누구에게나 보장되어야 할</text><text class="tl" x="60.0" y="101.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">권리이므로, 자막과 수어 통역을 의무화하는 제도가</text><text class="tl" x="60.0" y="115.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">필요해.</text><circle cx="22.0" cy="161.6" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,186.4 Q10.8,171.6 22.0,171.6 Q33.2,171.6 34.0,186.4 Z" stroke="#444" stroke-width="1.2" fill="#6fbf73" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="193.4" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">병</text><rect x="52.0" y="149.6" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,159.6 43.0,164.6 52.5,170.6" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="160.6" x2="52.6" y2="169.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="163.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">나도 일상에서 불편을 겪는 이웃의 처지를 떠올리며</text><text class="tl" x="60.0" y="178.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">공감하고 배려하는 태도를 가져야겠어.</text><circle cx="22.0" cy="231.6" r="8.0" stroke="#444" stroke-width="1.2" fill="#fde9cf" fill-opacity="1"/><path class="" d="M10.0,256.4 Q10.8,241.6 22.0,241.6 Q33.2,241.6 34.0,256.4 Z" stroke="#444" stroke-width="1.2" fill="#c5a3e8" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><text class="tl" x="22.0" y="263.4" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">정</text><rect x="52.0" y="219.6" width="274.0" height="44.0" rx="7" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1"/><polyline class="" points="52.5,229.6 43.0,234.6 52.5,240.6" stroke="#555" stroke-width="1.1" fill="#ffffff" fill-opacity="1" stroke-linejoin="round"/><line class="" x1="52.6" y1="230.6" x2="52.6" y2="239.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><text class="tl" x="60.0" y="233.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">이용하는 소수만을 위해 자막과 수어 통역을 지원하는</text><text class="tl" x="60.0" y="248.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="">것은 다수에게 불공평한 특혜일 뿐이야.</text><g class="ov" data-s="1" data-a="pop"><rect x="50.0" y="2.0" width="278.0" height="48.0" rx="8" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="195.4" y="50.9" width="128.6" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="200.4" y="59.0" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">X 책임을 가족에게 떠넘김</text></g><g class="ov" data-s="2" data-a="pop"><rect x="50.0" y="72.0" width="278.0" height="59.6" rx="8" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="196.8" y="132.4" width="127.2" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="201.8" y="140.6" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">O 제도 · 기본 권리 보장</text></g><g class="ov" data-s="2" data-a="pop"><rect x="50.0" y="147.6" width="278.0" height="48.0" rx="8" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="246.6" y="196.4" width="77.5" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="251.6" y="204.6" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">O 공감 · 배려</text></g><g class="ov" data-s="3" data-a="pop"><rect x="50.0" y="217.6" width="278.0" height="48.0" rx="8" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="221.7" y="266.4" width="102.3" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="226.7" y="274.6" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">X 약자 보호 ≠ 특혜</text></g></svg></div></div></div><div class="ex" id="a6"><div class="exh">
+<div class="eh"><span class="no">6번</span><span class="tag">인권 보장의 노력 [보기] (쌍둥이)</span><span class="tag">Ⅲ-1 인권 · 기출유형</span><span class="tag">쌍둥이 · 같은 개념 다른 자료</span><span class="ok">정답 ① ㄱ, ㄴ</span></div>
+<div class="qtext">다음 [보기]는 인권에 대한 내용이다. 옳은 것만을 [보기]에서 있는 대로 고른 것은?<div class="bogi"><span class="bl">보기</span>ㄱ. 1948년 세계 인권 선언은 모든 사람이 태어날 때부터 자유롭고, 존엄성과 권리에서 평등하다고 선언하였다.<br>ㄴ. 장애인 편의 시설을 마련하고 차별을 막는 법과 제도를 만드는 것은 국가와 사회의 역할이다.<br>ㄷ. 인권 침해는 나라 안의 문제이므로, 국제 사회가 협력할 필요는 없다.<br>ㄹ. 내 권리는 다른 사람의 인권을 침해하더라도 제한받지 않으므로, 나의 편의를 먼저 챙겨야 한다.</div><div class="cho"><span>① ㄱ, ㄴ</span><span>② ㄱ, ㄷ</span><span>③ ㄴ, ㄷ</span><span>④ ㄴ, ㄹ</span><span>⑤ ㄷ, ㄹ</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 인권에 관한 네 가지 내용 ㄱ ~ ㄹ</li><li>묻는 것: 옳은 것만 <span class="box">있는 대로</span> — ㄱ ~ ㄹ을 하나씩 O / X로 판정</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">ㄱ · ㄴ 판정 → O</span>ㄱ: 세계 인권 선언(1948년)의 핵심 정신 → <b>O</b> / ㄴ: 법과 제도를 마련하는 것은 국가 · 사회의 노력 → <b>O</b></li><li><span class="sh">ㄷ 판정 → X</span>'협력할 필요는 없다' → 인권 보장을 위한 <b>국제 사회의 협력</b>을 부정하는 말 → <b>X</b></li><li><span class="sh">ㄹ 판정 → 고르기</span>'제한받지 않으므로 먼저 챙겨야' → 극단어 + 다른 사람의 인권 침해를 정당화하는 <b>이기적 이유</b> → <b>X</b> → <b>ㄱ, ㄴ (①)</b></li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">④나 ⑤를 골랐다면 ㄹ의 '내 권리'라는 말에 끌려 O로 본 것입니다. 내 권리도 다른 사람의 인권을 침해하면 제한될 수 있습니다. ②나 ③처럼 ㄷ을 O로 봤다면 인권 침해는 나라 밖에서도 일어나므로 국제 사회의 협력이 필요하다는 점을 떠올리세요. 외우는 법: 인권 보장의 주체는 <b>개인 · 사회 · 국가 · 국제 사회</b>이며, 각각 존중 · 제도 · 협력을 맡습니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>세계 인권 선언 (1948년)</b><span class="kf">1948년 유엔 총회에서 채택된 <b>세계 인권 선언</b>: 인권을 모든 인류가 함께 지켜야 할 공통 가치로 밝혔다</span><span class="kf">핵심 정신: <b>모든 사람은 태어날 때부터 자유롭고, 존엄성과 권리에서 평등하다</b></span><span class="km">외우는 법 · '1948 · 자유 · 존엄 · 평등'</span></div><div><b>인권 보장을 위한 노력</b><span class="kf"><b>개인</b>: 인권 감수성을 기르고, 다른 사람의 인권을 <b>존중</b>한다</span><span class="kf"><b>사회 · 국가</b>: 인권을 보장하는 <b>법과 제도</b>를 마련하고 차별을 막는다</span><span class="kf"><b>국제 사회</b>: 인권 침해를 막기 위해 <b>협력</b>한다 (인권 문제는 나라 밖에서도 일어난다)</span><span class="kf">내 권리도 다른 사람의 인권을 침해하면 <b>제한될 수 있다</b></span><span class="km">외우는 법 · '나 · 우리 · 세계 — 존중 · 제도 · 협력'</span></div><div><b>복합 문제 3단계 소거법</b><span class="kf">① 질문의 <b>부정어</b>(옳지 않은 · 아닌 · 있는 대로 고른)에 동그라미</span><span class="kf">② [보기] ㄱ · ㄴ · ㄷ · ㄹ, 학생 말 갑 · 을 · 병 · 정 옆에 하나씩 <b>O / X</b></span><span class="kf">③ <b>극단어</b>(무조건 · 항상 · 오직 · 절대)와 <b>이기적 이유</b>(나만 · 이익만 · 편하니까)가 있는 문장은 의심하고 지우기</span><span class="km">외우는 법 · '동그라미 → OX → 극단어 · 이기심 지우기'</span></div></div>
+</div></div></div>
+<h2 class="ah" id="core-ans">핵심 개념 10 정답 — 매일 같은 내용</h2><table class="akey"><tr><th>번호</th><th>단원</th><th>묻는 것</th><th>정답</th></tr><tr><td>1</td><td>Ⅱ-2 우정</td><td style='text-align:left'>아리스토텔레스의 우정 세 가지와 참된 우정</td><td style='text-align:left'><b>이익 · 즐거움 · 덕에 기초한 우정 → 덕에 기초한 우정이 참된 우정(오래 간다)</b></td></tr><tr><td>2</td><td>Ⅱ-2 우정</td><td style='text-align:left'>나 전달법의 3요소</td><td style='text-align:left'><b>상대의 행동(사실) + 나의 감정 + 나의 바람 (상대를 비난하는 너 전달법 X)</b></td></tr><tr><td>3</td><td>Ⅱ-3 가상 공간</td><td style='text-align:left'>가상 공간의 특성</td><td style='text-align:left'><b>익명성 · 개방성 · 시공간을 넘어섬 · 빠른 전파 · 기록이 오래 남음</b></td></tr><tr><td>4</td><td>Ⅱ-3 가상 공간</td><td style='text-align:left'>가상 공간에서 지킬 도덕 원칙 4가지</td><td style='text-align:left'><b>존중 · 책임 · 정의 · 해악 금지</b></td></tr><tr><td>5</td><td>Ⅲ-1 인권</td><td style='text-align:left'>인간 존엄성</td><td style='text-align:left'><b>인간은 인간이라는 이유만으로 존엄하다 → 수단이 아닌 목적으로 대한다</b></td></tr><tr><td>6</td><td>Ⅲ-1 인권</td><td style='text-align:left'>인권의 특성 4가지</td><td style='text-align:left'><b>천부성(태어날 때부터) · 보편성(누구나) · 불가침성(빼앗을 수 없음) · 항구성(영원히)</b></td></tr><tr><td>7</td><td>Ⅲ-2 문화</td><td style='text-align:left'>문화를 바라보는 세 태도</td><td style='text-align:left'><b>자문화 중심주의(내 문화만 우월) · 문화 사대주의(남의 문화만 우월) · 문화 상대주의(그 사회의 맥락에서 이해)</b></td></tr><tr><td>8</td><td>Ⅲ-2 문화</td><td style='text-align:left'>문화 상대주의의 한계와 기준</td><td style='text-align:left'><b>인권 · 인간 존엄성을 해치는 문화까지 인정하지 않는다(극단적 문화 상대주의 경계) → 기준은 보편 윤리</b></td></tr><tr><td>9</td><td>Ⅲ-3 통일</td><td style='text-align:left'>분단 비용 vs 통일 비용</td><td style='text-align:left'><b>분단 비용: 소모적 · 분단이 계속되는 한 계속 / 통일 비용: 투자적 · 한시적 → 통일 후 통일 편익</b></td></tr><tr><td>10</td><td>Ⅲ-3 통일</td><td style='text-align:left'>통일이 필요한 이유</td><td style='text-align:left'><b>이산가족의 고통 해소(인도주의) · 민족 동질성 회복 · 전쟁 위협 해소(평화) · 경제 발전</b></td></tr></table>
+<h2 class="ah">오늘의 핵심 개념 카드 — 읽고, 가리고, 소리 내어 말하기</h2><div class="cards"><div class="card"><h4>인간 존엄성 (수단이 아닌 목적)</h4><div class="kf">인간은 <b>인간이라는 이유만으로</b> 존엄하다. 능력 · 재산 · 쓸모와 관계없다</div><div class="kf">사람을 이익이나 편리를 위한 <b>수단</b>으로만 대하면 인간 존엄성을 해친다 → 사람은 <b>목적</b>으로 존중해야 한다</div><div class="why">왜? 사람의 가치는 무엇을 얼마나 잘하는지로 정해지지 않기 때문이다.</div><div class="memo">외우는 법 · '이유 없이 존엄 · 수단 X 목적 O'</div><div class="trap">함정 · '능력이 있어야 존엄하다' → 능력에 따라 존엄성이 달라진다는 생각은 틀림.</div></div><div class="card"><h4>인권의 의미와 특성 4가지</h4><div class="kf"><b>인권</b>: 인간답게 살기 위해 누려야 할 기본적 권리</div><div class="kf"><b>천부성</b>(태어날 때부터 가짐) · <b>보편성</b>(누구에게나 적용) · <b>불가침성</b>(빼앗거나 침해할 수 없음) · <b>항구성</b>(시대가 바뀌어도 계속 지켜져야 함)</div><div class="why">왜? 인권은 국가가 나누어 준 특권이 아니라, 인간이라는 이유로 가지는 권리이기 때문이다.</div><div class="memo">외우는 법 · '태어날 때 · 누구에게나 · 빼앗지 못함 · 언제나'</div><div class="trap">함정 · 천부성 ↔ 보편성 짝 바꿔치기: '태어날 때부터' 와 '누구에게나'는 다른 특성이다.</div></div><div class="card"><h4>인권 감수성</h4><div class="kf">일상에서 <b>인권 문제를 알아차리고</b>, 그 사람의 입장에서 <b>공감</b>하는 능력</div><div class="kf">예: 엘리베이터 고장을 알아차리고 불편한 사람을 떠올림 · 사진으로만 된 안내문을 글로도 올려 달라고 말함</div><div class="kf">법이 있어도 사람들의 마음이 무심하면 차별이 남는다. 그래서 인권 보장의 출발점이 된다</div><div class="why">왜? 인권 침해는 큰 사건보다 일상에서 누군가를 빠뜨리는 작은 배제에서 먼저 생기기 때문이다.</div><div class="memo">외우는 법 · '알아차림 + 공감 + 방법 제안'</div><div class="trap">함정 · '나에게 불편이 없으니 괜찮다' → 자기 기준으로만 보는 태도는 인권 감수성이 부족한 것이다.</div></div><div class="card"><h4>사회적 약자의 인권 보호</h4><div class="kf"><b>사회적 약자</b>: 장애인 · 노인 · 아동 · 이주민처럼 스스로 권리를 지키기 어려운 사람들</div><div class="kf">이동권처럼 기본적 권리가 실제로 누려지도록 <b>편의 시설 · 제도</b>가 필요하다</div><div class="kf">편견과 차별은 인권을 침해한다 → <b>고정 관념을 버리고</b> 역지사지하기</div><div class="why">왜? 힘이 약해 제도가 없으면 기본적 권리가 쉽게 침해되기 때문이다.</div><div class="memo">외우는 법 · '약자 = 제도 + 편견 버리기'</div><div class="trap">함정 · '소수라서 신경 쓸 필요가 없다'나 '약자 편의 시설은 다수에 대한 불공평한 특혜다'는 틀림. 기본 권리를 함께 누리게 하는 보장이다.</div></div><div class="card"><h4>인권 보장을 위한 노력</h4><div class="kf"><b>개인</b>: 인권 감수성을 기르고, 다른 사람의 인권을 <b>존중</b>한다</div><div class="kf"><b>사회 · 국가</b>: 인권을 보장하는 <b>법과 제도</b>를 마련하고 차별을 막는다</div><div class="kf"><b>국제 사회</b>: 인권 침해를 막기 위해 <b>협력</b>한다 (인권 문제는 나라 밖에서도 일어난다)</div><div class="kf">내 권리도 다른 사람의 인권을 침해하면 <b>제한될 수 있다</b></div><div class="why">왜? 인권은 개인 · 사회 · 국가 · 국제 사회가 함께 지켜야 실제로 보장되기 때문이다.</div><div class="memo">외우는 법 · '나 · 우리 · 세계 — 존중 · 제도 · 협력'</div><div class="trap">함정 · '내 권리는 무엇을 해도 제한받지 않는다' → 극단어 · 이기적 생각이라 틀림.</div></div><div class="card"><h4>복합 문제 3단계 소거법</h4><div class="kf">① 질문의 <b>부정어</b>(옳지 않은 · 아닌 · 있는 대로 고른)에 동그라미</div><div class="kf">② [보기] ㄱ · ㄴ · ㄷ · ㄹ, 학생 말 갑 · 을 · 병 · 정 옆에 하나씩 <b>O / X</b></div><div class="kf">③ <b>극단어</b>(무조건 · 항상 · 오직 · 절대)와 <b>이기적 이유</b>(나만 · 이익만 · 편하니까)가 있는 문장은 의심하고 지우기</div><div class="why">왜? 도덕 복합 문제는 개념을 몰라서보다 '한꺼번에 눈으로' 풀다가 틀린다. 문장을 하나씩 판정하면 쉬운 OX 문제 여러 개가 된다.</div><div class="memo">외우는 법 · '동그라미 → OX → 극단어 · 이기심 지우기'</div><div class="trap">함정 · O/X를 다 적기 전에 선택지부터 보지 않는다. 그럴듯한 문장 하나만 보고 고르면 함정에 걸린다.</div></div><div class="card"><h4>세계 인권 선언 (1948년)</h4><div class="kf">1948년 유엔 총회에서 채택된 <b>세계 인권 선언</b>: 인권을 모든 인류가 함께 지켜야 할 공통 가치로 밝혔다</div><div class="kf">핵심 정신: <b>모든 사람은 태어날 때부터 자유롭고, 존엄성과 권리에서 평등하다</b></div><div class="why">왜? 전쟁과 인권 침해를 겪은 뒤, 인권을 나라와 상관없이 모든 사람이 누려야 할 가치로 다시 확인했기 때문이다.</div><div class="memo">외우는 법 · '1948 · 자유 · 존엄 · 평등'</div><div class="trap">함정 · 세계 인권 선언을 나라마다 직접 적용되는 법 조항 묶음으로 외우면 틀림. 공동의 목표를 밝힌 선언이다.</div></div></div>
+</div></div>
+<script>window.SHEET_CFG={"runHead": "중학교 1학년 도덕 · Day 3 · Ⅲ-1 인권은 보편적 가치일까?", "subtitle": "쉬운 확보 2 · 쌍둥이 1쌍 · 복합 쌍둥이 1쌍 (20분)", "footL": "도덕 1학년", "openSteps": false};</script>
+<script></script>
+<script>(function () {
+  "use strict";
+  const CFG = window.SHEET_CFG || {};
+
+  /* ---------- 1. 문제지 A4 2단 배치 ---------- */
+  function paginate() {
+    const flow = document.getElementById("qflow");
+    const sheet = document.getElementById("sheet");
+    if (!flow || !sheet) return;
+    const blocks = Array.from(flow.children);
+    let pageNo = 0, page, cols, ci;
+    function newPage(first) {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      const head = first ? document.getElementById("ehead-tpl").innerHTML
+        : `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div>`;
+      page.innerHTML = head + '<div class="cols"><div class="col"></div><div class="col"></div></div>' +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      cols = page.querySelectorAll(".col");
+      ci = 0;
+    }
+    function newFull() {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      page.innerHTML = `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div><div class="fullp"></div>` +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      return page.querySelector(".fullp");
+    }
+    let first = true;
+    blocks.forEach((b) => {
+      if (b.classList.contains("fullpage")) {
+        const fp = newFull();
+        fp.appendChild(b);
+        page = null;
+        return;
+      }
+      if (!page || !cols) { newPage(first); first = false; }
+      if (b.classList.contains("colbreak") && cols[ci].children.length) { advance(); }
+      if (b.classList.contains("pagebreak") && (cols[0].children.length || cols[1].children.length)) { newPage(false); }
+      let col = cols[ci];
+      col.appendChild(b);
+      if (col.scrollHeight > col.clientHeight + 2 && col.children.length > 1) {
+        col.removeChild(b);
+        const prev = col.lastElementChild;
+        const orphan = prev && prev.classList.contains("secb") && col.children.length > 1 ? prev : null;
+        if (orphan) col.removeChild(orphan);   // 섹션 제목이 단 끝에 홀로 남지 않게 함께 이동
+        advance();
+        if (orphan) cols[ci].appendChild(orphan);
+        cols[ci].appendChild(b);
+      }
+    });
+    function advance() {
+      if (ci === 0) ci = 1; else { newPage(false); }
+    }
+    const pages = sheet.querySelectorAll(".page");
+    pages.forEach((p, i) => { const pn = p.querySelector(".pn"); if (pn) pn.textContent = `${i + 1} / ${pages.length}`; });
+    flow.remove();
+  }
+
+  /* ---------- 2. 해설 단계 재생 ---------- */
+  function setupPlayers() {
+    document.querySelectorAll(".ex").forEach((card) => {
+      const steps = Array.from(card.querySelectorAll(".steps li"));
+      const ovs = Array.from(card.querySelectorAll("[data-s]"));
+      const blks = Array.from(card.querySelectorAll(".blk"));
+      const cnt = card.querySelector(".cnt");
+      const n = steps.length;
+      let k = CFG.openSteps ? n : 0;
+      let timer = null;
+      function render() {
+        steps.forEach((li, i) => { li.classList.toggle("hid", i >= k); li.classList.toggle("cur", i === k - 1); });
+        ovs.forEach((o) => { const on = +o.dataset.s <= k; if (on && !o.classList.contains("on")) { o.classList.add("on"); } else if (!on) o.classList.remove("on"); });
+        const sortOn = ovs.some((o) => o.dataset.a === "sort" && +o.dataset.s <= k);
+        blks.forEach((g) => { g.style.transform = sortOn ? `translateX(${g.dataset.dx}px)` : "translateX(0px)"; });
+        if (cnt) cnt.textContent = `${k} / ${n} 단계`;
+      }
+      card.querySelector(".b-next")?.addEventListener("click", () => { if (k < n) { k++; render(); } });
+      card.querySelector(".b-prev")?.addEventListener("click", () => { if (k > 0) { k--; render(); } });
+      card.querySelector(".b-all")?.addEventListener("click", () => { k = n; render(); });
+      card.querySelector(".b-reset")?.addEventListener("click", () => { k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
+      card.querySelector(".b-play")?.addEventListener("click", () => {
+        if (timer) { clearInterval(timer); timer = null; return; }
+        k = 0; ovs.forEach((o) => o.classList.remove("on")); render();
+        timer = setInterval(() => { if (k >= n) { clearInterval(timer); timer = null; return; } k++; render(); }, 2200);
+      });
+      card._all = () => { k = n; render(); };
+      render();
+    });
+  }
+
+  /* ---------- 3. 인쇄 ---------- */
+  function setupPrint() {
+    const all = () => document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+    document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => {
+      document.body.classList.remove("print-q", "print-a");
+      if (b.dataset.print !== "all") document.body.classList.add("print-" + b.dataset.print);
+      all();
+      setTimeout(() => window.print(), 300);
+    }));
+    window.addEventListener("afterprint", () => document.body.classList.remove("print-q", "print-a"));
+    window.addEventListener("beforeprint", all);
+    document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => {
+      document.getElementById(b.dataset.goto)?.scrollIntoView({ behavior: "smooth" });
+    }));
+  }
+
+  /* ---------- 3-1. PDF 메뉴 · 저장 안내 ---------- */
+  function setupPdf() {
+    const m = document.querySelector(".pdfm"), modal = document.getElementById("pdf-modal");
+    if (!m) return;
+    m.querySelector(".pdf-toggle").addEventListener("click", (e) => { e.stopPropagation(); m.classList.toggle("open"); });
+    document.addEventListener("click", () => m.classList.remove("open"));
+    let kind = "all";
+    m.querySelectorAll("[data-pdfsave]").forEach((b) => b.addEventListener("click", () => { kind = b.dataset.pdfsave; modal.classList.add("show"); }));
+    modal.querySelector(".cancel").addEventListener("click", () => modal.classList.remove("show"));
+    modal.querySelector(".go").addEventListener("click", () => {
+      modal.classList.remove("show");
+      document.body.classList.remove("print-q", "print-a");
+      if (kind !== "all") document.body.classList.add("print-" + kind);
+      document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+      const old = document.title;
+      document.title = old.split(" — ")[0] + (kind === "q" ? " 문제지" : kind === "a" ? " 해설지" : " 전체");
+      setTimeout(() => { window.print(); document.title = old; }, 350);
+    });
+    // 미리 만든 PDF가 없으면(파일로 열었을 때 확인 불가) 링크는 그대로 둔다
+  }
+
+  /* ---------- 4. 타이머 ---------- */
+  function setupTimer() {
+    const box = document.querySelector(".timer");
+    if (!box) return;
+    const tv = box.querySelector(".tv");
+    let total = (+box.dataset.min || 45) * 60, left = total, h = null;
+    const show = () => { const m = Math.floor(left / 60), s = left % 60; tv.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; box.classList.toggle("warn", left <= 300 && left > 0); };
+    box.querySelector(".t-go").addEventListener("click", (e) => {
+      if (h) { clearInterval(h); h = null; e.target.textContent = "시작"; return; }
+      e.target.textContent = "멈춤";
+      h = setInterval(() => { if (left > 0) { left--; show(); } else { clearInterval(h); h = null; tv.textContent = "종료!"; } }, 1000);
+    });
+    box.querySelector(".t-rs").addEventListener("click", () => { clearInterval(h); h = null; left = total; box.querySelector(".t-go").textContent = "시작"; show(); });
+    show();
+  }
+
+  function init() {
+    paginate();
+    setupPlayers();
+    setupPrint();
+    setupPdf();
+    setupTimer();
+    if (window.SHEET_EXTRA) window.SHEET_EXTRA();
+  }
+  const go = () => (document.fonts && document.fonts.ready ? document.fonts.ready.then(init) : init());
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+</body></html>

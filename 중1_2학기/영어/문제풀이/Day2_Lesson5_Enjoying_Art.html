@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 2 · Lesson 5 Enjoying Art — 재귀대명사 · to부정사(목적) — 문제지 · 정답 해설</title><style>/* ============ 기본 ============ */
+:root{--ink:#111;--muted:#5b6270;--line:#222;--soft:#eef1f5;--red:#e5383b;--blue:#1f6feb;--grn:#1a9e5a;--org:#f08c00;--pur:#7b3fe4;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","BatangChe",serif;
+  --sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#d9dde3;color:var(--ink);font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;font-size:.86em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em}
+.frac>span:last-child{padding:0 .15em}
+.box{border:1.6px solid var(--red);padding:0 .25em;border-radius:3px}
+b{font-weight:700}
+
+/* ============ 도구 막대 (화면 전용) ============ */
+.toolbar{position:sticky;top:0;z-index:50;background:#20262e;color:#fff;display:flex;gap:8px;align-items:center;padding:8px 14px;flex-wrap:wrap;font-size:14px}
+.toolbar .ttl{font-weight:700;margin-right:auto}
+.toolbar button,.ctrl button{font-family:var(--sans);border:0;border-radius:7px;padding:6px 11px;font-size:13px;cursor:pointer;background:#e9edf2;color:#111}
+.toolbar button.pri{background:#ffd43b}
+.toolbar a{color:#9cc4ff}
+.timer{display:flex;align-items:center;gap:6px;background:#2f3741;border-radius:8px;padding:3px 8px}
+.timer .tv{font:700 18px/1 ui-monospace,Menlo,monospace;min-width:64px;text-align:center}
+.timer.warn .tv{color:#ff6b6b;animation:pulse 1s infinite}
+
+/* ============ A4 시험지 페이지 ============ */
+.sheet{padding:18px 0 40px}
+.page{width:210mm;height:297mm;margin:0 auto 18px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:11mm 11mm 9mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ehead{border:2px solid var(--line);margin-bottom:5mm}
+.ehead .r1{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.ehead .r2{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 10px 6px}
+.ehead .subj{font:800 30px/1 var(--serif);letter-spacing:.5em;padding-left:.5em}
+.ehead .day{font-size:14px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:4px 8px}
+.ehead .r3{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr 1.2fr;border-top:1px solid var(--line);font-size:12px}
+.ehead .r3 div{border-right:1px solid var(--line);padding:5px 7px;height:28px}
+.ehead .r3 div:last-child{border-right:0}
+.notice{font-size:11.5px;line-height:1.55;border:1px dashed #888;padding:5px 9px;margin-bottom:4mm;font-family:var(--serif)}
+.phead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-bottom:1.5px solid var(--line);padding-bottom:3px;margin-bottom:4mm}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;position:relative;min-height:0}
+.cols:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #555}
+.col{overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.pfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid #999;padding-top:3px;margin-top:3mm}
+.fullp{flex:1;min-height:0;overflow:hidden}
+
+/* 문제 */
+.q{font-family:var(--serif);font-size:13.6px;line-height:1.72;margin:0 0 6.5mm;break-inside:avoid}
+.q .qn{font-family:var(--sans);font-weight:800;font-size:15px;margin-right:4px}
+.q .pts{font-family:var(--sans);font-size:11.5px;font-weight:700;margin-left:4px;white-space:nowrap}
+.q .src{font-family:var(--sans);font-size:10px;color:#8a8f98;margin-left:4px}
+.q .fig{text-align:center;margin:5px 0 3px}
+.q .fig svg{width:100%;height:auto}
+.q .cho{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:2px 10px;margin-top:4px}
+.q .cho span{white-space:nowrap}
+.q .cho.c3{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:22px}
+.q .cho.c2{grid-template-columns:1fr 1fr}
+.q .cho.c1 span{white-space:normal}
+.q .cho.c1{grid-template-columns:1fr}
+.q .sub{margin:2px 0 0 4px}
+.q .ansline{margin-top:7px;border-bottom:1px solid #aaa;height:22px;font-size:11px;color:#999;font-family:var(--sans)}
+.q .wbox{border:1px solid #999;height:34mm;margin-top:6px;border-radius:2px;font-size:10.5px;color:#999;padding:3px 6px;font-family:var(--sans)}
+.q .oxbox{display:flex;gap:14px;margin-top:6px;font:800 16px/1 var(--sans)}
+.q .oxbox span{display:inline-grid;place-items:center;width:34px;height:30px;border:1.6px solid #333;border-radius:50%}
+.x .ic{background:#f08c00}
+.xbox{background:#fff8ec;border:1.5px solid #f3cf8f;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.rung{display:inline-block;font:700 10.5px/1 var(--sans);border-radius:999px;padding:3px 7px;margin-right:5px;vertical-align:2px}
+.rung.r1{background:#e7f0ff;color:#1f4fb3}.rung.r2{background:#e6f7ee;color:#11734a}.rung.r3{background:#fff1dc;color:#a35b00}.rung.ch{background:#fde7ea;color:#b4232b}.rung.rd{background:#efe8fd;color:#5a2bbf}
+.secb{font:800 13px/1.3 var(--sans);background:#20262e;color:#fff;padding:5px 9px;margin:0 0 4mm;border-radius:3px;break-after:avoid}
+.secb small{font-weight:500;opacity:.85;margin-left:6px}
+.tbl{border-collapse:collapse;margin:4px auto;font-size:12.5px;font-family:var(--sans)}
+.tbl th,.tbl td{border:1px solid #444;padding:3px 10px;text-align:center}
+.tbl th{background:#f0f2f5}
+.tbl.sl td.lv{text-align:left;letter-spacing:.35em}
+.tbl td.torn{background:repeating-linear-gradient(135deg,#f4f4f4 0 6px,#e3e3e3 6px 12px);min-width:60px;position:relative}
+.tbl td.torn:after{content:"(찢어짐)";font-size:10px;color:#999}
+.tbl td.torn .fillv{position:relative;z-index:2;background:#fff;padding:0 6px;font-weight:800;color:var(--red)}
+.tbl td.torn:has(.fillv.on):after{content:""}
+.tcap{font-size:11px;color:var(--muted);text-align:center}
+.blank12{width:100%;border-collapse:collapse;font-size:12.5px}
+.blank12 th,.blank12 td{border:1px solid #444;padding:5px 7px;vertical-align:top}
+.blank12 td.w{height:15mm}
+.omr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;font-size:12px}
+.omr div{border-bottom:1px solid #999;padding:3px 2px}
+
+/* ============ 해설지 ============ */
+.ans{width:210mm;margin:0 auto;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:12mm 12mm 14mm}
+.ahead{border:2px solid var(--line);text-align:center;padding:8px;margin-bottom:6mm}
+.ahead h1{font:800 22px/1.3 var(--serif);margin:0}
+.ahead p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.akey{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6mm}
+.akey td,.akey th{border:1px solid #555;padding:4px 6px;text-align:center}
+.akey th{background:#f0f2f5}
+.how{background:#f6f8fb;border:1px solid #d6dce4;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:1.6;margin-bottom:6mm}
+.ex{border:1.5px solid #c9d1dc;border-radius:10px;margin:0 0 7mm;break-inside:avoid;overflow:hidden}
+.ex .eh{display:flex;align-items:center;gap:8px;background:#20262e;color:#fff;padding:7px 12px;font-size:13.5px}
+.ex .eh .no{font-weight:800;font-size:16px}
+.ex .eh .tag{background:#3a4350;border-radius:5px;padding:2px 7px;font-size:11.5px}
+.ex .eh .ok{margin-left:auto;background:#ffd43b;color:#111;border-radius:6px;padding:3px 9px;font-weight:800}
+.ex .eb{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;padding:10px 12px}
+.ex .eb.nofig{grid-template-columns:1fr}
+.ex .qtext{margin:10px 12px 0;font-family:var(--serif);font-size:13px;line-height:1.65;background:#fafbfc;border-left:4px solid #c9d1dc;padding:6px 10px}
+.ex .qtext .cho{display:flex;flex-wrap:wrap;gap:4px 16px}
+.blk-t{font:800 13px/1.3 var(--sans);margin:8px 0 4px;display:flex;align-items:center;gap:6px}
+.blk-t .ic{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;color:#fff;font-size:12px}
+.u .ic{background:#1f6feb}.s .ic{background:#1a9e5a}.w .ic{background:#e5383b}.k .ic{background:#7b3fe4}
+.u ul{margin:2px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:6px 8px 6px 34px;margin:4px 0;border-radius:7px;font-size:13px;line-height:1.6;background:#f3f8f5;transition:opacity .4s,transform .4s}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:8px;top:7px;width:19px;height:19px;border-radius:50%;background:var(--grn);color:#fff;font:700 11px/19px var(--sans);text-align:center}
+.steps li .sh{font-weight:800;color:#11734a;margin-right:4px}
+.steps li.hid{opacity:0;transform:translateY(6px);height:0;padding:0 8px 0 34px;margin:0;overflow:hidden}
+.steps li.cur{outline:2px solid var(--grn);background:#e3f4ea}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.ctrl button{padding:5px 10px;font-size:12px}
+.ctrl button.nx{background:#1a9e5a;color:#fff}
+.ctrl .cnt{font-size:11.5px;color:var(--muted);align-self:center;margin-left:4px}
+.wbox2{background:#fff4f4;border:1.5px solid #f3b4b6;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.kbox{background:#f6f1ff;border:1.5px solid #cdb8f7;border-radius:8px;padding:6px 10px;font-size:12.8px;line-height:1.6}
+.kbox .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;display:block;margin:2px 0}
+.kbox .km{color:#5a2bbf}
+.fx{position:sticky;top:60px;align-self:start;text-align:center}
+.fx svg{width:100%;height:auto;background:#fff;border:1px solid #e3e7ed;border-radius:8px}
+.rub{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.rub td,.rub th{border:1px solid #bbb;padding:4px 6px}
+.rub th{background:#f3f4f6}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1.5px solid #cdb8f7;border-radius:10px;padding:8px 10px;break-inside:avoid;background:#fcfaff}
+.card h4{margin:0 0 4px;font-size:14px;color:#5a2bbf}
+.card .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.7}
+.card .why,.card .memo,.card .trap{font-size:12.3px;line-height:1.55;margin-top:4px}
+.card .memo{color:#5a2bbf;font-weight:700}
+.card .trap{color:#b4232b}
+.card svg{width:100%;max-width:220px;height:auto;display:block;margin:4px auto 0}
+h2.ah{font:800 17px/1.3 var(--sans);border-bottom:2px solid #20262e;padding-bottom:4px;margin:8mm 0 4mm}
+
+/* ============ SVG 오버레이 애니메이션 ============ */
+.fg .tl{font-family:var(--serif)}
+.fg .bgw{paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ov{opacity:0;transition:opacity .45s}
+.ov.on{opacity:1}
+.ov.on[data-a="draw"] line,.ov.on[data-a="draw"] path,.ov.on[data-a="draw"] polyline{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.3s ease forwards}
+.ov.on[data-a="pop"]{animation:pop .55s ease}
+.ov.on[data-a="pulse"]{animation:pulse 1.1s ease 2}
+.ov.hlc{display:none}.ov.hlc.on{display:inline;color:var(--red);font-weight:800;background:#ffe3e3;border-radius:3px}
+.ov.hlc.on+.base-under{display:none}
+.blk{transition:transform 1.1s cubic-bezier(.5,.1,.2,1);transform-box:fill-box}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+g.ov[data-a="pop"]{transform-box:fill-box;transform-origin:center}
+
+/* ============ PDF 메뉴 · 안내 창 (화면 전용) ============ */
+.pdfm{position:relative}
+.pdfm .menu{display:none;position:absolute;right:0;top:110%;background:#fff;color:#111;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:6px;min-width:210px;z-index:60}
+.pdfm.open .menu{display:block}
+.pdfm .menu a,.pdfm .menu button{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:6px;color:#111;text-decoration:none;font-size:13px;background:none}
+.pdfm .menu a:hover,.pdfm .menu button:hover{background:#eef1f5}
+.pdfm .menu hr{border:0;border-top:1px solid #e3e7ed;margin:4px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:80}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:12px;padding:18px 20px;max-width:440px;font-size:14px;line-height:1.7}
+.modal .box h3{margin:0 0 8px;font-size:16px}
+.modal .box ol{margin:4px 0 10px;padding-left:20px}
+.modal .box .row{display:flex;gap:8px;justify-content:flex-end}
+.modal .box button{border:0;border-radius:7px;padding:7px 13px;font-size:13px;cursor:pointer;background:#e9edf2}
+.modal .box button.pri{background:#1a9e5a;color:#fff;font-weight:700}
+
+/* ============ 인쇄 (A4) ============ */
+@page{size:A4;margin:0}
+@page sheet{size:A4;margin:0}
+@page ans{size:A4;margin:14mm 12mm 15mm 12mm;
+  @bottom-center{content:"정답 및 해설 · " counter(page);font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}
+@media print{
+  html,body{background:#fff;width:auto}
+  .toolbar,.ctrl,.noprint,.modal{display:none!important}
+  .sheet{padding:0}
+  .page{page:sheet;margin:0;box-shadow:none;break-after:page}
+  .sheet .page:last-child{break-after:auto}
+  .ans-wrap{page:ans;break-before:page}
+  .ans{box-shadow:none;width:auto;margin:0;padding:0}
+  .ahead,h2.ah{break-after:avoid}
+  h2.ah{margin:5mm 0 3mm;font-size:15px}
+  .how{margin-bottom:4mm;font-size:11.5px}
+  /* 해설 카드: 쪽 사이로 이어질 수 있게 하되, 작은 덩어리는 쪼개지 않음 */
+  .ex{break-inside:auto;margin-bottom:4mm;border-width:1.2px}
+  .ex .eh{break-after:avoid;padding:5px 10px;font-size:12.5px}
+  .ex .eb{grid-template-columns:1.5fr 1fr;gap:8px;padding:6px 9px}
+  .exh{break-inside:avoid;break-after:avoid}
+  .ex .qtext{font-size:12.3px;padding:4px 8px;margin:6px 9px 0}
+  .ecol>.blk-t.u,.ecol>.blk-t.u+ul{break-after:avoid}
+  .blk-t{margin:5px 0 3px;font-size:12px;break-after:avoid}
+  .u ul{font-size:12px;line-height:1.5;break-inside:avoid}
+  .steps li{font-size:12px;line-height:1.5;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li:before{top:5px}
+  .wbox2,.kbox{font-size:11.8px;line-height:1.5;padding:4px 8px}
+  .kbox .kf{font-size:12.5px}
+  .fx svg{max-height:62mm}
+  .steps li,.wbox2,.kbox,.xbox,.rub,.card,.akey tr,.fx{break-inside:avoid}
+  .cards{gap:6px}
+  .card{padding:6px 8px}
+  .card .why,.card .memo,.card .trap{font-size:11.5px}
+  .ov{opacity:1!important;animation:none!important;transition:none!important}
+  .ov *{animation:none!important;stroke-dashoffset:0!important}
+  .blk{transition:none!important}
+  .ov.hlc{display:inline}
+  .steps li.hid{opacity:1;transform:none;height:auto;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li.cur{outline:none}
+  .fx{position:static}
+  #scorer select{display:none}
+  body.print-q .ans-wrap{display:none}
+  body.print-a .sheet{display:none}
+  body.print-a .ans-wrap{break-before:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+.bogi{border:1.3px solid #333;border-radius:3px;margin:6px 0 4px;padding:9px 10px 6px;position:relative;font-size:13px;line-height:1.7}
+.bogi .bl{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;font:800 12px/1 var(--sans);letter-spacing:.3em}
+.ex .bogi{background:#fff}
+.jaryo{border:1px solid #888;background:#fafafa;margin:6px 0 4px;padding:7px 10px;font-size:12.8px;line-height:1.65}
+.jaryo .bl{display:block;font:800 11.5px/1.2 var(--sans);color:#333;margin-bottom:3px}
+.dtab{border-collapse:collapse;margin:4px auto;font:12px/1.45 var(--sans);width:100%}
+.dtab th,.dtab td{border:1px solid #777;padding:3px 6px;text-align:center;vertical-align:middle}
+.dtab th{background:#eef1f5}
+.dtab caption{caption-side:top;font-weight:700;font-size:11.5px;margin-bottom:2px;text-align:left}
+.dtm{display:block;color:#d62828;font-weight:800;font-size:11px}
+.fx .dtab{background:#fff}
+.jimun{border:1.2px solid #555;margin:6px 0 4px;padding:8px 11px;font-size:13px;line-height:1.78;text-align:justify;background:#fff}
+.jimun p{margin:0 0 4px;text-indent:.8em}
+.psg{margin:0 0 4mm}
+.psg .ph{font-family:var(--sans);font-weight:800;font-size:13px;margin-bottom:3px}
+.psg-a{border:1px dashed #7a8794;border-radius:6px;padding:6px 10px;margin:6px 0 10px;background:#fbfcfe;font-size:13px;line-height:1.7}
+.psg-a summary{font-weight:800;cursor:pointer;font-family:var(--sans)}
+@media print{.psg-a details{display:block}.psg-a details>*{display:block}}
+u{text-decoration-thickness:1.4px;text-underline-offset:2px}
+.en,.jimun,.dlg{font-family:"Times New Roman","Georgia",var(--serif)}
+.q .jimun,.q .dlg,.q .cho{font-size:14px}
+.jimun{text-align:left}
+.dlg{border:1.2px solid #555;margin:6px 0 4px;padding:6px 10px;font-size:13.6px;line-height:1.62;background:#fff;display:grid;grid-template-columns:auto 1fr;column-gap:7px}
+.dlg .sp{font-weight:700;white-space:nowrap}
+.dlg .ln{min-width:0}
+.dlg .full{grid-column:1 / span 2}
+.blank{display:inline-block;min-width:3.4em;border-bottom:1.3px solid #222;text-align:center;line-height:1.15;padding:0 2px;font-family:var(--sans);font-size:.86em;font-weight:700;vertical-align:baseline}
+.ex .dlg{background:#fff}
+</style>
+<style>@page ans{@top-left{content:"Day 2 · Lesson 5 Enjoying Art — 재귀대명사 · to부정사(목적) · 정답 및 해설";font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}@top-right{content:"중학교 1학년 영어";font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}</style></head>
+<body>
+<div class="toolbar"><span class="ttl">Day 2 · Lesson 5 Enjoying Art — 재귀대명사 · to부정사(목적) · 쉬운 확보 3 · 쌍둥이 2쌍 · 복합 1 (25분)</span>
+<button data-goto="sheet">문제지</button><button data-goto="answers">정답·해설</button>
+<button data-print="q">🖨 문제지 인쇄</button><button data-print="a">🖨 해설지 인쇄</button><button data-print="all">🖨 전체 인쇄</button>
+<span class="pdfm"><button class="pri pdf-toggle">📄 PDF ▾</button><div class="menu">
+<button data-pdfsave="q">💾 지금 화면 → 문제지 PDF로 저장</button><button data-pdfsave="a">💾 지금 화면 → 해설지 PDF로 저장</button><button data-pdfsave="all">💾 지금 화면 → 전체 PDF로 저장</button></div></span>
+<span class="timer" data-min="25">⏱ <span class="tv"></span><button class="t-go">시작</button><button class="t-rs">↺</button></span><a href="../index.html">목차</a></div>
+<div class="modal" id="pdf-modal"><div class="box"><h3>PDF로 저장하기</h3>인쇄 창이 열리면 아래처럼 설정한 뒤 [저장]을 누르세요.
+<ol><li>대상(프린터): <b>PDF로 저장</b></li><li>용지 크기: <b>A4</b> · 여백: <b>기본값</b> · 배율: <b>기본값(100%)</b></li><li>옵션: <b>배경 그래픽</b> 체크 · 머리글과 바닥글 해제</li></ol>
+<div class="row"><button class="cancel">취소</button><button class="pri go">인쇄 창 열기</button></div></div></div>
+<template id="ehead-tpl"><div class="ehead"><div class="r1"><span>2026학년도 2학기 기말고사 대비 · 중학교 1학년 · 영어 (NE능률 · 김기택) Lesson 4–7</span><span>D-7 · 25분</span></div>
+<div class="r2"><span class="subj">영어</span><span class="day">Day 2 · Lesson 5 Enjoying Art — 재귀대명사 · to부정사(목적)</span></div>
+<div class="r3"><div>1학년</div><div>&nbsp;&nbsp;반</div><div>&nbsp;&nbsp;번</div><div>이름</div><div>시간</div><div>점수</div></div></div>
+<div class="notice">※ 오늘 25분 루틴: ① 핵심 개념 12 (3분, 매일 같은 내용) → ② 쉬운 확보 3문항 (3분, 다 맞히기) → ③ 쌍둥이 2쌍 (8분: 기출 원형을 풀고 채점 → 틀리면 해설 ① 문제 이해만 읽고 쌍둥이) → ④ 복합 1문항 (3분, 3단계 소거법) → ⑤ 채점 · 틀린 문제의 '틀렸다면 여기!' 읽기 (8분). 모든 문제: 질문의 부정어에 동그라미 → 빈칸 앞뒤의 동사 · 명사 확인 → 선택지 · ⓐ–ⓔ마다 O/X.</div></template>
+<div class="sheet" id="sheet"></div>
+<div id="qflow" style="position:absolute;left:-9999px;top:0;width:90mm"><div class="fullpage"><div class="secb">① 매일 같은 3분 — 핵심 개념 12<small>보고 소리 내어 읽기</small></div><table class="blank12"><tr><th>번호</th><th>단원</th><th>묻는 것</th><th>내가 쓴 답 (보지 않고)</th></tr><tr><td style="text-align:center;width:11mm">1</td><td style="width:24mm;text-align:center">4과</td><td style="width:56mm">should 문장의 모양 (긍정 · 부정)</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">2</td><td style="width:24mm;text-align:center">4과</td><td style="width:56mm">to부정사를 목적어로 쓰는 동사</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">3</td><td style="width:24mm;text-align:center">4과</td><td style="width:56mm">접속사 when</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">4</td><td style="width:24mm;text-align:center">5과</td><td style="width:56mm">재귀대명사 8개</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">5</td><td style="width:24mm;text-align:center">5과</td><td style="width:56mm">재귀 용법 vs 강조 용법</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">6</td><td style="width:24mm;text-align:center">5과</td><td style="width:56mm">목적을 나타내는 to부정사</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">7</td><td style="width:24mm;text-align:center">6과</td><td style="width:56mm">감각동사 뒤에 오는 말</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">8</td><td style="width:24mm;text-align:center">6과</td><td style="width:56mm">because vs because of</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">9</td><td style="width:24mm;text-align:center">7과</td><td style="width:56mm">make + 목적어 + ?</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">10</td><td style="width:24mm;text-align:center">7과</td><td style="width:56mm">접속사 that</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">11</td><td style="width:24mm;text-align:center">4 · 5과 표현</td><td style="width:56mm">경고 · 충고 / 의견 묻기</td><td class="w" style="height:12.2mm"></td></tr><tr><td style="text-align:center;width:11mm">12</td><td style="width:24mm;text-align:center">6 · 7과 표현</td><td style="width:56mm">제안 / 알고 있는지 묻기 / 예시</td><td class="w" style="height:12.2mm"></td></tr></table><div class="secb" style="margin-top:4mm">함정 7종 — 모든 문제의 마지막 3초 검사</div><div style="font-size:12px;line-height:1.75;border:1px solid #444;padding:5px 8px"><b>① 부정 질문</b> '어색한 · 틀린 · 일치하지 않는 · 나머지와 다른'에 동그라미 · <b>② 개수 고르기</b> ⓐ–ⓔ 문장마다 O/X 먼저, 다 적고 개수 세기 · <b>③ 동사 모양</b> should · can · will · to 뒤는 동사원형 (should runs X · to goes X · want going X) · <b>④ -ly 함정</b> 감각동사 뒤 · make + 목적어 뒤는 형용사 (smells deliciously X · makes me sadly X) · <b>⑤ 짝 바꿔치기</b> because ↔ because of · look ↔ look like · him ↔ himself · 목적어 to ↔ 목적 to · <b>⑥ 겉모습 함정</b> 같은 that · to · when도 쓰임이 다르다 — that book(지시) vs think that(접속사) · go to school(전치사) vs want to go · <b>⑦ 본문 근거</b> 일치 문제는 근거 문장에 손가락 — never · always · only · all 같은 극단어와 숫자 바꿔치기 의심</div></div><div class="secb">② 쉬운 확보 — 공식 하나로 바로 맞히는 문제<small>1문항 1분 · 실수 0개가 목표</small></div><div class="q" id="q1"><span class="qn">1.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>다음 그림을 보고 빈칸 (A)와 (B)에 들어갈 말을 바르게 짝지은 것은?<span class="src">5과 Enjoying Art · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 115.3" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="6.0" y="4.0" width="156.0" height="105.3" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#fff" fill-opacity="1"/><text class="tl" x="11.0" y="13.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(A)</text><g transform="translate(84.0,45.0) scale(1.150)"><ellipse cx="0.0" cy="-4.0" rx="10.0" ry="13.0" stroke="#111" stroke-width="2" fill="#dbeafe" fill-opacity="1"/><path class="" d="M-4,-10 L2,-14" stroke="#fff" stroke-width="1.6" fill="none" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><line class="" x1="0.0" y1="9.0" x2="0.0" y2="14.0" stroke="#111" stroke-width="2" stroke-linecap="round"/><line class="" x1="-7.0" y1="15.0" x2="7.0" y2="15.0" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></g><text class="tl" x="84.0" y="78.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">Chloe is in front</text><text class="tl" x="84.0" y="91.9" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">of a mirror.</text><rect x="168.0" y="4.0" width="156.0" height="105.3" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#fff" fill-opacity="1"/><text class="tl" x="173.0" y="13.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(B)</text><g transform="translate(246.0,45.0) scale(1.150)"><rect x="-15.0" y="-12.0" width="30.0" height="24.0" rx="0" stroke="#8b5a2b" stroke-width="2.6" fill="#fff7e0" fill-opacity="1"/><polygon class="" points="-12.0,9.0 -3.0,-3.0 3.0,4.0 7.0,-1.0 12.0,9.0" stroke="#1a9e5a" stroke-width="1.2" fill="#86efac" fill-opacity="1" stroke-linejoin="round"/><circle cx="7.0" cy="-6.0" r="3.0" stroke="none" stroke-width="0" fill="#f59e0b" fill-opacity="1"/></g><text class="tl" x="246.0" y="78.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">A self-portrait class</text></svg></div><div class="jaryo">Chloe looked at <span class="blank">(A)</span> in the mirror.<br>Two students painted <span class="blank">(B)</span> in a self-portrait class.</div><div class="cho c1"><span>① (A) her · (B) them</span><span>② (A) herself · (B) them</span><span>③ (A) herself · (B) themselves</span><span>④ (A) hisself · (B) theirselves</span><span>⑤ (A) ourself · (B) themself</span></div></div><div class="q" id="q2"><span class="qn">2.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>다음 글에서 밑줄 친 to부정사의 뜻으로 가장 알맞은 것은?<div class="jaryo">Seojun saved his money <u>to buy</u> a new bike.</div><span class="src">5과 Enjoying Art · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 54.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><text class="tl" x="79.9" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#5a6672" style="font-weight:700;">완전한 문장</text><rect x="4.0" y="18.0" width="151.7" height="30.0" rx="6" stroke="#5a6672" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="79.9" y="33.0" font-size="11.2" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Seojun saved his money</text><text class="tl" x="162.6" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="203.6" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#7b3fe4" style="font-weight:700;">to부정사 (목적)</text><rect x="169.5" y="18.0" width="68.3" height="30.0" rx="6" stroke="#7b3fe4" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="203.6" y="33.0" font-size="11.2" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">to buy</text><text class="tl" x="244.7" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="288.8" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#5a6672" style="font-weight:700;">나머지</text><rect x="251.5" y="18.0" width="74.5" height="30.0" rx="6" stroke="#5a6672" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="288.8" y="33.0" font-size="11.2" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">a new bike</text></svg></div><div class="cho c1"><span>① 새 자전거를 사기 위해</span><span>② 새 자전거를 사는 것을</span><span>③ 새 자전거를 사라고</span><span>④ 새 자전거를 살 수 없어서</span><span>⑤ 새 자전거를 산 적이 있어서</span></div></div><div class="q" id="q3"><span class="qn">3.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>다음 그림을 보고 두 사람이 나눈 대화의 빈칸에 들어갈 말로 가장 알맞은 것은?<span class="src">5과 Enjoying Art · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 260.0 89.7" style="max-width:260px" xmlns="http://www.w3.org/2000/svg"><rect x="6.0" y="4.0" width="248.0" height="79.7" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#fff" fill-opacity="1"/><g transform="translate(112.8,33.0) scale(0.977)"><rect x="-15.0" y="-12.0" width="30.0" height="24.0" rx="0" stroke="#8b5a2b" stroke-width="2.6" fill="#fff7e0" fill-opacity="1"/><polygon class="" points="-12.0,9.0 -3.0,-3.0 3.0,4.0 7.0,-1.0 12.0,9.0" stroke="#1a9e5a" stroke-width="1.2" fill="#86efac" fill-opacity="1" stroke-linejoin="round"/><circle cx="7.0" cy="-6.0" r="3.0" stroke="none" stroke-width="0" fill="#f59e0b" fill-opacity="1"/></g><g transform="translate(147.2,33.0) scale(0.977)"><circle cx="0.0" cy="0.0" r="14.0" stroke="#111" stroke-width="1.4" fill="#fde9cf" fill-opacity="1"/><circle cx="-5.0" cy="-3.0" r="1.8" stroke="#111" stroke-width="0" fill="#111" fill-opacity="1"/><circle cx="5.0" cy="-3.0" r="1.8" stroke="#111" stroke-width="0" fill="#111" fill-opacity="1"/><path class="" d="M-6,9 Q0,3 6,9" stroke="#111" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/></g><text class="tl" x="130.0" y="66.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">A sad girl in a painting</text></svg></div><div class="dlg"><span class="sp">Seojun:</span><span class="ln">What do you think of this painting?</span><span class="sp">Yuna:</span><span class="ln"><span class="blank"></span></span><span class="sp">Seojun:</span><span class="ln">Why do you think so?</span><span class="sp">Yuna:</span><span class="ln">Because the girl's eyes look sad and the colors are dark.</span></div><div class="cho c1"><span>① Yes, I do.</span><span>② No, I don't.</span><span>③ I'd love to.</span><span>④ Sorry, I'm not free today.</span><span>⑤ I think it's a sad painting.</span></div></div><div class="secb">③ 쌍둥이 ① — 기출 원형 → 쌍둥이<small>원형을 틀렸다면 해설 ①만 읽고 쌍둥이로</small></div><div class="q" id="q4"><span class="qn">4.</span><span class="rung r3">기출 원형</span>다음 중 밑줄 친 재귀대명사를 문장에서 <b>생략해도</b> 문장이 <b>완전한</b> 것은?<span class="src">5과 Enjoying Art · 기출유형</span><div class="cho c1"><span>① Seojun looked at <u>himself</u> in the window.</span><span>② Chloe made the cake <u>herself</u>.</span><span>③ Yuna hurt <u>herself</u> while playing soccer.</span><span>④ We can express <u>ourselves</u> through art.</span><span>⑤ Mr. Park painted <u>himself</u> in his studio.</span></div></div><div class="q" id="q5"><span class="qn">5.</span><span class="rung r2">쌍둥이 · 같은 개념 다른 자료</span>다음 중 밑줄 친 재귀대명사의 쓰임이 나머지 넷과 <b>다른</b> 것은?<span class="src">5과 Enjoying Art · 기출유형</span><div class="cho c1"><span>① Yuna saw <u>herself</u> in the glass door.</span><span>② Mr. Park drew <u>himself</u> in his sketchbook.</span><span>③ Seojun introduced <u>himself</u> to the new students.</span><span>④ Yuna built the robot <u>herself</u> without any help.</span><span>⑤ The students painted <u>themselves</u> for the art project.</span></div></div><div class="secb">③ 쌍둥이 ② — 기출 원형 → 쌍둥이<small>같은 문법, 다른 문장 · 자료</small></div><div class="q" id="q6"><span class="qn">6.</span><span class="rung r3">기출 원형</span>다음 벤 다이어그램은 자화상(self-portrait)과 셀카(selfie)를 비교한 것이다. 그림의 내용과 <b>일치하지 않는</b> 것은?<span class="src">5과 Enjoying Art · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 170.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><circle cx="127.0" cy="91.0" r="69.0" stroke="#1f6feb" stroke-width="1.6" fill="#1f6feb" fill-opacity="0.1"/><circle cx="202.9" cy="91.0" r="69.0" stroke="#e39a4a" stroke-width="1.6" fill="#e39a4a" fill-opacity="0.12"/><text class="tl" x="96.0" y="16.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f4fb3" style="font-weight:700;">Self-portraits</text><text class="tl" x="234.0" y="16.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#b45309" style="font-weight:700;">Selfies</text><text class="tl" x="92.5" y="64.6" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">takes a</text><text class="tl" x="92.5" y="77.8" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">long time</text><text class="tl" x="92.5" y="91.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">shows</text><text class="tl" x="92.5" y="104.2" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">personal</text><text class="tl" x="92.5" y="117.4" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">style</text><text class="tl" x="165.0" y="64.6" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">shows a</text><text class="tl" x="165.0" y="77.8" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">certain</text><text class="tl" x="165.0" y="91.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">time</text><text class="tl" x="165.0" y="104.2" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">like a</text><text class="tl" x="165.0" y="117.4" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">diary</text><text class="tl" x="237.4" y="71.2" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">taken with</text><text class="tl" x="237.4" y="84.4" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">a camera</text><text class="tl" x="237.4" y="97.6" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">taken</text><text class="tl" x="237.4" y="110.8" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">quickly</text></svg></div><div class="cho c1"><span>① Both can help people remember a certain time.</span><span>② You can take a selfie quickly with a camera.</span><span>③ A self-portrait takes a long time to make.</span><span>④ Both self-portraits and selfies are like a diary.</span><span>⑤ You need a lot of time to take a selfie.</span></div></div><div class="q" id="q7"><span class="qn">7.</span><span class="rung r2">쌍둥이 · 같은 개념 다른 자료</span>다음 카드를 읽고 두 화가에 대한 설명으로 <b>옳은</b> 것은?<span class="src">5과 Enjoying Art · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 330.0 129.2" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="8.0" y="4.0" width="153.0" height="113.2" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="8.0" y="4.0" width="153.0" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="8.0" y="14.0" width="153.0" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="84.5" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Rembrandt</text><text class="tl" x="15.0" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Painted about 90</text><text class="tl" x="15.0" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">self-portraits.</text><text class="tl" x="15.0" y="59.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Used a mirror to paint</text><text class="tl" x="15.0" y="73.7" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">himself.</text><text class="tl" x="15.0" y="87.6" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Painted from youth to</text><text class="tl" x="15.0" y="101.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">old age.</text><rect x="169.0" y="4.0" width="153.0" height="113.2" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="169.0" y="4.0" width="153.0" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="169.0" y="14.0" width="153.0" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="245.5" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Van Gogh</text><text class="tl" x="176.0" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Painted himself</text><text class="tl" x="176.0" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">because he had no money</text><text class="tl" x="176.0" y="59.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">for a model.</text><text class="tl" x="176.0" y="73.7" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Used bright colors and</text><text class="tl" x="176.0" y="87.6" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">thick paint.</text></svg></div><div class="cho c1"><span>① Rembrandt never used a mirror to paint himself.</span><span>② Van Gogh painted himself because he had a lot of money for models.</span><span>③ Rembrandt painted himself many times, from youth to old age.</span><span>④ Van Gogh used dark colors and thin paint in his self-portraits.</span><span>⑤ Rembrandt painted only a few self-portraits, and Van Gogh painted only models.</span></div></div><div class="secb">④ 복합 — 개수 고르기 · 조건 영작 3단계 소거법<small>동그라미 → O/X → 다 적고 고르기</small></div><div class="q" id="q8"><span class="qn">8.</span><span class="rung ch">복합 · 3단계 소거법</span>다음 중 어법상 <b>틀린</b> 문장의 개수는?<div class="bogi"><span class="bl">보기</span>ⓐ Mr. Park looked at himself in the mirror.<br>ⓑ Seojun went to the museum to see the paintings.<br>ⓒ They painted theirselves in the art room.<br>ⓓ The cloud in this painting looks like a rabbit.<br>ⓔ Yuna wants to draw a bird in her sketchbook.</div><span class="src">5과 Enjoying Art · 기출유형</span><div class="cho "><span>① 1개</span><span>② 2개</span><span>③ 3개</span><span>④ 4개</span><span>⑤ 5개</span></div></div></div>
+<div class="ans-wrap" id="answers"><div class="ans">
+<div class="ahead"><h1>Day 2 · Lesson 5 Enjoying Art — 재귀대명사 · to부정사(목적) · 정답 및 해설</h1><p>쉬운 확보 3 · 쌍둥이 2쌍 · 복합 1 (25분)</p></div>
+<div class="how">각 문제는 ① 문제 이해 → ② 단계별 풀이(‘다음 단계 ▶’를 눌러 한 단계씩, 그림도 함께 움직임) → ③ 틀렸다면 여기! → ④ 핵심 개념 순서입니다. 먼저 스스로 풀고, 막히면 한 단계만 열어 본 뒤 다시 풀어 보세요.</div>
+<h2 class="ah">한눈에 보는 정답표</h2><table class="akey"><tr><th>번호</th><th>정답</th><th>번호</th><th>정답</th><th>번호</th><th>정답</th><th>번호</th><th>정답</th></tr><tr><td><a href="#a1">1</a></td><td>③</td><td><a href="#a2">2</a></td><td>① 새 자전거를 사기 위해</td><td><a href="#a3">3</a></td><td>⑤</td><td><a href="#a4">4</a></td><td>②</td></tr><tr><td><a href="#a5">5</a></td><td>④</td><td><a href="#a6">6</a></td><td>⑤</td><td><a href="#a7">7</a></td><td>③</td><td><a href="#a8">8</a></td><td>① 1개</td></tr></table>
+<h2 class="ah">② 쉬운 확보 — 공식 하나로 바로 맞히는 문제</h2><div class="ex" id="a1"><div class="exh">
+<div class="eh"><span class="no">1번</span><span class="tag">재귀대명사 빈칸 (그림)</span><span class="tag">5과 Enjoying Art · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ③</span></div>
+<div class="qtext">다음 그림을 보고 빈칸 (A)와 (B)에 들어갈 말을 바르게 짝지은 것은?<div class="jaryo">Chloe looked at <span class="blank">(A)</span> in the mirror.<br>Two students painted <span class="blank">(B)</span> in a self-portrait class.</div><div class="cho"><span>① (A) her · (B) them</span><span>② (A) herself · (B) them</span><span>③ (A) herself · (B) themselves</span><span>④ (A) hisself · (B) theirselves</span><span>⑤ (A) ourself · (B) themself</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: (A) Chloe가 거울 앞에 서 있다 · (B) 자화상 수업에서 두 학생이 그림을 그린다 → 빈칸 두 개</li><li>묻는 것: 빈칸 (A) · (B)에 들어갈 <span class="box">재귀대명사</span>를 바르게 짝지은 것</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">주어 = 목적어인지 확인</span>(A) Chloe가 <b>거울 속 자기 자신</b>을 본다 → 주어와 목적어가 같은 사람 → 재귀대명사 (she → <b>herself</b>). (B) Two students가 <b>자기들</b>을 그린다 → 주어가 여럿 → <b>themselves</b></li><li><span class="sh">모양 · 대상 확인</span>① · ② her · them은 다른 사람을 가리키는 목적격이라 ✗ · ④ hisself · theirselves · ⑤ ourself · themself는 쓰지 않는 모양이라 ✗</li><li><span class="sh">고르기</span>③ (A) <b>herself</b> · (B) <b>themselves</b> ✔ → 정답 ③</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②를 골랐다면 (A)는 맞혔지만 (B)에 them을 쓴 것입니다. them은 '그들을(다른 사람들을)'이라서 자기들을 뜻하지 못해요. 주어와 목적어가 <b>같은 사람</b>이면 -self(한 명) · -selves(여럿)입니다. she → herself, they → themselves를 짝으로 외우세요. ④ · ⑤의 hisself · theirselves · ourself · themself는 모두 틀린 모양이에요(함정 ⑤ 짝 바꿔치기: him ↔ himself).</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>재귀대명사 — 주어 = 목적어일 때 '-self'</b><span class="kf">I → <b>myself</b> · you → <b>yourself</b> · he → <b>himself</b> · she → <b>herself</b> · it → <b>itself</b></span><span class="kf">we → <b>ourselves</b> · you(너희) → <b>yourselves</b> · they → <b>themselves</b> (여럿이면 <b>-selves</b>)</span><span class="kf">주어와 목적어가 <b>같은 사람</b>이면 재귀대명사: Rembrandt painted <b>himself</b>. (him = 다른 남자)</span><span class="km">외우는 법 · '혼자 -self, 여럿 -selves / 주어 = 목적어면 -self'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 133.3" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="6.0" y="4.0" width="156.0" height="105.3" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#fff" fill-opacity="1"/><text class="tl" x="11.0" y="13.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(A)</text><g transform="translate(84.0,45.0) scale(1.150)"><ellipse cx="0.0" cy="-4.0" rx="10.0" ry="13.0" stroke="#111" stroke-width="2" fill="#dbeafe" fill-opacity="1"/><path class="" d="M-4,-10 L2,-14" stroke="#fff" stroke-width="1.6" fill="none" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/><line class="" x1="0.0" y1="9.0" x2="0.0" y2="14.0" stroke="#111" stroke-width="2" stroke-linecap="round"/><line class="" x1="-7.0" y1="15.0" x2="7.0" y2="15.0" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></g><text class="tl" x="84.0" y="78.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">Chloe is in front</text><text class="tl" x="84.0" y="91.9" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">of a mirror.</text><rect x="168.0" y="4.0" width="156.0" height="105.3" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#fff" fill-opacity="1"/><text class="tl" x="173.0" y="13.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(B)</text><g transform="translate(246.0,45.0) scale(1.150)"><rect x="-15.0" y="-12.0" width="30.0" height="24.0" rx="0" stroke="#8b5a2b" stroke-width="2.6" fill="#fff7e0" fill-opacity="1"/><polygon class="" points="-12.0,9.0 -3.0,-3.0 3.0,4.0 7.0,-1.0 12.0,9.0" stroke="#1a9e5a" stroke-width="1.2" fill="#86efac" fill-opacity="1" stroke-linejoin="round"/><circle cx="7.0" cy="-6.0" r="3.0" stroke="none" stroke-width="0" fill="#f59e0b" fill-opacity="1"/></g><text class="tl" x="246.0" y="78.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">A self-portrait class</text><g class="ov" data-s="1" data-a="pop"><rect x="4.0" y="2.0" width="160.0" height="109.3" rx="7" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="52.5" y="112.2" width="63.0" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="57.5" y="120.3" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">herself ✔</text></g><g class="ov" data-s="1" data-a="pop"><rect x="166.0" y="2.0" width="160.0" height="109.3" rx="7" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="205.7" y="112.2" width="80.7" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="210.7" y="120.3" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">themselves ✔</text></g></svg></div></div></div><div class="ex" id="a2"><div class="exh">
+<div class="eh"><span class="no">2번</span><span class="tag">to부정사 목적 — 뜻 고르기</span><span class="tag">5과 Enjoying Art · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ① 새 자전거를 사기 위해</span></div>
+<div class="qtext">다음 글에서 밑줄 친 to부정사의 뜻으로 가장 알맞은 것은?<div class="jaryo">Seojun saved his money <u>to buy</u> a new bike.</div><div class="cho"><span>① 새 자전거를 사기 위해</span><span>② 새 자전거를 사는 것을</span><span>③ 새 자전거를 사라고</span><span>④ 새 자전거를 살 수 없어서</span><span>⑤ 새 자전거를 산 적이 있어서</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: Seojun이 돈을 모았다(saved his money) → 그 뒤에 to buy a new bike가 이어진다</li><li>묻는 것: 밑줄 친 to부정사의 <span class="box">뜻</span>으로 알맞은 것 — 쓰임은 '목적(~하기 위해)'</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">위치 확인</span><u>to buy</u>는 <b>완전한 문장</b>(Seojun saved his money) 뒤에 온다 → 동사 바로 뒤의 목적어 자리가 아니다 (his money가 이미 목적어)</li><li><span class="sh">'왜?' 물어보기</span>Why did Seojun save his money? → <b>To buy</b> a new bike. → 이유 · 목적을 나타내는 to</li><li><span class="sh">뜻 고르기</span>① 새 자전거를 사기 위해 ✔ · ② 사는 것을(목적어 뜻) ✗ · ③ 사라고(명령) ✗ · ④ 살 수 없어서 ✗ · ⑤ 산 적이 있어서 ✗ → 정답 ①</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②를 골랐다면 to부정사를 무조건 '~하는 것'으로 읽은 것입니다. 목적어로 쓰이는 to는 want to go(가기를)처럼 <b>want · need · plan</b> 같은 동사 바로 뒤에서 나옵니다. 이 문장은 완전한 문장이 끝난 뒤의 to라서 '왜?'에 답하는 목적(~하기 위해)입니다. 전치사 to(go to school)와 헷갈리지 않게, 'to + 동사원형'이 붙었는지 먼저 보세요(함정 ⑥ 겉모습 함정). 'Why? → To ~'로 바꿔 보는 것이 가장 빠른 확인법입니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>to부정사의 목적 — ~하기 위해 (부사적 용법)</b><span class="kf"><b>완전한 문장 + to + 동사원형</b> = ~하기 위해 — We take selfies <b>to remember</b> happy moments.</span><span class="kf">문장 맨 앞에도 온다: <b>To paint a person,</b> a painter needs a model. (사람을 그리기 위해)</span><span class="kf">'왜?'라고 물으면 답이 되는 to: Why did he go to the library? → <b>To study</b> English.</span><span class="km">외우는 법 · '완전한 문장 뒤의 to = 왜? → 하기 위해'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 70.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><text class="tl" x="79.9" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#5a6672" style="font-weight:700;">완전한 문장</text><rect x="4.0" y="18.0" width="151.7" height="30.0" rx="6" stroke="#5a6672" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="79.9" y="33.0" font-size="11.2" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Seojun saved his money</text><text class="tl" x="162.6" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="203.6" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#7b3fe4" style="font-weight:700;">to부정사 (목적)</text><rect x="169.5" y="18.0" width="68.3" height="30.0" rx="6" stroke="#7b3fe4" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="203.6" y="33.0" font-size="11.2" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">to buy</text><text class="tl" x="244.7" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="288.8" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#5a6672" style="font-weight:700;">나머지</text><rect x="251.5" y="18.0" width="74.5" height="30.0" rx="6" stroke="#5a6672" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="288.8" y="33.0" font-size="11.2" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">a new bike</text><g class="ov" data-s="2" data-a="pop"><rect x="167.5" y="16.0" width="72.3" height="34.0" rx="7" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><text class="tl" x="203.6" y="59.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">왜? → ~하기 위해</text></g></svg></div></div></div><div class="ex" id="a3"><div class="exh">
+<div class="eh"><span class="no">3번</span><span class="tag">의견 묻기 대화 (그림)</span><span class="tag">5과 Enjoying Art · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ⑤</span></div>
+<div class="qtext">다음 그림을 보고 두 사람이 나눈 대화의 빈칸에 들어갈 말로 가장 알맞은 것은?<div class="dlg"><span class="sp">Seojun:</span><span class="ln">What do you think of this painting?</span><span class="sp">Yuna:</span><span class="ln"><span class="blank"></span></span><span class="sp">Seojun:</span><span class="ln">Why do you think so?</span><span class="sp">Yuna:</span><span class="ln">Because the girl's eyes look sad and the colors are dark.</span></div><div class="cho"><span>① Yes, I do.</span><span>② No, I don't.</span><span>③ I'd love to.</span><span>④ Sorry, I'm not free today.</span><span>⑤ I think it's a sad painting.</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 슬픈 표정의 소녀가 그려진 그림 · 서준이 그림에 대해 의견을 묻는다 · 유나의 마지막 대답은 이유 설명</li><li>묻는 것: 빈칸에 들어갈 <span class="box">의견을 말하는 대답</span>으로 알맞은 것</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">질문의 종류 확인</span>Seojun: What do you think of ~? = '~을 어떻게 생각하니?' → 의견을 묻는 질문 → 빈칸은 <b>내 생각</b>을 말해야 한다</li><li><span class="sh">선택지 O/X</span>① Yes, I do ✗ (What do you think of ~?에는 Yes · No로 답하지 않는다) · ② No, I don't ✗ · ③ I'd love to ✗ (제안에 대한 대답) · ④ Sorry, I'm not free today ✗ (제안을 거절하는 말)</li><li><span class="sh">고르기</span>⑤ I think it's a sad painting. ✔ → 생각(I think ~)을 말했고, 다음 줄의 Why do you think so?(왜 그렇게 생각해?)와 이어진다 → 정답 ⑤</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①이나 ②를 골랐다면 질문을 Do you ~?처럼 Yes · No로 묻는 것으로 읽은 것입니다. '어떻게 생각해?'에는 <b>I think ~</b>(내 생각은 ~이다)로 답합니다. ③은 제안에 대한 대답이라 자리가 맞지 않고, ④는 거절 표현이에요. 빈칸 다음의 Why do you think so?가 '생각을 말하라'는 단서입니다. 의견 대화는 'What do you think of ~? → I think ~ → Why do you think so? → Because ~'의 흐름으로 외우세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>5과 표현 — 의견 묻고 답하기 · look like</b><span class="kf">의견 묻기: <b>What do you think of</b> ~? (= How do you like ~?) → 답: <b>I think</b> (that) it's amazing.</span><span class="kf">동의 · 반대: <b>I agree (with you).</b> / <b>I don't agree.</b> → 이유 묻기: <b>Why do you think so?</b></span><span class="kf"><b>look like + 명사</b> = ~처럼 보이다 — It <b>looks like</b> a real person. (look + 형용사: It looks real.)</span><span class="km">외우는 법 · 'What do you think of → I think → I agree / Why do you think so?'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 260.0 107.7" style="max-width:260px" xmlns="http://www.w3.org/2000/svg"><rect x="6.0" y="4.0" width="248.0" height="79.7" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#fff" fill-opacity="1"/><g transform="translate(112.8,33.0) scale(0.977)"><rect x="-15.0" y="-12.0" width="30.0" height="24.0" rx="0" stroke="#8b5a2b" stroke-width="2.6" fill="#fff7e0" fill-opacity="1"/><polygon class="" points="-12.0,9.0 -3.0,-3.0 3.0,4.0 7.0,-1.0 12.0,9.0" stroke="#1a9e5a" stroke-width="1.2" fill="#86efac" fill-opacity="1" stroke-linejoin="round"/><circle cx="7.0" cy="-6.0" r="3.0" stroke="none" stroke-width="0" fill="#f59e0b" fill-opacity="1"/></g><g transform="translate(147.2,33.0) scale(0.977)"><circle cx="0.0" cy="0.0" r="14.0" stroke="#111" stroke-width="1.4" fill="#fde9cf" fill-opacity="1"/><circle cx="-5.0" cy="-3.0" r="1.8" stroke="#111" stroke-width="0" fill="#111" fill-opacity="1"/><circle cx="5.0" cy="-3.0" r="1.8" stroke="#111" stroke-width="0" fill="#111" fill-opacity="1"/><path class="" d="M-6,9 Q0,3 6,9" stroke="#111" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round" stroke-linecap="round"/></g><text class="tl" x="130.0" y="66.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">A sad girl in a painting</text><g class="ov" data-s="1" data-a="pop"><rect x="4.0" y="2.0" width="252.0" height="83.7" rx="7" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="85.9" y="86.5" width="88.3" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="90.9" y="94.7" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">의견을 나눌 그림</text></g></svg></div></div></div><h2 class="ah">③ 쌍둥이 ① — 기출 원형 → 쌍둥이</h2><div class="ex" id="a4"><div class="exh">
+<div class="eh"><span class="no">4번</span><span class="tag">재귀대명사 — 생략 가능한 것 (강조)</span><span class="tag">5과 Enjoying Art · 기출유형</span><span class="tag">기출 원형</span><span class="ok">정답 ②</span></div>
+<div class="qtext">다음 중 밑줄 친 재귀대명사를 문장에서 <b>생략해도</b> 문장이 <b>완전한</b> 것은?<div class="cho"><span>① Seojun looked at <u>himself</u> in the window.</span><span>② Chloe made the cake <u>herself</u>.</span><span>③ Yuna hurt <u>herself</u> while playing soccer.</span><span>④ We can express <u>ourselves</u> through art.</span><span>⑤ Mr. Park painted <u>himself</u> in his studio.</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 다섯 문장의 밑줄 친 재귀대명사(himself · herself · ourselves)</li><li>묻는 것: 재귀대명사를 빼도 문장이 완전한 것 — <span class="box">생략 가능</span>한 것을 고른다</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">가려 보기 (확인법)</span>밑줄 친 재귀대명사를 손으로 <b>가려 본다</b> → 남은 문장이 완전하면 강조, 말이 끊기면 재귀</li><li><span class="sh">①·③·④·⑤ 판정</span>looked at <u>_ · hurt </u>_ · express <u>_ · painted </u>_ → 동사나 전치사 뒤의 목적어 자리 → 가리면 말이 끊긴다 → <b>재귀 용법(생략 X)</b></li><li><span class="sh">② 판정 → 정답</span>Chloe made the cake ___ → 가려도 'Chloe made the cake.'이 완전하다 → '직접 · 스스로'를 더하는 <b>강조 용법(생략 O)</b> → 정답 ②</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②가 아닌 것을 골랐다면 '-self가 있으니 재귀겠지'라고 모양만 본 것입니다. 재귀 용법은 동사 · 전치사 뒤 <b>목적어 자리</b>라서 빼면 문장이 망가지고, 강조 용법은 '직접 · 스스로'를 더할 뿐이라서 빼도 됩니다. 문장 끝에 있다고 모두 강조인 것은 아니에요. 확인법은 한 가지입니다: 가려서 말이 되는지 보세요. 'Chloe made the cake herself.'에서 herself를 가려 보면 바로 보입니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>재귀대명사의 두 쓰임 — 재귀(생략 X) vs 강조(생략 O)</b><span class="kf"><b>재귀 용법</b>: 동사 · 전치사의 <b>목적어</b> 자리 — He looked at <b>himself</b>. / We can express <b>ourselves</b>. → 빼면 문장이 망가진다(생략 X)</span><span class="kf"><b>강조 용법</b>: '직접 · 스스로'를 덧붙임 — She made the cake <b>herself</b>. / I <b>myself</b> saw it. → 빼도 문장이 완전하다(생략 O)</span><span class="kf">확인법: 손가락으로 재귀대명사를 <b>가려 본다</b> → 문장이 완전하면 강조</span><span class="km">외우는 법 · '가려서 말이 되면 강조(생략 O)'</span></div><div><b>재귀대명사 — 주어 = 목적어일 때 '-self'</b><span class="kf">I → <b>myself</b> · you → <b>yourself</b> · he → <b>himself</b> · she → <b>herself</b> · it → <b>itself</b></span><span class="kf">we → <b>ourselves</b> · you(너희) → <b>yourselves</b> · they → <b>themselves</b> (여럿이면 <b>-selves</b>)</span><span class="kf">주어와 목적어가 <b>같은 사람</b>이면 재귀대명사: Rembrandt painted <b>himself</b>. (him = 다른 남자)</span><span class="km">외우는 법 · '혼자 -self, 여럿 -selves / 주어 = 목적어면 -self'</span></div></div>
+</div></div></div><div class="ex" id="a5"><div class="exh">
+<div class="eh"><span class="no">5번</span><span class="tag">재귀대명사 — 쓰임이 다른 것 (쌍둥이)</span><span class="tag">5과 Enjoying Art · 기출유형</span><span class="tag">쌍둥이 · 같은 개념 다른 자료</span><span class="ok">정답 ④</span></div>
+<div class="qtext">다음 중 밑줄 친 재귀대명사의 쓰임이 나머지 넷과 <b>다른</b> 것은?<div class="cho"><span>① Yuna saw <u>herself</u> in the glass door.</span><span>② Mr. Park drew <u>himself</u> in his sketchbook.</span><span>③ Seojun introduced <u>himself</u> to the new students.</span><span>④ Yuna built the robot <u>herself</u> without any help.</span><span>⑤ The students painted <u>themselves</u> for the art project.</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 다섯 문장의 밑줄 친 재귀대명사 · 네 문장은 같은 쓰임, 한 문장은 다른 쓰임</li><li>묻는 것: 쓰임이 나머지와 <span class="box">다른</span> 문장 — 재귀 용법인지 강조 용법인지 구별</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">가려 보기</span>다섯 문장에서 재귀대명사를 각각 가리고 남은 문장이 완전한지 확인한다</li><li><span class="sh">①·②·③·⑤ 판정</span>saw <u>_ · drew </u>_ · introduced <u>_ · painted </u>_ → 가리면 말이 끊어진다 → 모두 <b>재귀 용법(생략 X)</b></li><li><span class="sh">④ 판정 → 정답</span>Yuna built the robot ___ without any help. → 가려도 완전한 문장 → <b>강조 용법(생략 O)</b> → 정답 ④</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①·②·③·⑤를 골랐다면 재귀대명사가 보이면 모두 같은 쓰임이라고 본 것입니다. 재귀 용법은 동사 바로 뒤 목적어 자리입니다(introduce <b>himself</b> = 자신을 소개하다). 강조 용법은 'without any help(도움 없이)'처럼 <b>스스로 · 직접</b>을 더하는 자리에 와요. 같은 -self라도 가려 보는 한 가지 방법으로 판정하세요(함정 ⑥ 겉모습 함정).</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>재귀대명사의 두 쓰임 — 재귀(생략 X) vs 강조(생략 O)</b><span class="kf"><b>재귀 용법</b>: 동사 · 전치사의 <b>목적어</b> 자리 — He looked at <b>himself</b>. / We can express <b>ourselves</b>. → 빼면 문장이 망가진다(생략 X)</span><span class="kf"><b>강조 용법</b>: '직접 · 스스로'를 덧붙임 — She made the cake <b>herself</b>. / I <b>myself</b> saw it. → 빼도 문장이 완전하다(생략 O)</span><span class="kf">확인법: 손가락으로 재귀대명사를 <b>가려 본다</b> → 문장이 완전하면 강조</span><span class="km">외우는 법 · '가려서 말이 되면 강조(생략 O)'</span></div></div>
+</div></div></div><h2 class="ah">③ 쌍둥이 ② — 기출 원형 → 쌍둥이</h2><div class="ex" id="a6"><div class="exh">
+<div class="eh"><span class="no">6번</span><span class="tag">자화상 vs 셀카 — 내용 불일치 (벤 다이어그램)</span><span class="tag">5과 Enjoying Art · 기출유형</span><span class="tag">기출 원형</span><span class="ok">정답 ⑤</span></div>
+<div class="qtext">다음 벤 다이어그램은 자화상(self-portrait)과 셀카(selfie)를 비교한 것이다. 그림의 내용과 <b>일치하지 않는</b> 것은?<div class="cho"><span>① Both can help people remember a certain time.</span><span>② You can take a selfie quickly with a camera.</span><span>③ A self-portrait takes a long time to make.</span><span>④ Both self-portraits and selfies are like a diary.</span><span>⑤ You need a lot of time to take a selfie.</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 벤 다이어그램 — 왼쪽 자화상 · 오른쪽 셀카 · 가운데 공통점</li><li>묻는 것: 그림의 내용과 <span class="box">일치하지 않는</span> 것 — 선택지마다 어느 영역에 근거가 있는지 찾는다</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">묻는 것 확인</span>'일치하지 않는' = 그림과 <b>반대</b>이거나 그림에 없는 것 → 선택지마다 가운데 · 왼쪽 · 오른쪽 중 근거 영역을 찾는다</li><li><span class="sh">가운데 = 공통점</span>두 종류 모두 그때의 모습을 담아 <b>일기(diary)처럼</b> 기억하게 한다 → ① ④ 일치 ✔</li><li><span class="sh">왼쪽 · 오른쪽 대조 → 정답</span>② 셀카 = 카메라로 빠르게 ✔ · ③ 자화상 = 오래 걸림 ✔ · ⑤ '셀카를 찍는 데 시간이 많이 필요하다'는 그림과 반대(셀카는 빠르게, 오래 걸리는 것은 자화상) ✗ → 정답 ⑤</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②나 ③을 골랐다면 두 영역의 내용을 헷갈린 것입니다. 자화상은 오래 걸리고 화가의 개인 스타일이 드러나며, 셀카는 카메라로 빠르게 찍습니다. 이 짝을 한 쌍으로 외우세요: '자화상 = 오래 · 스타일', '셀카 = 빠르게 · 카메라'. 선택지에서 longer · quickly 같은 낱말의 짝을 바꿔 놓는 것이 이 유형의 가장 흔한 함정입니다(함정 ⑤ 짝 바꿔치기). ①과 ④는 공통점이라 맞아요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>5과 본문 — 자화상에서 셀카까지 (교과서 내용)</b><span class="kf">공통점: 그때의 내 모습을 담는다 — <b>일기(diary)처럼</b> 특정한 때를 기억하게 해 준다</span><span class="kf">Rembrandt: 거울을 보며 자신을 여러 번 그림 — 평생 <b>약 90점</b>의 자화상, 젊을 때부터 늙을 때까지의 얼굴</span><span class="kf">차이점: 셀카는 카메라로 <b>빠르게</b> / 자화상은 <b>오래 걸리고</b> 화가의 <b>개인 스타일</b>이 드러남 — Van Gogh: 모델 살 <b>돈이 없어</b> 자신을 그림, <b>밝은 색 · 물감을 두껍게</b></span><span class="km">외우는 법 · '렘브란트 = 90점 · 거울 / 고흐 = 돈 없음 · 밝은 색'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 186.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><circle cx="127.0" cy="91.0" r="69.0" stroke="#1f6feb" stroke-width="1.6" fill="#1f6feb" fill-opacity="0.1"/><circle cx="202.9" cy="91.0" r="69.0" stroke="#e39a4a" stroke-width="1.6" fill="#e39a4a" fill-opacity="0.12"/><text class="tl" x="96.0" y="16.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f4fb3" style="font-weight:700;">Self-portraits</text><text class="tl" x="234.0" y="16.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#b45309" style="font-weight:700;">Selfies</text><text class="tl" x="92.5" y="64.6" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">takes a</text><text class="tl" x="92.5" y="77.8" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">long time</text><text class="tl" x="92.5" y="91.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">shows</text><text class="tl" x="92.5" y="104.2" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">personal</text><text class="tl" x="92.5" y="117.4" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">style</text><text class="tl" x="165.0" y="64.6" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">shows a</text><text class="tl" x="165.0" y="77.8" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">certain</text><text class="tl" x="165.0" y="91.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">time</text><text class="tl" x="165.0" y="104.2" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">like a</text><text class="tl" x="165.0" y="117.4" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">diary</text><text class="tl" x="237.4" y="71.2" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">taken with</text><text class="tl" x="237.4" y="84.4" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">a camera</text><text class="tl" x="237.4" y="97.6" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">taken</text><text class="tl" x="237.4" y="110.8" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#111" style="">quickly</text><g class="ov" data-s="2" data-a="pop"><ellipse cx="165.0" cy="91.0" rx="23.5" ry="53.8" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1" stroke-dasharray="5 3"/><rect x="132.8" y="166.9" width="64.3" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="137.8" y="175.0" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">① ④ 일치 ✔</text></g><g class="ov" data-s="3" data-a="pop"><ellipse cx="92.5" cy="91.0" rx="29.0" ry="53.8" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1" stroke-dasharray="5 3"/><rect x="59.7" y="166.9" width="65.7" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="64.7" y="175.0" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">오래 걸림 ✔</text></g><g class="ov" data-s="3" data-a="pop"><ellipse cx="237.4" cy="91.0" rx="29.0" ry="53.8" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1" stroke-dasharray="5 3"/><rect x="217.1" y="166.9" width="40.8" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="222.1" y="175.0" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">빠름 ✔</text></g></svg></div></div></div><div class="ex" id="a7"><div class="exh">
+<div class="eh"><span class="no">7번</span><span class="tag">화가 카드 — 옳은 설명 (쌍둥이)</span><span class="tag">5과 Enjoying Art · 기출유형</span><span class="tag">쌍둥이 · 같은 개념 다른 자료</span><span class="ok">정답 ③</span></div>
+<div class="qtext">다음 카드를 읽고 두 화가에 대한 설명으로 <b>옳은</b> 것은?<div class="cho"><span>① Rembrandt never used a mirror to paint himself.</span><span>② Van Gogh painted himself because he had a lot of money for models.</span><span>③ Rembrandt painted himself many times, from youth to old age.</span><span>④ Van Gogh used dark colors and thin paint in his self-portraits.</span><span>⑤ Rembrandt painted only a few self-portraits, and Van Gogh painted only models.</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 카드 두 장 — Rembrandt(자화상 · 거울 · 젊을 때부터 늙을 때까지) · Van Gogh(모델 살 돈이 없어 자신을 그림 · 밝은 색 · 두꺼운 물감)</li><li>묻는 것: 두 화가에 대한 설명으로 <span class="box">옳은</span> 것 — 이름과 특징을 짝으로 확인</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">카드 읽기 → 짝 확인</span>Rembrandt → 거울을 보며 자화상 약 90점 · 젊을 때부터 늙을 때까지 / Van Gogh → 모델 살 돈이 없어 자신을 그림 · 밝은 색 · 두꺼운 물감</li><li><span class="sh">오답 소거</span>① 거울을 쓰지 않았다 ✗ (거울을 보고 그렸다) · ② 모델을 살 돈이 많아서 ✗ (돈이 없었다) · ④ 어두운 색 · 얇은 물감 ✗ (밝은 색 · 두꺼운 물감) · ⑤ 몇 점뿐 ✗ · 모델만 그렸다 ✗ (자신도 그렸다)</li><li><span class="sh">고르기</span>③ 여러 번 · 젊을 때부터 늙을 때까지 ✔ → 카드와 일치 → 정답 ③</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①·②·④·⑤는 카드의 낱말 하나를 바꿔 놓은 <b>짝 바꿔치기</b>입니다(함정 ⑤). ①의 never(결코 ~않다)와 ⑤의 only(오직)는 극단어라서 먼저 의심하세요(함정 ⑦). ②는 돈이 <b>없었다</b>는 것을 <b>많았다</b>로, ④는 밝은 색 · 두꺼운 물감을 반대로 바꾼 것입니다. 옳은 것 문제는 카드 두 장을 '이름 → 특징' 한 줄씩 소리 내어 읽고, 맞는 한 줄을 찾으세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>5과 본문 — 자화상에서 셀카까지 (교과서 내용)</b><span class="kf">공통점: 그때의 내 모습을 담는다 — <b>일기(diary)처럼</b> 특정한 때를 기억하게 해 준다</span><span class="kf">Rembrandt: 거울을 보며 자신을 여러 번 그림 — 평생 <b>약 90점</b>의 자화상, 젊을 때부터 늙을 때까지의 얼굴</span><span class="kf">차이점: 셀카는 카메라로 <b>빠르게</b> / 자화상은 <b>오래 걸리고</b> 화가의 <b>개인 스타일</b>이 드러남 — Van Gogh: 모델 살 <b>돈이 없어</b> 자신을 그림, <b>밝은 색 · 물감을 두껍게</b></span><span class="km">외우는 법 · '렘브란트 = 90점 · 거울 / 고흐 = 돈 없음 · 밝은 색'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 330.0 145.2" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><rect x="8.0" y="4.0" width="153.0" height="113.2" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="8.0" y="4.0" width="153.0" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="8.0" y="14.0" width="153.0" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="84.5" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Rembrandt</text><text class="tl" x="15.0" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Painted about 90</text><text class="tl" x="15.0" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">self-portraits.</text><text class="tl" x="15.0" y="59.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Used a mirror to paint</text><text class="tl" x="15.0" y="73.7" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">himself.</text><text class="tl" x="15.0" y="87.6" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Painted from youth to</text><text class="tl" x="15.0" y="101.4" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">old age.</text><rect x="169.0" y="4.0" width="153.0" height="113.2" rx="6" stroke="#5a6672" stroke-width="1.2" fill="#f4f7fb" fill-opacity="1"/><rect x="169.0" y="4.0" width="153.0" height="18.0" rx="6" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><rect x="169.0" y="14.0" width="153.0" height="8.0" rx="0" stroke="#5a6672" stroke-width="0" fill="#dfe7f1" fill-opacity="1"/><text class="tl" x="245.5" y="13.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Van Gogh</text><text class="tl" x="176.0" y="32.1" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Painted himself</text><text class="tl" x="176.0" y="46.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">because he had no money</text><text class="tl" x="176.0" y="59.9" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">for a model.</text><text class="tl" x="176.0" y="73.7" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">Used bright colors and</text><text class="tl" x="176.0" y="87.6" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="">thick paint.</text><g class="ov" data-s="2" data-a="pop"><rect x="6.0" y="2.0" width="157.0" height="117.2" rx="7" stroke="#e5383b" stroke-width="2" fill="none" fill-opacity="1"/><text class="tl" x="84.5" y="128.2" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">자화상 약 90점 · 거울</text></g><g class="ov" data-s="2" data-a="pop"><rect x="167.0" y="2.0" width="157.0" height="117.2" rx="7" stroke="#e5383b" stroke-width="2" fill="none" fill-opacity="1"/><text class="tl" x="245.5" y="128.2" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">돈 없음 · 밝은 색</text></g></svg></div></div></div><h2 class="ah">④ 복합 — 개수 고르기 · 조건 영작 3단계 소거법</h2><div class="ex" id="a8"><div class="exh">
+<div class="eh"><span class="no">8번</span><span class="tag">어법상 틀린 문장 개수 (소거법)</span><span class="tag">5과 Enjoying Art · 기출유형</span><span class="tag">복합 · 3단계 소거법</span><span class="ok">정답 ① 1개</span></div>
+<div class="qtext">다음 중 어법상 <b>틀린</b> 문장의 개수는?<div class="bogi"><span class="bl">보기</span>ⓐ Mr. Park looked at himself in the mirror.<br>ⓑ Seojun went to the museum to see the paintings.<br>ⓒ They painted theirselves in the art room.<br>ⓓ The cloud in this painting looks like a rabbit.<br>ⓔ Yuna wants to draw a bird in her sketchbook.</div><div class="cho"><span>① 1개</span><span>② 2개</span><span>③ 3개</span><span>④ 4개</span><span>⑤ 5개</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 재귀대명사 · to부정사(목적) · look like · want to가 섞인 ⓐ–ⓔ 다섯 문장</li><li>묻는 것: 어법상 <span class="box">틀린</span> 문장이 몇 개인지 — 문장마다 O/X를 먼저 적는다</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">재귀대명사 판정 · ⓐ · ⓒ</span>ⓐ looked at <b>himself</b> ✔ O · ⓒ painted <b>theirselves</b> → 재귀대명사는 themselves여야 한다 ✗ X</li><li><span class="sh">to · like 판정 · ⓑ · ⓓ · ⓔ</span>ⓑ went to the museum <b>to see</b> → 목적(~하기 위해) ✔ O · ⓓ looks <b>like</b> a rabbit → look like + 명사 ✔ O · ⓔ wants <b>to draw</b> → want + to + 동사원형 ✔ O</li><li><span class="sh">다 적고 세기</span>X는 ⓒ 하나뿐 → 틀린 문장 <b>1개</b> → 정답 ①</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②~⑤를 골랐다면 O/X를 다 적기 전에 세었거나, ⓐ의 himself(맞음)와 ⓒ의 theirselves(틀림)를 같은 것으로 본 것입니다(함정 ②, ⑤). 재귀대명사는 myself · yourself · himself · herself · itself · ourselves · yourselves · themselves 여덟 개 가운데 골라 씁니다. 틀린 문장이 1개뿐이어도 다섯 문장을 모두 O/X로 적은 뒤에 세세요. 'want <b>to</b> go / look <b>like</b> + 명사'를 짝으로 소리 내어 읽어 두면 좋습니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>복잡한 문제 3단계 소거법</b><span class="kf">① 질문의 <b>부정어</b>(어색한 · 틀린 · 일치하지 <b>않는</b> · 나머지와 <b>다른</b> · 있는 대로)에 동그라미</span><span class="kf">② 선택지 · ⓐ–ⓔ 문장마다 끝에 <b>O / X</b> — 동사 모양(원형? -s? -ly?)과 짝 표현(because / because of)을 하나씩 확인</span><span class="kf">③ O/X를 <b>다 적은 뒤에</b> 개수를 세거나 선택지를 고른다</span><span class="km">외우는 법 · '동그라미 → OX → 다 적고 고르기'</span></div><div><b>재귀대명사 — 주어 = 목적어일 때 '-self'</b><span class="kf">I → <b>myself</b> · you → <b>yourself</b> · he → <b>himself</b> · she → <b>herself</b> · it → <b>itself</b></span><span class="kf">we → <b>ourselves</b> · you(너희) → <b>yourselves</b> · they → <b>themselves</b> (여럿이면 <b>-selves</b>)</span><span class="kf">주어와 목적어가 <b>같은 사람</b>이면 재귀대명사: Rembrandt painted <b>himself</b>. (him = 다른 남자)</span><span class="km">외우는 법 · '혼자 -self, 여럿 -selves / 주어 = 목적어면 -self'</span></div><div><b>to부정사의 목적 — ~하기 위해 (부사적 용법)</b><span class="kf"><b>완전한 문장 + to + 동사원형</b> = ~하기 위해 — We take selfies <b>to remember</b> happy moments.</span><span class="kf">문장 맨 앞에도 온다: <b>To paint a person,</b> a painter needs a model. (사람을 그리기 위해)</span><span class="kf">'왜?'라고 물으면 답이 되는 to: Why did he go to the library? → <b>To study</b> English.</span><span class="km">외우는 법 · '완전한 문장 뒤의 to = 왜? → 하기 위해'</span></div></div>
+</div></div></div>
+<h2 class="ah" id="core-ans">핵심 개념 12 정답 — 매일 같은 내용</h2><table class="akey"><tr><th>번호</th><th>단원</th><th>묻는 것</th><th>정답</th></tr><tr><td>1</td><td>4과</td><td style='text-align:left'>should 문장의 모양 (긍정 · 부정)</td><td style='text-align:left'><b>주어 + should (not) + 동사원형 — should to X · should runs X · not should X</b></td></tr><tr><td>2</td><td>4과</td><td style='text-align:left'>to부정사를 목적어로 쓰는 동사</td><td style='text-align:left'><b>want · need · plan · hope · decide · would like + to + 동사원형 (~하기를)</b></td></tr><tr><td>3</td><td>4과</td><td style='text-align:left'>접속사 when</td><td style='text-align:left'><b>when + 주어 + 동사 = ~할 때 (When you see a fire, you should call 119.)</b></td></tr><tr><td>4</td><td>5과</td><td style='text-align:left'>재귀대명사 8개</td><td style='text-align:left'><b>myself · yourself · himself · herself · itself · ourselves · yourselves · themselves</b></td></tr><tr><td>5</td><td>5과</td><td style='text-align:left'>재귀 용법 vs 강조 용법</td><td style='text-align:left'><b>목적어 자리(주어 = 목적어)는 생략 X / '직접'을 덧붙이는 강조는 생략 O</b></td></tr><tr><td>6</td><td>5과</td><td style='text-align:left'>목적을 나타내는 to부정사</td><td style='text-align:left'><b>완전한 문장 + to + 동사원형 = ~하기 위해 (We take selfies to remember happy moments.)</b></td></tr><tr><td>7</td><td>6과</td><td style='text-align:left'>감각동사 뒤에 오는 말</td><td style='text-align:left'><b>look · sound · smell · taste · feel + 형용사 (-ly X) / + like + 명사</b></td></tr><tr><td>8</td><td>6과</td><td style='text-align:left'>because vs because of</td><td style='text-align:left'><b>because + 주어 + 동사 / because of + 명사(구)</b></td></tr><tr><td>9</td><td>7과</td><td style='text-align:left'>make + 목적어 + ?</td><td style='text-align:left'><b>형용사 — ~을 …하게 만들다 (It makes me sad. · make the world clean)</b></td></tr><tr><td>10</td><td>7과</td><td style='text-align:left'>접속사 that</td><td style='text-align:left'><b>think · know · believe · hope · be sure · make sure + (that) + 주어 + 동사 — that은 생략 가능</b></td></tr><tr><td>11</td><td>4 · 5과 표현</td><td style='text-align:left'>경고 · 충고 / 의견 묻기</td><td style='text-align:left'><b>Be careful! · You should ~ / What do you think of ~? → I think ~. · I agree.</b></td></tr><tr><td>12</td><td>6 · 7과 표현</td><td style='text-align:left'>제안 / 알고 있는지 묻기 / 예시</td><td style='text-align:left'><b>Why don't we ~? → Sure! / Do you know about ~? → Yes, I do. / For example, ~</b></td></tr></table>
+<h2 class="ah">오늘의 핵심 개념 카드 — 읽고, 가리고, 소리 내어 말하기</h2><div class="cards"><div class="card"><h4>재귀대명사 — 주어 = 목적어일 때 '-self'</h4><div class="kf">I → <b>myself</b> · you → <b>yourself</b> · he → <b>himself</b> · she → <b>herself</b> · it → <b>itself</b></div><div class="kf">we → <b>ourselves</b> · you(너희) → <b>yourselves</b> · they → <b>themselves</b> (여럿이면 <b>-selves</b>)</div><div class="kf">주어와 목적어가 <b>같은 사람</b>이면 재귀대명사: Rembrandt painted <b>himself</b>. (him = 다른 남자)</div><div class="why">왜? '자기 자신을'이라는 뜻을 분명히 하려고 쓴다. 1·2인칭은 소유격(my · your · our), 3인칭은 목적격(him · her · it · them)에 -self/-selves를 붙인다. painted him은 다른 남자를 그렸다는 뜻이 된다.</div><div class="memo">외우는 법 · '혼자 -self, 여럿 -selves / 주어 = 목적어면 -self'</div><div class="trap">함정 · hisself · theirselves · ourself(우리) → 모두 X. he는 himself, they는 themselves.</div><svg class="fg " viewBox="0 0 330.0 70.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><text class="tl" x="39.6" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">주어</text><rect x="4.0" y="18.0" width="71.3" height="30.0" rx="6" stroke="#1f6feb" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="39.6" y="33.0" font-size="10.7" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">Rembrandt</text><text class="tl" x="81.9" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="117.7" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">동사</text><rect x="88.5" y="18.0" width="58.4" height="30.0" rx="6" stroke="#e5383b" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="117.7" y="33.0" font-size="10.7" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">painted</text><text class="tl" x="153.5" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="199.1" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#c2410c" style="font-weight:700;">재귀대명사 (목적어)</text><rect x="160.1" y="18.0" width="78.0" height="30.0" rx="6" stroke="#c2410c" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="199.1" y="33.0" font-size="10.7" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">himself</text><text class="tl" x="244.7" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="288.7" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#5a6672" style="font-weight:700;">나머지</text><rect x="251.3" y="18.0" width="74.7" height="30.0" rx="6" stroke="#5a6672" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="288.7" y="33.0" font-size="10.7" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">many times</text><text class="tl" x="165.0" y="60.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">주어 = 목적어 → 빼면 문장이 망가진다 (생략 X)</text></svg></div><div class="card"><h4>to부정사의 목적 — ~하기 위해 (부사적 용법)</h4><div class="kf"><b>완전한 문장 + to + 동사원형</b> = ~하기 위해 — We take selfies <b>to remember</b> happy moments.</div><div class="kf">문장 맨 앞에도 온다: <b>To paint a person,</b> a painter needs a model. (사람을 그리기 위해)</div><div class="kf">'왜?'라고 물으면 답이 되는 to: Why did he go to the library? → <b>To study</b> English.</div><div class="why">왜? 'to + 동사원형'이 목적어(want <b>to go</b>)로 쓰이지 않고, 이미 완전한 문장 뒤에 붙어 '목적 · 이유'를 더한다.</div><div class="memo">외우는 법 · '완전한 문장 뒤의 to = 왜? → 하기 위해'</div><div class="trap">함정 · want to go(목적어: 가기를)와 went there to see(목적: 보기 위해)를 같은 쓰임이라고 고르는 실수.</div><svg class="fg " viewBox="0 0 330.0 70.0" style="max-width:330px" xmlns="http://www.w3.org/2000/svg"><text class="tl" x="58.8" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#5a6672" style="font-weight:700;">완전한 문장</text><rect x="4.0" y="18.0" width="109.5" height="30.0" rx="6" stroke="#5a6672" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="58.8" y="33.0" font-size="11.3" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">We take selfies</text><text class="tl" x="120.5" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="170.2" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#7b3fe4" style="font-weight:700;">to부정사 (목적)</text><rect x="127.5" y="18.0" width="85.5" height="30.0" rx="6" stroke="#7b3fe4" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="170.2" y="33.0" font-size="11.3" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">to remember</text><text class="tl" x="219.9" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#555" style="font-weight:700;">+</text><text class="tl" x="276.5" y="11.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#5a6672" style="font-weight:700;">나머지</text><rect x="226.9" y="18.0" width="99.1" height="30.0" rx="6" stroke="#5a6672" stroke-width="1.6" fill="#f8fafc" fill-opacity="1"/><text class="tl" x="276.5" y="33.0" font-size="11.3" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">happy moments</text><text class="tl" x="165.0" y="60.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">왜 셀카를 찍지? → 행복한 순간을 기억하기 위해</text></svg></div><div class="card"><h4>5과 표현 — 의견 묻고 답하기 · look like</h4><div class="kf">의견 묻기: <b>What do you think of</b> ~? (= How do you like ~?) → 답: <b>I think</b> (that) it's amazing.</div><div class="kf">동의 · 반대: <b>I agree (with you).</b> / <b>I don't agree.</b> → 이유 묻기: <b>Why do you think so?</b></div><div class="kf"><b>look like + 명사</b> = ~처럼 보이다 — It <b>looks like</b> a real person. (look + 형용사: It looks real.)</div><div class="why">왜? 미술 작품을 보고 생각을 주고받는 대화다. 'What do you think of ~?'에는 Yes · No가 아니라 생각(I think ~)으로 답한다.</div><div class="memo">외우는 법 · 'What do you think of → I think → I agree / Why do you think so?'</div><div class="trap">함정 · What do you think of it? → 'Yes, I do.'는 어색.</div></div><div class="card"><h4>재귀대명사의 두 쓰임 — 재귀(생략 X) vs 강조(생략 O)</h4><div class="kf"><b>재귀 용법</b>: 동사 · 전치사의 <b>목적어</b> 자리 — He looked at <b>himself</b>. / We can express <b>ourselves</b>. → 빼면 문장이 망가진다(생략 X)</div><div class="kf"><b>강조 용법</b>: '직접 · 스스로'를 덧붙임 — She made the cake <b>herself</b>. / I <b>myself</b> saw it. → 빼도 문장이 완전하다(생략 O)</div><div class="kf">확인법: 손가락으로 재귀대명사를 <b>가려 본다</b> → 문장이 완전하면 강조</div><div class="why">왜? 강조 용법은 문장에 꼭 필요한 성분이 아니라 '바로 그 사람이 직접'이라는 뜻을 더할 뿐이라서 빼도 된다.</div><div class="memo">외우는 법 · '가려서 말이 되면 강조(생략 O)'</div><div class="trap">함정 · 문장 끝에 있다고 다 강조가 아니다 — 동사 바로 뒤 목적어면 재귀(생략 X).</div></div><div class="card"><h4>5과 본문 — 자화상에서 셀카까지 (교과서 내용)</h4><div class="kf">공통점: 그때의 내 모습을 담는다 — <b>일기(diary)처럼</b> 특정한 때를 기억하게 해 준다</div><div class="kf">Rembrandt: 거울을 보며 자신을 여러 번 그림 — 평생 <b>약 90점</b>의 자화상, 젊을 때부터 늙을 때까지의 얼굴</div><div class="kf">차이점: 셀카는 카메라로 <b>빠르게</b> / 자화상은 <b>오래 걸리고</b> 화가의 <b>개인 스타일</b>이 드러남 — Van Gogh: 모델 살 <b>돈이 없어</b> 자신을 그림, <b>밝은 색 · 물감을 두껍게</b></div><div class="why">왜? 본문은 '공통점 → 예(Rembrandt) → 차이점 → 예(Van Gogh)' 짜임이다. 사람 이름과 특징을 짝으로 묻는다.</div><div class="memo">외우는 법 · '렘브란트 = 90점 · 거울 / 고흐 = 돈 없음 · 밝은 색'</div><div class="trap">함정 · Rembrandt와 Van Gogh의 특징을 서로 바꿔 놓는 함정.</div></div><div class="card"><h4>복잡한 문제 3단계 소거법</h4><div class="kf">① 질문의 <b>부정어</b>(어색한 · 틀린 · 일치하지 <b>않는</b> · 나머지와 <b>다른</b> · 있는 대로)에 동그라미</div><div class="kf">② 선택지 · ⓐ–ⓔ 문장마다 끝에 <b>O / X</b> — 동사 모양(원형? -s? -ly?)과 짝 표현(because / because of)을 하나씩 확인</div><div class="kf">③ O/X를 <b>다 적은 뒤에</b> 개수를 세거나 선택지를 고른다</div><div class="why">왜? 복잡한 문제는 문법을 몰라서보다 여러 문장을 한꺼번에 눈으로 풀다가 틀린다. 하나씩 판정하면 쉬운 OX 문제 다섯 개가 된다.</div><div class="memo">외우는 법 · '동그라미 → OX → 다 적고 고르기'</div><div class="trap">함정 · O/X를 다 적기 전에 선택지부터 보면, 틀린 문장 하나만 찾고 성급하게 고르게 된다.</div></div></div>
+</div></div>
+<script>window.SHEET_CFG={"runHead": "중학교 1학년 영어 · Day 2 · Lesson 5 Enjoying Art — 재귀대명사 · to부정사(목적)", "subtitle": "쉬운 확보 3 · 쌍둥이 2쌍 · 복합 1 (25분)", "footL": "영어 1학년", "openSteps": false};</script>
+<script></script>
+<script>(function () {
+  "use strict";
+  const CFG = window.SHEET_CFG || {};
+
+  /* ---------- 1. 문제지 A4 2단 배치 ---------- */
+  function paginate() {
+    const flow = document.getElementById("qflow");
+    const sheet = document.getElementById("sheet");
+    if (!flow || !sheet) return;
+    const blocks = Array.from(flow.children);
+    let pageNo = 0, page, cols, ci;
+    function newPage(first) {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      const head = first ? document.getElementById("ehead-tpl").innerHTML
+        : `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div>`;
+      page.innerHTML = head + '<div class="cols"><div class="col"></div><div class="col"></div></div>' +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      cols = page.querySelectorAll(".col");
+      ci = 0;
+    }
+    function newFull() {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      page.innerHTML = `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div><div class="fullp"></div>` +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      return page.querySelector(".fullp");
+    }
+    let first = true;
+    blocks.forEach((b) => {
+      if (b.classList.contains("fullpage")) {
+        const fp = newFull();
+        fp.appendChild(b);
+        page = null;
+        return;
+      }
+      if (!page || !cols) { newPage(first); first = false; }
+      if (b.classList.contains("colbreak") && cols[ci].children.length) { advance(); }
+      if (b.classList.contains("pagebreak") && (cols[0].children.length || cols[1].children.length)) { newPage(false); }
+      let col = cols[ci];
+      col.appendChild(b);
+      if (col.scrollHeight > col.clientHeight + 2 && col.children.length > 1) {
+        col.removeChild(b);
+        const prev = col.lastElementChild;
+        const orphan = prev && prev.classList.contains("secb") && col.children.length > 1 ? prev : null;
+        if (orphan) col.removeChild(orphan);   // 섹션 제목이 단 끝에 홀로 남지 않게 함께 이동
+        advance();
+        if (orphan) cols[ci].appendChild(orphan);
+        cols[ci].appendChild(b);
+      }
+    });
+    function advance() {
+      if (ci === 0) ci = 1; else { newPage(false); }
+    }
+    const pages = sheet.querySelectorAll(".page");
+    pages.forEach((p, i) => { const pn = p.querySelector(".pn"); if (pn) pn.textContent = `${i + 1} / ${pages.length}`; });
+    flow.remove();
+  }
+
+  /* ---------- 2. 해설 단계 재생 ---------- */
+  function setupPlayers() {
+    document.querySelectorAll(".ex").forEach((card) => {
+      const steps = Array.from(card.querySelectorAll(".steps li"));
+      const ovs = Array.from(card.querySelectorAll("[data-s]"));
+      const blks = Array.from(card.querySelectorAll(".blk"));
+      const cnt = card.querySelector(".cnt");
+      const n = steps.length;
+      let k = CFG.openSteps ? n : 0;
+      let timer = null;
+      function render() {
+        steps.forEach((li, i) => { li.classList.toggle("hid", i >= k); li.classList.toggle("cur", i === k - 1); });
+        ovs.forEach((o) => { const on = +o.dataset.s <= k; if (on && !o.classList.contains("on")) { o.classList.add("on"); } else if (!on) o.classList.remove("on"); });
+        const sortOn = ovs.some((o) => o.dataset.a === "sort" && +o.dataset.s <= k);
+        blks.forEach((g) => { g.style.transform = sortOn ? `translateX(${g.dataset.dx}px)` : "translateX(0px)"; });
+        if (cnt) cnt.textContent = `${k} / ${n} 단계`;
+      }
+      card.querySelector(".b-next")?.addEventListener("click", () => { if (k < n) { k++; render(); } });
+      card.querySelector(".b-prev")?.addEventListener("click", () => { if (k > 0) { k--; render(); } });
+      card.querySelector(".b-all")?.addEventListener("click", () => { k = n; render(); });
+      card.querySelector(".b-reset")?.addEventListener("click", () => { if (timer) { clearInterval(timer); timer = null; } k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
+      card.querySelector(".b-play")?.addEventListener("click", () => {
+        if (timer) { clearInterval(timer); timer = null; return; }
+        k = 0; ovs.forEach((o) => o.classList.remove("on")); render();
+        timer = setInterval(() => { if (k >= n) { clearInterval(timer); timer = null; return; } k++; render(); }, 2200);
+      });
+      card._all = () => { k = n; render(); };
+      render();
+    });
+  }
+
+  /* ---------- 3. 인쇄 ---------- */
+  function setupPrint() {
+    const all = () => document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+    document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => {
+      document.body.classList.remove("print-q", "print-a");
+      if (b.dataset.print !== "all") document.body.classList.add("print-" + b.dataset.print);
+      all();
+      setTimeout(() => window.print(), 300);
+    }));
+    window.addEventListener("afterprint", () => document.body.classList.remove("print-q", "print-a"));
+    window.addEventListener("beforeprint", all);
+    document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => {
+      document.getElementById(b.dataset.goto)?.scrollIntoView({ behavior: "smooth" });
+    }));
+  }
+
+  /* ---------- 3-1. PDF 메뉴 · 저장 안내 ---------- */
+  function setupPdf() {
+    const m = document.querySelector(".pdfm"), modal = document.getElementById("pdf-modal");
+    if (!m) return;
+    m.querySelector(".pdf-toggle").addEventListener("click", (e) => { e.stopPropagation(); m.classList.toggle("open"); });
+    document.addEventListener("click", () => m.classList.remove("open"));
+    let kind = "all";
+    m.querySelectorAll("[data-pdfsave]").forEach((b) => b.addEventListener("click", () => { kind = b.dataset.pdfsave; modal.classList.add("show"); }));
+    modal.querySelector(".cancel").addEventListener("click", () => modal.classList.remove("show"));
+    modal.querySelector(".go").addEventListener("click", () => {
+      modal.classList.remove("show");
+      document.body.classList.remove("print-q", "print-a");
+      if (kind !== "all") document.body.classList.add("print-" + kind);
+      document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+      const old = document.title;
+      document.title = old.split(" — ")[0] + (kind === "q" ? " 문제지" : kind === "a" ? " 해설지" : " 전체");
+      setTimeout(() => { window.print(); document.title = old; }, 350);
+    });
+    // 미리 만든 PDF가 없으면(파일로 열었을 때 확인 불가) 링크는 그대로 둔다
+  }
+
+  /* ---------- 4. 타이머 ---------- */
+  function setupTimer() {
+    const box = document.querySelector(".timer");
+    if (!box) return;
+    const tv = box.querySelector(".tv");
+    let total = (+box.dataset.min || 45) * 60, left = total, h = null;
+    const show = () => { const m = Math.floor(left / 60), s = left % 60; tv.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; box.classList.toggle("warn", left <= 300 && left > 0); };
+    box.querySelector(".t-go").addEventListener("click", (e) => {
+      if (h) { clearInterval(h); h = null; e.target.textContent = "시작"; return; }
+      e.target.textContent = "멈춤";
+      h = setInterval(() => { if (left > 0) { left--; show(); } else { clearInterval(h); h = null; tv.textContent = "종료!"; } }, 1000);
+    });
+    box.querySelector(".t-rs").addEventListener("click", () => { clearInterval(h); h = null; left = total; box.querySelector(".t-go").textContent = "시작"; show(); });
+    show();
+  }
+
+  function init() {
+    paginate();
+    setupPlayers();
+    setupPrint();
+    setupPdf();
+    setupTimer();
+    if (window.SHEET_EXTRA) window.SHEET_EXTRA();
+  }
+  const go = () => (document.fonts && document.fonts.ready ? document.fonts.ready.then(init) : init());
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+</body></html>

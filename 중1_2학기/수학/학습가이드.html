@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>학습가이드 — 수학</title><style>/* ============ 기본 ============ */
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>학습가이드 — 수학</title><style>/* ============ 기본 ============ */
 :root{--ink:#111;--muted:#5b6270;--line:#222;--soft:#eef1f5;--red:#e5383b;--blue:#1f6feb;--grn:#1a9e5a;--org:#f08c00;--pur:#7b3fe4;
   --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","BatangChe",serif;
   --sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;}
@@ -407,7 +407,7 @@ body.compact .doc .fig img{max-height:70mm;width:auto;margin:0 auto}
 </tr>
 </tbody>
 </table>
-<p>3교시 — [M]에서 틀린 번호의 쌍둥이 쪽만 인쇄합니다.</p>
+<p>3교시 — 1교시 실전 모의고사(<code>[M]</code>)에서 틀린 번호의 쌍둥이 쪽만 인쇄합니다.</p>
 <table>
 <thead>
 <tr>
@@ -559,7 +559,7 @@ body.compact .doc .fig img{max-height:70mm;width:auto;margin:0 auto}
 </tr>
 </tbody>
 </table>
-<p>하루를 빠졌거나 밀렸을 때는 계획서 §3 '하루를 빠졌거나 밀렸을 때'를 따릅니다. 밀린 날에는 선택 자료를 하지 않습니다.</p>
+<p>하루를 빠졌거나 밀렸을 때는 밀린 날의 선택 자료를 건너뛰고 본 루틴부터 이어서 진행합니다. 밀린 날에는 선택 자료를 하지 않습니다.</p>
 <hr />
 
 <h2 id="g1">5. 자료 한눈에</h2>
@@ -775,7 +775,7 @@ body.compact .doc .fig img{max-height:70mm;width:auto;margin:0 auto}
       card.querySelector(".b-next")?.addEventListener("click", () => { if (k < n) { k++; render(); } });
       card.querySelector(".b-prev")?.addEventListener("click", () => { if (k > 0) { k--; render(); } });
       card.querySelector(".b-all")?.addEventListener("click", () => { k = n; render(); });
-      card.querySelector(".b-reset")?.addEventListener("click", () => { k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
+      card.querySelector(".b-reset")?.addEventListener("click", () => { if (timer) { clearInterval(timer); timer = null; } k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
       card.querySelector(".b-play")?.addEventListener("click", () => {
         if (timer) { clearInterval(timer); timer = null; return; }
         k = 0; ovs.forEach((o) => o.classList.remove("on")); render();

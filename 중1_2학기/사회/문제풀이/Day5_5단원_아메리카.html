@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 5 · 5단원 아메리카 — 문제지 · 정답 해설</title><style>/* ============ 기본 ============ */
+:root{--ink:#111;--muted:#5b6270;--line:#222;--soft:#eef1f5;--red:#e5383b;--blue:#1f6feb;--grn:#1a9e5a;--org:#f08c00;--pur:#7b3fe4;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","BatangChe",serif;
+  --sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#d9dde3;color:var(--ink);font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;font-size:.86em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em}
+.frac>span:last-child{padding:0 .15em}
+.box{border:1.6px solid var(--red);padding:0 .25em;border-radius:3px}
+b{font-weight:700}
+
+/* ============ 도구 막대 (화면 전용) ============ */
+.toolbar{position:sticky;top:0;z-index:50;background:#20262e;color:#fff;display:flex;gap:8px;align-items:center;padding:8px 14px;flex-wrap:wrap;font-size:14px}
+.toolbar .ttl{font-weight:700;margin-right:auto}
+.toolbar button,.ctrl button{font-family:var(--sans);border:0;border-radius:7px;padding:6px 11px;font-size:13px;cursor:pointer;background:#e9edf2;color:#111}
+.toolbar button.pri{background:#ffd43b}
+.toolbar a{color:#9cc4ff}
+.timer{display:flex;align-items:center;gap:6px;background:#2f3741;border-radius:8px;padding:3px 8px}
+.timer .tv{font:700 18px/1 ui-monospace,Menlo,monospace;min-width:64px;text-align:center}
+.timer.warn .tv{color:#ff6b6b;animation:pulse 1s infinite}
+
+/* ============ A4 시험지 페이지 ============ */
+.sheet{padding:18px 0 40px}
+.page{width:210mm;height:297mm;margin:0 auto 18px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:11mm 11mm 9mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ehead{border:2px solid var(--line);margin-bottom:5mm}
+.ehead .r1{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.ehead .r2{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 10px 6px}
+.ehead .subj{font:800 30px/1 var(--serif);letter-spacing:.5em;padding-left:.5em}
+.ehead .day{font-size:14px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:4px 8px}
+.ehead .r3{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr 1.2fr;border-top:1px solid var(--line);font-size:12px}
+.ehead .r3 div{border-right:1px solid var(--line);padding:5px 7px;height:28px}
+.ehead .r3 div:last-child{border-right:0}
+.notice{font-size:11.5px;line-height:1.55;border:1px dashed #888;padding:5px 9px;margin-bottom:4mm;font-family:var(--serif)}
+.phead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-bottom:1.5px solid var(--line);padding-bottom:3px;margin-bottom:4mm}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;position:relative;min-height:0}
+.cols:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #555}
+.col{overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.pfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid #999;padding-top:3px;margin-top:3mm}
+.fullp{flex:1;min-height:0;overflow:hidden}
+
+/* 문제 */
+.q{font-family:var(--serif);font-size:13.6px;line-height:1.72;margin:0 0 6.5mm;break-inside:avoid}
+.q .qn{font-family:var(--sans);font-weight:800;font-size:15px;margin-right:4px}
+.q .pts{font-family:var(--sans);font-size:11.5px;font-weight:700;margin-left:4px;white-space:nowrap}
+.q .src{font-family:var(--sans);font-size:10px;color:#8a8f98;margin-left:4px}
+.q .fig{text-align:center;margin:5px 0 3px}
+.q .fig svg{width:100%;height:auto}
+.q .cho{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:2px 10px;margin-top:4px}
+.q .cho span{white-space:nowrap}
+.q .cho.c3{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:22px}
+.q .cho.c2{grid-template-columns:1fr 1fr}
+.q .cho.c1 span{white-space:normal}
+.q .cho.c1{grid-template-columns:1fr}
+.q .sub{margin:2px 0 0 4px}
+.q .ansline{margin-top:7px;border-bottom:1px solid #aaa;height:22px;font-size:11px;color:#999;font-family:var(--sans)}
+.q .wbox{border:1px solid #999;height:34mm;margin-top:6px;border-radius:2px;font-size:10.5px;color:#999;padding:3px 6px;font-family:var(--sans)}
+.q .oxbox{display:flex;gap:14px;margin-top:6px;font:800 16px/1 var(--sans)}
+.q .oxbox span{display:inline-grid;place-items:center;width:34px;height:30px;border:1.6px solid #333;border-radius:50%}
+.x .ic{background:#f08c00}
+.xbox{background:#fff8ec;border:1.5px solid #f3cf8f;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.rung{display:inline-block;font:700 10.5px/1 var(--sans);border-radius:999px;padding:3px 7px;margin-right:5px;vertical-align:2px}
+.rung.r1{background:#e7f0ff;color:#1f4fb3}.rung.r2{background:#e6f7ee;color:#11734a}.rung.r3{background:#fff1dc;color:#a35b00}.rung.ch{background:#fde7ea;color:#b4232b}.rung.rd{background:#efe8fd;color:#5a2bbf}
+.secb{font:800 13px/1.3 var(--sans);background:#20262e;color:#fff;padding:5px 9px;margin:0 0 4mm;border-radius:3px;break-after:avoid}
+.secb small{font-weight:500;opacity:.85;margin-left:6px}
+.tbl{border-collapse:collapse;margin:4px auto;font-size:12.5px;font-family:var(--sans)}
+.tbl th,.tbl td{border:1px solid #444;padding:3px 10px;text-align:center}
+.tbl th{background:#f0f2f5}
+.tbl.sl td.lv{text-align:left;letter-spacing:.35em}
+.tbl td.torn{background:repeating-linear-gradient(135deg,#f4f4f4 0 6px,#e3e3e3 6px 12px);min-width:60px;position:relative}
+.tbl td.torn:after{content:"(찢어짐)";font-size:10px;color:#999}
+.tbl td.torn .fillv{position:relative;z-index:2;background:#fff;padding:0 6px;font-weight:800;color:var(--red)}
+.tbl td.torn:has(.fillv.on):after{content:""}
+.tcap{font-size:11px;color:var(--muted);text-align:center}
+.blank12{width:100%;border-collapse:collapse;font-size:12.5px}
+.blank12 th,.blank12 td{border:1px solid #444;padding:5px 7px;vertical-align:top}
+.blank12 td.w{height:15mm}
+.omr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;font-size:12px}
+.omr div{border-bottom:1px solid #999;padding:3px 2px}
+
+/* ============ 해설지 ============ */
+.ans{width:210mm;margin:0 auto;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18);padding:12mm 12mm 14mm}
+.ahead{border:2px solid var(--line);text-align:center;padding:8px;margin-bottom:6mm}
+.ahead h1{font:800 22px/1.3 var(--serif);margin:0}
+.ahead p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.akey{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6mm}
+.akey td,.akey th{border:1px solid #555;padding:4px 6px;text-align:center}
+.akey th{background:#f0f2f5}
+.how{background:#f6f8fb;border:1px solid #d6dce4;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:1.6;margin-bottom:6mm}
+.ex{border:1.5px solid #c9d1dc;border-radius:10px;margin:0 0 7mm;break-inside:avoid;overflow:hidden}
+.ex .eh{display:flex;align-items:center;gap:8px;background:#20262e;color:#fff;padding:7px 12px;font-size:13.5px}
+.ex .eh .no{font-weight:800;font-size:16px}
+.ex .eh .tag{background:#3a4350;border-radius:5px;padding:2px 7px;font-size:11.5px}
+.ex .eh .ok{margin-left:auto;background:#ffd43b;color:#111;border-radius:6px;padding:3px 9px;font-weight:800}
+.ex .eb{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;padding:10px 12px}
+.ex .eb.nofig{grid-template-columns:1fr}
+.ex .qtext{margin:10px 12px 0;font-family:var(--serif);font-size:13px;line-height:1.65;background:#fafbfc;border-left:4px solid #c9d1dc;padding:6px 10px}
+.ex .qtext .cho{display:flex;flex-wrap:wrap;gap:4px 16px}
+.blk-t{font:800 13px/1.3 var(--sans);margin:8px 0 4px;display:flex;align-items:center;gap:6px}
+.blk-t .ic{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;color:#fff;font-size:12px}
+.u .ic{background:#1f6feb}.s .ic{background:#1a9e5a}.w .ic{background:#e5383b}.k .ic{background:#7b3fe4}
+.u ul{margin:2px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:6px 8px 6px 34px;margin:4px 0;border-radius:7px;font-size:13px;line-height:1.6;background:#f3f8f5;transition:opacity .4s,transform .4s}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:8px;top:7px;width:19px;height:19px;border-radius:50%;background:var(--grn);color:#fff;font:700 11px/19px var(--sans);text-align:center}
+.steps li .sh{font-weight:800;color:#11734a;margin-right:4px}
+.steps li.hid{opacity:0;transform:translateY(6px);height:0;padding:0 8px 0 34px;margin:0;overflow:hidden}
+.steps li.cur{outline:2px solid var(--grn);background:#e3f4ea}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.ctrl button{padding:5px 10px;font-size:12px}
+.ctrl button.nx{background:#1a9e5a;color:#fff}
+.ctrl .cnt{font-size:11.5px;color:var(--muted);align-self:center;margin-left:4px}
+.wbox2{background:#fff4f4;border:1.5px solid #f3b4b6;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.6}
+.kbox{background:#f6f1ff;border:1.5px solid #cdb8f7;border-radius:8px;padding:6px 10px;font-size:12.8px;line-height:1.6}
+.kbox .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;display:block;margin:2px 0}
+.kbox .km{color:#5a2bbf}
+.fx{position:sticky;top:60px;align-self:start;text-align:center}
+.fx svg{width:100%;height:auto;background:#fff;border:1px solid #e3e7ed;border-radius:8px}
+.rub{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.rub td,.rub th{border:1px solid #bbb;padding:4px 6px}
+.rub th{background:#f3f4f6}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1.5px solid #cdb8f7;border-radius:10px;padding:8px 10px;break-inside:avoid;background:#fcfaff}
+.card h4{margin:0 0 4px;font-size:14px;color:#5a2bbf}
+.card .kf{font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.7}
+.card .why,.card .memo,.card .trap{font-size:12.3px;line-height:1.55;margin-top:4px}
+.card .memo{color:#5a2bbf;font-weight:700}
+.card .trap{color:#b4232b}
+.card svg{width:100%;max-width:220px;height:auto;display:block;margin:4px auto 0}
+h2.ah{font:800 17px/1.3 var(--sans);border-bottom:2px solid #20262e;padding-bottom:4px;margin:8mm 0 4mm}
+
+/* ============ SVG 오버레이 애니메이션 ============ */
+.fg .tl{font-family:var(--serif)}
+.fg .bgw{paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ov{opacity:0;transition:opacity .45s}
+.ov.on{opacity:1}
+.ov.on[data-a="draw"] line,.ov.on[data-a="draw"] path,.ov.on[data-a="draw"] polyline{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.3s ease forwards}
+.ov.on[data-a="pop"]{animation:pop .55s ease}
+.ov.on[data-a="pulse"]{animation:pulse 1.1s ease 2}
+.ov.hlc{display:none}.ov.hlc.on{display:inline;color:var(--red);font-weight:800;background:#ffe3e3;border-radius:3px}
+.ov.hlc.on+.base-under{display:none}
+.blk{transition:transform 1.1s cubic-bezier(.5,.1,.2,1);transform-box:fill-box}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+g.ov[data-a="pop"]{transform-box:fill-box;transform-origin:center}
+
+/* ============ PDF 메뉴 · 안내 창 (화면 전용) ============ */
+.pdfm{position:relative}
+.pdfm .menu{display:none;position:absolute;right:0;top:110%;background:#fff;color:#111;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:6px;min-width:210px;z-index:60}
+.pdfm.open .menu{display:block}
+.pdfm .menu a,.pdfm .menu button{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:6px;color:#111;text-decoration:none;font-size:13px;background:none}
+.pdfm .menu a:hover,.pdfm .menu button:hover{background:#eef1f5}
+.pdfm .menu hr{border:0;border-top:1px solid #e3e7ed;margin:4px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:80}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:12px;padding:18px 20px;max-width:440px;font-size:14px;line-height:1.7}
+.modal .box h3{margin:0 0 8px;font-size:16px}
+.modal .box ol{margin:4px 0 10px;padding-left:20px}
+.modal .box .row{display:flex;gap:8px;justify-content:flex-end}
+.modal .box button{border:0;border-radius:7px;padding:7px 13px;font-size:13px;cursor:pointer;background:#e9edf2}
+.modal .box button.pri{background:#1a9e5a;color:#fff;font-weight:700}
+
+/* ============ 인쇄 (A4) ============ */
+@page{size:A4;margin:0}
+@page sheet{size:A4;margin:0}
+@page ans{size:A4;margin:14mm 12mm 15mm 12mm;
+  @bottom-center{content:"정답 및 해설 · " counter(page);font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}
+@media print{
+  html,body{background:#fff;width:auto}
+  .toolbar,.ctrl,.noprint,.modal{display:none!important}
+  .sheet{padding:0}
+  .page{page:sheet;margin:0;box-shadow:none;break-after:page}
+  .sheet .page:last-child{break-after:auto}
+  .ans-wrap{page:ans;break-before:page}
+  .ans{box-shadow:none;width:auto;margin:0;padding:0}
+  .ahead,h2.ah{break-after:avoid}
+  h2.ah{margin:5mm 0 3mm;font-size:15px}
+  .how{margin-bottom:4mm;font-size:11.5px}
+  /* 해설 카드: 쪽 사이로 이어질 수 있게 하되, 작은 덩어리는 쪼개지 않음 */
+  .ex{break-inside:auto;margin-bottom:4mm;border-width:1.2px}
+  .ex .eh{break-after:avoid;padding:5px 10px;font-size:12.5px}
+  .ex .eb{grid-template-columns:1.5fr 1fr;gap:8px;padding:6px 9px}
+  .exh{break-inside:avoid;break-after:avoid}
+  .ex .qtext{font-size:12.3px;padding:4px 8px;margin:6px 9px 0}
+  .ecol>.blk-t.u,.ecol>.blk-t.u+ul{break-after:avoid}
+  .blk-t{margin:5px 0 3px;font-size:12px;break-after:avoid}
+  .u ul{font-size:12px;line-height:1.5;break-inside:avoid}
+  .steps li{font-size:12px;line-height:1.5;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li:before{top:5px}
+  .wbox2,.kbox{font-size:11.8px;line-height:1.5;padding:4px 8px}
+  .kbox .kf{font-size:12.5px}
+  .fx svg{max-height:62mm}
+  .steps li,.wbox2,.kbox,.xbox,.rub,.card,.akey tr,.fx{break-inside:avoid}
+  .cards{gap:6px}
+  .card{padding:6px 8px}
+  .card .why,.card .memo,.card .trap{font-size:11.5px}
+  .ov{opacity:1!important;animation:none!important;transition:none!important}
+  .ov *{animation:none!important;stroke-dashoffset:0!important}
+  .blk{transition:none!important}
+  .ov.hlc{display:inline}
+  .steps li.hid{opacity:1;transform:none;height:auto;padding:4px 7px 4px 30px;margin:3px 0}
+  .steps li.cur{outline:none}
+  .fx{position:static}
+  #scorer select{display:none}
+  body.print-q .ans-wrap{display:none}
+  body.print-a .sheet{display:none}
+  body.print-a .ans-wrap{break-before:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+.bogi{border:1.3px solid #333;border-radius:3px;margin:6px 0 4px;padding:9px 10px 6px;position:relative;font-size:13px;line-height:1.7}
+.bogi .bl{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#fff;padding:0 8px;font:800 12px/1 var(--sans);letter-spacing:.3em}
+.ex .bogi{background:#fff}
+.jaryo{border:1px solid #888;background:#fafafa;margin:6px 0 4px;padding:7px 10px;font-size:12.8px;line-height:1.65}
+.jaryo .bl{display:block;font:800 11.5px/1.2 var(--sans);color:#333;margin-bottom:3px}
+.dtab{border-collapse:collapse;margin:4px auto;font:12px/1.45 var(--sans);width:100%}
+.dtab th,.dtab td{border:1px solid #777;padding:3px 6px;text-align:center;vertical-align:middle}
+.dtab th{background:#eef1f5}
+.dtab caption{caption-side:top;font-weight:700;font-size:11.5px;margin-bottom:2px;text-align:left}
+.dtm{display:block;color:#d62828;font-weight:800;font-size:11px}
+.fx .dtab{background:#fff}
+u{text-decoration-thickness:1.4px;text-underline-offset:2px}
+</style>
+<style>@page ans{@top-left{content:"Day 5 · 5단원 아메리카 · 정답 및 해설";font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}@top-right{content:"중학교 1학년 사회";font:9pt "Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#666}}</style></head>
+<body>
+<div class="toolbar"><span class="ttl">Day 5 · 5단원 아메리카 · 쉬운 확보 3 · 쌍둥이 2쌍 · 복합 1 (30분)</span>
+<button data-goto="sheet">문제지</button><button data-goto="answers">정답·해설</button>
+<button data-print="q">🖨 문제지 인쇄</button><button data-print="a">🖨 해설지 인쇄</button><button data-print="all">🖨 전체 인쇄</button>
+<span class="pdfm"><button class="pri pdf-toggle">📄 PDF ▾</button><div class="menu">
+<button data-pdfsave="q">💾 지금 화면 → 문제지 PDF로 저장</button><button data-pdfsave="a">💾 지금 화면 → 해설지 PDF로 저장</button><button data-pdfsave="all">💾 지금 화면 → 전체 PDF로 저장</button></div></span>
+<span class="timer" data-min="30">⏱ <span class="tv"></span><button class="t-go">시작</button><button class="t-rs">↺</button></span><a href="../index.html">목차</a></div>
+<div class="modal" id="pdf-modal"><div class="box"><h3>PDF로 저장하기</h3>인쇄 창이 열리면 아래처럼 설정한 뒤 [저장]을 누르세요.
+<ol><li>대상(프린터): <b>PDF로 저장</b></li><li>용지 크기: <b>A4</b> · 여백: <b>기본값</b> · 배율: <b>기본값(100%)</b></li><li>옵션: <b>배경 그래픽</b> 체크 · 머리글과 바닥글 해제</li></ol>
+<div class="row"><button class="cancel">취소</button><button class="pri go">인쇄 창 열기</button></div></div></div>
+<template id="ehead-tpl"><div class="ehead"><div class="r1"><span>2026학년도 2학기 기말고사 대비 · 중학교 1학년 · 사회① (동아출판) 1–6단원</span><span>D-4 · 30분</span></div>
+<div class="r2"><span class="subj">사회</span><span class="day">Day 5 · 5단원 아메리카</span></div>
+<div class="r3"><div>1학년</div><div>&nbsp;&nbsp;반</div><div>&nbsp;&nbsp;번</div><div>이름</div><div>시간</div><div>점수</div></div></div>
+<div class="notice">※ 오늘 30분 루틴: ① 핵심 개념 12 (5분, 매일 같은 내용) → ② 쉬운 확보 3문항 (3분, 다 맞히기) → ③ 쌍둥이 2쌍 (8분: 기출 원형을 풀고 채점 → 해설 ① 문제 이해만 읽고 → 쌍둥이) → ④ 복합 1문항 (3분, 3단계 소거법) → ⑤ 채점 · 틀린 문제의 '틀렸다면 여기!' 읽기 · 어제 틀린 문제 1개 다시 (11분). 모든 문제: 질문의 부정어에 동그라미 → 선택지마다 O/X → 극단어 의심.</div></template>
+<div class="sheet" id="sheet"></div>
+<div id="qflow" style="position:absolute;left:-9999px;top:0;width:90mm"><div class="fullpage"><div class="secb">① 매일 같은 5분 — 핵심 개념 12<small>가리고 말하기 → 막힌 번호만 보기</small></div><table class="blank12"><tr><th>번호</th><th>단원</th><th>묻는 것</th><th>내가 쓴 답 (보지 않고)</th></tr><tr><td style="text-align:center;width:11mm">1</td><td style="width:22mm;text-align:center">1단원</td><td style="width:56mm">위도가 정하는 것 / 경도가 정하는 것</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">2</td><td style="width:22mm;text-align:center">1단원</td><td style="width:56mm">세계 지역화란?</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">3</td><td style="width:22mm;text-align:center">2단원</td><td style="width:56mm">여름 계절풍 / 겨울 계절풍의 방향</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">4</td><td style="width:22mm;text-align:center">2단원</td><td style="width:56mm">힌두교 vs 이슬람교</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">5</td><td style="width:22mm;text-align:center">3단원</td><td style="width:56mm">서안 해양성 기후의 원인 · 특징</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">6</td><td style="width:22mm;text-align:center">3단원</td><td style="width:56mm">지중해성 기후의 특징 · 농업</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">7</td><td style="width:22mm;text-align:center">4단원</td><td style="width:56mm">아프리카 기후 배열</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">8</td><td style="width:22mm;text-align:center">4단원</td><td style="width:56mm">직선 국경선의 원인 · 결과</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">9</td><td style="width:22mm;text-align:center">5단원</td><td style="width:56mm">앵글로아메리카 vs 라틴아메리카</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">10</td><td style="width:22mm;text-align:center">5단원</td><td style="width:56mm">초국적 기업의 공간적 분업</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">11</td><td style="width:22mm;text-align:center">6단원</td><td style="width:56mm">오스트레일리아의 계절 · 자원</td><td class="w" style="height:12.5mm"></td></tr><tr><td style="text-align:center;width:11mm">12</td><td style="width:22mm;text-align:center">6단원</td><td style="width:56mm">북극 vs 남극</td><td class="w" style="height:12.5mm"></td></tr></table><div class="secb" style="margin-top:4mm">함정 7종 — 모든 문제의 마지막 3초 검사</div><div style="font-size:12px;line-height:1.75;border:1px solid #444;padding:5px 8px"><b>① 부정 질문</b> '옳지 않은 · 아닌'에 동그라미 · <b>② 모두 고르기</b> [보기] 하나씩 O/X 먼저 · <b>③ 극단어</b> '모두 · 항상 · 전혀 · 반드시'는 의심 · <b>④ 위도 ↔ 경도</b> 기온 · 계절은 위도, 시간은 경도 · <b>⑤ 북반구 ↔ 남반구</b> 남반구는 계절이 반대 · <b>⑥ 짝 바꿔치기</b> 힌두 ↔ 이슬람 · 앵글로 ↔ 라틴 · 북극 ↔ 남극 · 서안 ↔ 지중해 · <b>⑦ 그래프 축</b> 막대 = 강수량(오른쪽 mm), 선 = 기온(왼쪽 ℃)</div></div><div class="secb">② 쉬운 확보 — 개념 하나로 바로 맞히는 문제<small>1문항 1분 · 실수 0개가 목표</small></div><div class="q" id="q1"><span class="qn">1.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>지도의 점 A와 점 B는 각각 어느 지역에 속하는가? (점선은 미국과 멕시코의 국경인 리오그란데강이다.)<span class="src">5단원 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 210.0 292.0" style="max-width:210px" xmlns="http://www.w3.org/2000/svg"><rect x="2.0" y="2.0" width="206.0" height="288.0" rx="0" stroke="#b9c7d6" stroke-width="0.8" fill="#dcebfa" fill-opacity="0.6"/><polygon class="" points="26.0,32.0 60.0,14.0 100.0,8.0 140.0,12.0 172.0,28.0 168.0,50.0 154.0,62.0 146.0,80.0 132.0,96.0 124.0,106.0 112.0,102.0 100.0,108.0 96.0,118.0 88.0,128.0 80.0,138.0 72.0,148.0 66.0,150.0 62.0,140.0 56.0,122.0 46.0,98.0 34.0,74.0 24.0,52.0" stroke="#7a6a45" stroke-width="1.3" fill="#f3e7c9" fill-opacity="1" stroke-linejoin="round"/><polygon class="" points="84.0,160.0 108.0,156.0 136.0,168.0 160.0,186.0 152.0,210.0 134.0,236.0 116.0,262.0 104.0,284.0 98.0,270.0 94.0,246.0 90.0,220.0 84.0,196.0 78.0,176.0" stroke="#7a6a45" stroke-width="1.3" fill="#f3e7c9" fill-opacity="1" stroke-linejoin="round"/><path class="" d="M52,112 C66,108 82,116 98,112" stroke="#e5383b" stroke-width="1.8" fill="none" fill-opacity="1" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/><text class="tl bgw" x="150.0" y="118.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">리오그란데강</text><circle cx="100.0" cy="60.0" r="3.2" fill="#111"/><text class="tl bgw" x="106.0" y="54.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">A</text><circle cx="80.0" cy="125.0" r="3.2" fill="#111"/><text class="tl bgw" x="86.0" y="119.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">B</text></svg></div><div class="cho c1"><span>① A와 B 모두 앵글로아메리카</span><span>② A와 B 모두 라틴아메리카</span><span>③ A는 라틴아메리카, B는 앵글로아메리카</span><span>④ A는 앵글로아메리카, B는 라틴아메리카</span><span>⑤ A와 B 모두 리오그란데강 북쪽에 있다</span></div></div><div class="q" id="q2"><span class="qn">2.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>다음 표는 앵글로아메리카(가)와 라틴아메리카(나)를 비교한 것이다. 표에 대한 설명으로 옳은 것은?<span class="src">5단원 · 기출유형</span><div class="fig"><table class="dtab"><tr><th>구분</th><th>(가)</th><th>(나)</th></tr><tr><td>리오그란데강 기준 위치</td><td>북쪽(미국 · 캐나다)</td><td>남쪽(멕시코 이남)</td></tr><tr><td>주로 쓰는 말</td><td>영어</td><td>스페인어 · 포르투갈어(브라질)</td></tr><tr><td>주로 믿는 종교</td><td>개신교</td><td>가톨릭</td></tr></table></div><div class="cho c1"><span>① (가)는 스페인어를 주로 쓰고 가톨릭 신자가 많다</span><span>② (나)는 리오그란데강 북쪽에 있고 영어를 주로 쓴다</span><span>③ (가)는 리오그란데강 북쪽에 있고, 주로 영어를 쓰며 개신교 신자가 많다</span><span>④ (나)는 영어를 주로 쓰고 개신교 신자가 대부분이다</span><span>⑤ (가)와 (나)는 모두 가톨릭 신자가 대부분이다</span></div></div><div class="q" id="q3"><span class="qn">3.</span><span class="rung r1">필수 사수 · 쉬운 확보</span>아마존 열대 우림 지역에서는 목장과 농장을 만들기 위해 숲을 베어 내는 개발이 계속되고 있다. 이로 인해 나타나는 가장 큰 문제로 옳은 것은?<span class="src">5단원 · 기출유형</span><div class="cho c1"><span>① 빙하 면적이 급격하게 넓어지는 문제</span><span>② 해수면이 낮아져 섬이 드러나는 문제</span><span>③ 북극 항로를 이용한 교역이 늘어나는 문제</span><span>④ 남극 대륙의 영유권 주장이 늘어나는 문제</span><span>⑤ 삼림 파괴와 생물 다양성 감소</span></div></div><div class="secb">③ 쌍둥이 ① — 기출 원형 → 쌍둥이<small>원형을 틀렸다면 해설 ①만 읽고 쌍둥이로</small></div><div class="q" id="q4"><span class="qn">4.</span><span class="rung r3">기출 원형</span>다음 그래프는 적도 부근에 있는 두 도시 (가)와 (나)의 월별 기온(선)과 강수량(막대)이다. (가) 도시에 대한 설명으로 옳은 것은?<span class="src">5단원 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 410.0 196.0" style="max-width:410px" xmlns="http://www.w3.org/2000/svg"><text class="tl" x="4.0" y="9.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(가)</text><rect x="34.0" y="34.0" width="137.0" height="120.0" rx="0" stroke="#9aa4b0" stroke-width="0.8" fill="#fff" fill-opacity="1"/><line class="" x1="34.0" y1="34.0" x2="171.0" y2="34.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="34.0" y1="64.0" x2="171.0" y2="64.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="34.0" y1="94.0" x2="171.0" y2="94.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="34.0" y1="124.0" x2="171.0" y2="124.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="34.0" y1="154.0" x2="171.0" y2="154.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><text class="tl" x="30.0" y="154.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">-10</text><text class="tl" x="30.0" y="124.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">0</text><text class="tl" x="30.0" y="94.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">10</text><text class="tl" x="30.0" y="64.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">20</text><text class="tl" x="30.0" y="34.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">30</text><text class="tl" x="175.0" y="154.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">0</text><text class="tl" x="175.0" y="124.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">100</text><text class="tl" x="175.0" y="94.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">200</text><text class="tl" x="175.0" y="64.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">300</text><text class="tl" x="175.0" y="34.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">400</text><text class="tl" x="32.0" y="26.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">(℃)</text><text class="tl" x="173.0" y="26.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">(mm)</text><line class="" x1="34.0" y1="124.0" x2="171.0" y2="124.0" stroke="#c9a9a5" stroke-width="0.7" stroke-dasharray="3 2" stroke-linecap="round"/><rect x="36.1" y="119.5" width="7.3" height="34.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="39.7" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">1</text><rect x="47.5" y="112.0" width="7.3" height="42.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="51.1" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">2</text><rect x="58.9" y="101.5" width="7.3" height="52.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="62.5" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">3</text><rect x="70.3" y="103.0" width="7.3" height="51.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="74.0" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">4</text><rect x="81.7" y="121.0" width="7.3" height="33.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="85.4" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">5</text><rect x="93.1" y="140.5" width="7.3" height="13.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="96.8" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">6</text><rect x="104.6" y="145.0" width="7.3" height="9.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="108.2" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">7</text><rect x="116.0" y="143.5" width="7.3" height="10.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="119.6" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">8</text><rect x="127.4" y="134.5" width="7.3" height="19.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="131.0" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">9</text><rect x="138.8" y="121.0" width="7.3" height="33.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="142.5" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">10</text><rect x="150.2" y="119.5" width="7.3" height="34.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="153.9" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">11</text><rect x="161.6" y="122.5" width="7.3" height="31.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="165.3" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">12</text><text class="tl" x="102.5" y="174.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#777" style="">(월)</text><polyline class="" points="39.7,82.0 51.1,81.7 62.5,81.4 74.0,81.7 85.4,82.0 96.8,83.2 108.2,83.8 119.6,83.2 131.0,82.0 142.5,81.4 153.9,81.7 165.3,82.0" stroke="#d63a2f" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="39.7" cy="82.0" r="2" fill="#d63a2f"/><circle cx="51.1" cy="81.7" r="2" fill="#d63a2f"/><circle cx="62.5" cy="81.4" r="2" fill="#d63a2f"/><circle cx="74.0" cy="81.7" r="2" fill="#d63a2f"/><circle cx="85.4" cy="82.0" r="2" fill="#d63a2f"/><circle cx="96.8" cy="83.2" r="2" fill="#d63a2f"/><circle cx="108.2" cy="83.8" r="2" fill="#d63a2f"/><circle cx="119.6" cy="83.2" r="2" fill="#d63a2f"/><circle cx="131.0" cy="82.0" r="2" fill="#d63a2f"/><circle cx="142.5" cy="81.4" r="2" fill="#d63a2f"/><circle cx="153.9" cy="81.7" r="2" fill="#d63a2f"/><circle cx="165.3" cy="82.0" r="2" fill="#d63a2f"/><text class="tl" x="102.5" y="187.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">연평균 기온 13.9℃ · 연 강수량 1,215mm</text><text class="tl" x="209.0" y="9.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(나)</text><rect x="239.0" y="34.0" width="137.0" height="120.0" rx="0" stroke="#9aa4b0" stroke-width="0.8" fill="#fff" fill-opacity="1"/><line class="" x1="239.0" y1="34.0" x2="376.0" y2="34.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="239.0" y1="64.0" x2="376.0" y2="64.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="239.0" y1="94.0" x2="376.0" y2="94.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="239.0" y1="124.0" x2="376.0" y2="124.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="239.0" y1="154.0" x2="376.0" y2="154.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><text class="tl" x="235.0" y="154.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">-10</text><text class="tl" x="235.0" y="124.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">0</text><text class="tl" x="235.0" y="94.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">10</text><text class="tl" x="235.0" y="64.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">20</text><text class="tl" x="235.0" y="34.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">30</text><text class="tl" x="380.0" y="154.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">0</text><text class="tl" x="380.0" y="124.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">100</text><text class="tl" x="380.0" y="94.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">200</text><text class="tl" x="380.0" y="64.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">300</text><text class="tl" x="380.0" y="34.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">400</text><text class="tl" x="237.0" y="26.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">(℃)</text><text class="tl" x="378.0" y="26.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">(mm)</text><line class="" x1="239.0" y1="124.0" x2="376.0" y2="124.0" stroke="#c9a9a5" stroke-width="0.7" stroke-dasharray="3 2" stroke-linecap="round"/><rect x="241.1" y="76.0" width="7.3" height="78.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="244.7" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">1</text><rect x="252.5" y="79.0" width="7.3" height="75.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="256.1" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">2</text><rect x="263.9" y="70.0" width="7.3" height="84.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="267.5" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">3</text><rect x="275.3" y="67.0" width="7.3" height="87.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="279.0" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">4</text><rect x="286.7" y="73.0" width="7.3" height="81.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="290.4" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">5</text><rect x="298.1" y="103.0" width="7.3" height="51.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="301.8" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">6</text><rect x="309.6" y="118.0" width="7.3" height="36.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="313.2" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">7</text><rect x="321.0" y="130.0" width="7.3" height="24.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="324.6" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">8</text><rect x="332.4" y="136.0" width="7.3" height="18.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="336.0" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">9</text><rect x="343.8" y="130.0" width="7.3" height="24.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="347.5" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">10</text><rect x="355.2" y="118.0" width="7.3" height="36.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="358.9" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">11</text><rect x="366.6" y="103.0" width="7.3" height="51.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="370.3" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">12</text><text class="tl" x="307.5" y="174.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#777" style="">(월)</text><polyline class="" points="244.7,43.3 256.1,43.0 267.5,42.7 279.0,43.0 290.4,43.0 301.8,43.6 313.2,43.3 324.6,41.5 336.0,39.4 347.5,38.5 358.9,39.7 370.3,41.8" stroke="#d63a2f" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="244.7" cy="43.3" r="2" fill="#d63a2f"/><circle cx="256.1" cy="43.0" r="2" fill="#d63a2f"/><circle cx="267.5" cy="42.7" r="2" fill="#d63a2f"/><circle cx="279.0" cy="43.0" r="2" fill="#d63a2f"/><circle cx="290.4" cy="43.0" r="2" fill="#d63a2f"/><circle cx="301.8" cy="43.6" r="2" fill="#d63a2f"/><circle cx="313.2" cy="43.3" r="2" fill="#d63a2f"/><circle cx="324.6" cy="41.5" r="2" fill="#d63a2f"/><circle cx="336.0" cy="39.4" r="2" fill="#d63a2f"/><circle cx="347.5" cy="38.5" r="2" fill="#d63a2f"/><circle cx="358.9" cy="39.7" r="2" fill="#d63a2f"/><circle cx="370.3" cy="41.8" r="2" fill="#d63a2f"/><text class="tl" x="307.5" y="187.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">연평균 기온 27.4℃ · 연 강수량 2,150mm</text></svg></div><div class="cho c1"><span>① (가)는 적도 부근이지만 연중 기온이 14℃ 안팎으로 낮고 연교차가 작다</span><span>② (가)는 6~8월에 강수량이 가장 많아 우기가 뚜렷하다</span><span>③ (가)는 강수량이 0mm인 달이 있어 건기가 매우 길다</span><span>④ (가)는 연평균 기온이 25℃ 이상으로 매우 덥다</span><span>⑤ (가)와 (나)는 모두 연 강수량이 1,000mm 이하이다</span></div></div><div class="q" id="q5"><span class="qn">5.</span><span class="rung r2">쌍둥이 · 같은 개념 다른 자료</span>다음 표는 적도 부근에 있는 두 도시 (가)와 (나)의 특징이다. 두 도시의 기온 차이를 가장 크게 만든 요인으로 옳은 것은?<span class="src">5단원 · 기출유형</span><div class="fig"><table class="dtab"><tr><th>구분</th><th>(가)</th><th>(나)</th></tr><tr><td>해발 높이(약)</td><td>2,800m</td><td>90m</td></tr><tr><td>연평균 기온(약)</td><td>14℃</td><td>27℃</td></tr><tr><td>연 강수량(약)</td><td>1,200mm</td><td>2,150mm</td></tr></table></div><div class="cho c1"><span>① 경도 차이로 생긴 시차</span><span>② 해발 높이(고도)의 차이</span><span>③ 북반구와 남반구에 위치한 차이</span><span>④ 중위도 지역에서 부는 편서풍의 영향</span><span>⑤ 본초 자오선으로부터 떨어진 거리</span></div></div><div class="secb">③ 쌍둥이 ② — 기출 원형 → 쌍둥이<small></small></div><div class="q" id="q6"><span class="qn">6.</span><span class="rung r3">기출 원형</span>그림은 한 초국적 기업의 활동 모습이다. 이 기업이 생산 공장을 개발도상국에 두는 가장 큰 이유로 옳은 것은?<span class="src">5단원 · 기출유형</span><div class="fig"><svg class="fg " viewBox="0 0 400.0 130.0" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect x="17.3" y="37.2" width="89.5" height="35.5" rx="5" stroke="#5a6672" stroke-width="1.2" fill="#eef4ff" fill-opacity="1"/><text class="tl" x="62.0" y="48.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">본사 · 연구소</text><text class="tl" x="62.0" y="61.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(선진국)</text><rect x="158.7" y="37.2" width="82.6" height="35.5" rx="5" stroke="#5a6672" stroke-width="1.2" fill="#fff4d6" fill-opacity="1"/><text class="tl" x="200.0" y="48.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">생산 공장</text><text class="tl" x="200.0" y="61.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(개발도상국)</text><rect x="298.8" y="37.2" width="78.5" height="35.5" rx="5" stroke="#5a6672" stroke-width="1.2" fill="#eef4ff" fill-opacity="1"/><text class="tl" x="338.0" y="48.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">제품 판매</text><text class="tl" x="338.0" y="61.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(세계 시장)</text><line class="" x1="109.7" y1="55.0" x2="150.1" y2="55.0" stroke="#3b4652" stroke-width="1.6" stroke-linecap="round"/><polygon class="" points="149.3,57.9 155.7,55.0 149.3,52.1" stroke="#3b4652" stroke-width="1" fill="#3b4652" fill-opacity="1" stroke-linejoin="round"/><text class="tl bgw" x="132.7" y="47.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#1f4fb3" style="font-weight:700;">기술 · 자본</text><line class="" x1="244.3" y1="55.0" x2="290.2" y2="55.0" stroke="#3b4652" stroke-width="1.6" stroke-linecap="round"/><polygon class="" points="289.4,57.9 295.8,55.0 289.4,52.1" stroke="#3b4652" stroke-width="1" fill="#3b4652" fill-opacity="1" stroke-linejoin="round"/><text class="tl bgw" x="270.0" y="47.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#1f4fb3" style="font-weight:700;">수출</text></svg></div><div class="cho c1"><span>① 개발도상국의 기술 수준이 선진국보다 높기 때문이다</span><span>② 선진국에는 공장을 세울 땅이 전혀 없기 때문이다</span><span>③ 개발도상국의 임금이 낮아 생산 비용을 줄일 수 있기 때문이다</span><span>④ 개발도상국이 본사의 위치를 정해 달라고 요구했기 때문이다</span><span>⑤ 선진국에서는 공장에 필요한 원료를 전혀 구할 수 없기 때문이다</span></div></div><div class="q" id="q7"><span class="qn">7.</span><span class="rung r2">쌍둥이 · 같은 개념 다른 자료</span>다음 자료에서 기업의 활동이 선진국에 가져온 변화로 옳은 것은?<div class="jaryo">한 기업은 본사와 연구소를 선진국의 대도시에 두고 제품을 설계한다. 생산 공장은 임금이 싼 개발도상국 여러 곳에 세웠다. 그 결과 이 기업의 옛 공장이 있던 선진국의 공업 지대에서는 공장이 하나둘 문을 닫고 제조업 일자리가 줄었다.</div><span class="src">5단원 · 기출유형</span><div class="cho c1"><span>① 선진국에서 제조업 일자리가 늘고 공장 지대가 확대되었다</span><span>② 개발도상국의 제조업 기반이 약해져 산업 공동화가 나타났다</span><span>③ 선진국이 필요한 원료를 모두 자급하게 되었다</span><span>④ 개발도상국의 임금이 선진국보다 비싸졌다</span><span>⑤ 선진국의 제조업이 줄어 산업 공동화가 나타났다</span></div></div><div class="secb">④ 복합 — [보기] · 부정 질문 3단계 소거법<small>동그라미 → O/X → 극단어</small></div><div class="q" id="q8"><span class="qn">8.</span><span class="rung ch">복합 · 3단계 소거법</span>앵글로아메리카, 라틴아메리카, 아마존 지역의 모습에 대한 설명 중 옳은 것만을 [보기]에서 있는 대로 고른 것은?<span class="src">5단원 · 기출유형</span><div class="bogi"><span class="bl">보기</span>ㄱ. 미국 중서부에서는 넓은 땅에 기계를 써서 옥수수 · 콩을 대규모로 기르는 기업적 농업이 발달하였다.<br>ㄴ. 라틴아메리카는 급속한 도시화로 도시에 인구가 몰리면서 주택 부족과 빈민가 같은 도시 문제가 나타났다.<br>ㄷ. 아마존 열대 우림 지역은 개발로 삼림이 파괴되어도 생물 다양성이 줄어드는 문제가 전혀 나타나지 않는다.<br>ㄹ. 라틴아메리카 대부분의 나라에서는 가톨릭 신자가 많고, 스페인어(브라질은 포르투갈어)를 주로 쓴다.</div><div class="cho c3"><span>① ㄱ, ㄴ</span><span>② ㄱ, ㄷ</span><span>③ ㄴ, ㄷ</span><span>④ ㄱ, ㄴ, ㄹ</span><span>⑤ ㄴ, ㄷ, ㄹ</span></div></div></div>
+<div class="ans-wrap" id="answers"><div class="ans">
+<div class="ahead"><h1>Day 5 · 5단원 아메리카 · 정답 및 해설</h1><p>쉬운 확보 3 · 쌍둥이 2쌍 · 복합 1 (30분)</p></div>
+<div class="how">각 문제는 ① 문제 이해 → ② 단계별 풀이(‘다음 단계 ▶’를 눌러 한 단계씩, 그림도 함께 움직임) → ③ 틀렸다면 여기! → ④ 핵심 개념 순서입니다. 먼저 스스로 풀고, 막히면 한 단계만 열어 본 뒤 다시 풀어 보세요.</div>
+<h2 class="ah">한눈에 보는 정답표</h2><table class="akey"><tr><th>번호</th><th>정답</th><th>번호</th><th>정답</th><th>번호</th><th>정답</th><th>번호</th><th>정답</th></tr><tr><td><a href="#a1">1</a></td><td>④ A는 앵글로아메리카, B는 라틴아메리카</td><td><a href="#a2">2</a></td><td>③ (가)는 리오그란데강 북쪽에 있고, 주로 영어를 쓰며 개신교 신자가 많다</td><td><a href="#a3">3</a></td><td>⑤ 삼림 파괴와 생물 다양성 감소</td><td><a href="#a4">4</a></td><td>① (가)는 적도 부근이지만 연중 기온이 14℃ 안팎으로 낮고 연교차가 작다</td></tr><tr><td><a href="#a5">5</a></td><td>② 해발 높이(고도)의 차이</td><td><a href="#a6">6</a></td><td>③ 개발도상국의 임금이 낮아 생산 비용을 줄일 수 있기 때문이다</td><td><a href="#a7">7</a></td><td>⑤ 선진국의 제조업이 줄어 산업 공동화가 나타났다</td><td><a href="#a8">8</a></td><td>④ ㄱ, ㄴ, ㄹ</td></tr></table>
+<h2 class="ah">② 쉬운 확보 — 개념 하나로 바로 맞히는 문제</h2><div class="ex" id="a1"><div class="exh">
+<div class="eh"><span class="no">1번</span><span class="tag">앵글로 · 라틴 구분 (지도)</span><span class="tag">5단원 · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ④ A는 앵글로아메리카, B는 라틴아메리카</span></div>
+<div class="qtext">지도의 점 A와 점 B는 각각 어느 지역에 속하는가? (점선은 미국과 멕시코의 국경인 리오그란데강이다.)<div class="cho"><span>① A와 B 모두 앵글로아메리카</span><span>② A와 B 모두 라틴아메리카</span><span>③ A는 라틴아메리카, B는 앵글로아메리카</span><span>④ A는 앵글로아메리카, B는 라틴아메리카</span><span>⑤ A와 B 모두 리오그란데강 북쪽에 있다</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 리오그란데강(점선)이 그려진 아메리카 지도, 지점 A · B</li><li>묻는 것: A와 B가 <span class="box">앵글로아메리카 · 라틴아메리카 중 어디</span>에 속하는지</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">점선 찾기 — 경계 확인</span>점선은 <b>리오그란데강</b>, 미국과 멕시코의 국경이다 → 이 강을 기준으로 북쪽과 남쪽이 나뉜다</li><li><span class="sh">A 확인 — 강 북쪽</span>A는 점선보다 <b>북쪽</b>(미국 중부) → 영어를 쓰는 <b>앵글로아메리카</b></li><li><span class="sh">B 확인 — 강 남쪽, 정답</span>B는 점선보다 <b>남쪽</b>(멕시코) → 스페인어를 쓰는 <b>라틴아메리카</b> → ④</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">③을 고르면 A와 B를 거꾸로 본 것입니다. 외우는 요령: <b>리오그란데강 북쪽 = 영어권(앵글로), 남쪽 = 스페인어권(라틴)</b>. ⑤는 두 지점이 같은 쪽에 있다고 본 것인데, 점선이 지도를 둘로 나누는 기준이라는 점을 놓친 실수입니다. 강 위치를 먼저 찾고 지점을 보세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>앵글로아메리카 · 라틴아메리카 — 리오그란데강으로 나누기</b><span class="kf"><b>리오그란데강</b>(미국과 멕시코의 국경)을 기준으로 <b>북쪽 = 앵글로아메리카</b>(미국 · 캐나다), <b>남쪽 = 라틴아메리카</b>(멕시코 이남)</span><span class="kf"><b>앵글로아메리카</b>: 주로 <b>영어 · 개신교</b> / <b>라틴아메리카</b>: 주로 <b>스페인어 · 포르투갈어</b>(브라질은 포르투갈어) · <b>가톨릭</b></span><span class="km">외우는 법 · '리오그란데 북 = 영어 · 개신교, 남 = 스페인어 · 가톨릭'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 210.0 292.0" style="max-width:210px" xmlns="http://www.w3.org/2000/svg"><rect x="2.0" y="2.0" width="206.0" height="288.0" rx="0" stroke="#b9c7d6" stroke-width="0.8" fill="#dcebfa" fill-opacity="0.6"/><polygon class="" points="26.0,32.0 60.0,14.0 100.0,8.0 140.0,12.0 172.0,28.0 168.0,50.0 154.0,62.0 146.0,80.0 132.0,96.0 124.0,106.0 112.0,102.0 100.0,108.0 96.0,118.0 88.0,128.0 80.0,138.0 72.0,148.0 66.0,150.0 62.0,140.0 56.0,122.0 46.0,98.0 34.0,74.0 24.0,52.0" stroke="#7a6a45" stroke-width="1.3" fill="#f3e7c9" fill-opacity="1" stroke-linejoin="round"/><polygon class="" points="84.0,160.0 108.0,156.0 136.0,168.0 160.0,186.0 152.0,210.0 134.0,236.0 116.0,262.0 104.0,284.0 98.0,270.0 94.0,246.0 90.0,220.0 84.0,196.0 78.0,176.0" stroke="#7a6a45" stroke-width="1.3" fill="#f3e7c9" fill-opacity="1" stroke-linejoin="round"/><path class="" d="M52,112 C66,108 82,116 98,112" stroke="#e5383b" stroke-width="1.8" fill="none" fill-opacity="1" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/><text class="tl bgw" x="150.0" y="118.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">리오그란데강</text><circle cx="100.0" cy="60.0" r="3.2" fill="#111"/><text class="tl bgw" x="106.0" y="54.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">A</text><circle cx="80.0" cy="125.0" r="3.2" fill="#111"/><text class="tl bgw" x="86.0" y="119.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">B</text><g class="ov" data-s="1" data-a="fade"><rect x="95.9" y="54.9" width="108.2" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="100.9" y="63.0" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">A: 강 북쪽 → 앵글로</text></g><g class="ov" data-s="2" data-a="fade"><rect x="100.6" y="122.9" width="98.7" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="105.6" y="131.0" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">B: 강 남쪽 → 라틴</text></g></svg></div></div></div><div class="ex" id="a2"><div class="exh">
+<div class="eh"><span class="no">2번</span><span class="tag">앵글로 · 라틴 비교 (표)</span><span class="tag">5단원 · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ③ (가)는 리오그란데강 북쪽에 있고, 주로 영어를 쓰며 개신교 신자가 많다</span></div>
+<div class="qtext">다음 표는 앵글로아메리카(가)와 라틴아메리카(나)를 비교한 것이다. 표에 대한 설명으로 옳은 것은?<div class="cho"><span>① (가)는 스페인어를 주로 쓰고 가톨릭 신자가 많다</span><span>② (나)는 리오그란데강 북쪽에 있고 영어를 주로 쓴다</span><span>③ (가)는 리오그란데강 북쪽에 있고, 주로 영어를 쓰며 개신교 신자가 많다</span><span>④ (나)는 영어를 주로 쓰고 개신교 신자가 대부분이다</span><span>⑤ (가)와 (나)는 모두 가톨릭 신자가 대부분이다</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: (가) 앵글로아메리카 · (나) 라틴아메리카를 비교한 표 (위치 · 언어 · 종교)</li><li>묻는 것: 표를 바르게 읽은 <span class="box">설명</span> — 한 행씩 확인</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">위치 행 확인</span>(가)는 리오그란데강 <b>북쪽</b>, (나)는 <b>남쪽</b> → ②의 '(나)는 북쪽'은 틀림</li><li><span class="sh">언어 · 종교 행 확인</span>(가)는 <b>영어 · 개신교</b>, (나)는 <b>스페인어 · 포르투갈어 · 가톨릭</b> → ④의 '(나) 영어', ①의 '(가) 스페인어'는 짝이 바뀌었다</li><li><span class="sh">정답 고르기</span>(가)의 북쪽 · 영어 · 개신교를 모두 담은 <b>③</b>이 옳다. ⑤는 (가)가 가톨릭이 아니므로 틀림</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①이나 ⑤를 많이 고릅니다. 이 둘은 (가)와 (나)의 <b>이름(짝)만 바꿔 쓴 함정</b>이에요. 표는 행(위치 · 말 · 종교)을 따라 한 칸씩 읽으세요. 외우는 요령: <b>북쪽 = 영어 · 개신교, 남쪽 = 스페인어 · 가톨릭</b>.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>앵글로아메리카 · 라틴아메리카 — 리오그란데강으로 나누기</b><span class="kf"><b>리오그란데강</b>(미국과 멕시코의 국경)을 기준으로 <b>북쪽 = 앵글로아메리카</b>(미국 · 캐나다), <b>남쪽 = 라틴아메리카</b>(멕시코 이남)</span><span class="kf"><b>앵글로아메리카</b>: 주로 <b>영어 · 개신교</b> / <b>라틴아메리카</b>: 주로 <b>스페인어 · 포르투갈어</b>(브라질은 포르투갈어) · <b>가톨릭</b></span><span class="km">외우는 법 · '리오그란데 북 = 영어 · 개신교, 남 = 스페인어 · 가톨릭'</span></div></div>
+</div><div class="fx"><table class="dtab"><tr><th>구분</th><th>(가)</th><th>(나)</th></tr><tr><td>리오그란데강 기준 위치</td><td>북쪽(미국 · 캐나다)<span class="ov dtm" data-s="1">북쪽</span></td><td>남쪽(멕시코 이남)</td></tr><tr><td>주로 쓰는 말</td><td>영어<span class="ov dtm" data-s="2">영어</span></td><td>스페인어 · 포르투갈어(브라질)</td></tr><tr><td>주로 믿는 종교</td><td>개신교<span class="ov dtm" data-s="2">개신교</span></td><td>가톨릭<span class="ov dtm" data-s="3">가톨릭</span></td></tr></table></div></div></div><div class="ex" id="a3"><div class="exh">
+<div class="eh"><span class="no">3번</span><span class="tag">아마존 열대 우림 개발</span><span class="tag">5단원 · 기출유형</span><span class="tag">필수 사수 · 쉬운 확보</span><span class="ok">정답 ⑤ 삼림 파괴와 생물 다양성 감소</span></div>
+<div class="qtext">아마존 열대 우림 지역에서는 목장과 농장을 만들기 위해 숲을 베어 내는 개발이 계속되고 있다. 이로 인해 나타나는 가장 큰 문제로 옳은 것은?<div class="cho"><span>① 빙하 면적이 급격하게 넓어지는 문제</span><span>② 해수면이 낮아져 섬이 드러나는 문제</span><span>③ 북극 항로를 이용한 교역이 늘어나는 문제</span><span>④ 남극 대륙의 영유권 주장이 늘어나는 문제</span><span>⑤ 삼림 파괴와 생물 다양성 감소</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 아마존 열대 우림, 숲을 베어 목장 · 농장을 만드는 개발</li><li>묻는 것: 이 개발로 나타나는 <span class="box">가장 큰 문제</span></li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">무슨 개발인가?</span>숲을 베어 농장 · 목장을 만드는 <b>삼림 개발</b>이 아마존 열대 우림의 문제다</li><li><span class="sh">결과 떠올리기</span>나무가 사라지면 그곳에 사는 동식물이 줄어든다 → <b>생물 다양성 감소</b></li><li><span class="sh">정답 고르기</span>⑤ 삼림 파괴와 생물 다양성 감소. ①~④는 빙하 · 해수면 · 북극 · 남극 등 <b>다른 지역의 문제</b></li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①~④ 중 하나를 골랐다면 '환경 문제'라는 말만 보고 찍은 것입니다. 빙하 · 북극 · 남극은 6단원, 해수면은 다른 지역의 문제입니다. 외우는 요령: <b>아마존 = 열대 우림 = 숲이 베이다 = 생물이 줄다</b>.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>고산 도시와 아마존 — 적도라도 높으면 서늘하다</b><span class="kf">적도 부근이라도 <b>고도(해발 높이)가 높으면 기온이 낮다</b> → 키토처럼 연중 봄 같은 기후(기온 연교차가 작다)</span><span class="kf"><b>아마존 열대 우림</b>: 연중 고온 · 다습, 강수량이 많다 → 벌목 · 목장 · 농경지 개발로 <b>삼림 파괴 → 생물 다양성 감소</b></span><span class="km">외우는 법 · '적도 = 덥다'가 아니라 '적도 + 높이 = 서늘'</span></div></div>
+</div></div></div><h2 class="ah">③ 쌍둥이 ① — 기출 원형 → 쌍둥이</h2><div class="ex" id="a4"><div class="exh">
+<div class="eh"><span class="no">4번</span><span class="tag">고산 도시 · 기후 그래프 (원형)</span><span class="tag">5단원 · 기출유형</span><span class="tag">기출 원형</span><span class="ok">정답 ① (가)는 적도 부근이지만 연중 기온이 14℃ 안팎으로 낮고 연교차가 작다</span></div>
+<div class="qtext">다음 그래프는 적도 부근에 있는 두 도시 (가)와 (나)의 월별 기온(선)과 강수량(막대)이다. (가) 도시에 대한 설명으로 옳은 것은?<div class="cho"><span>① (가)는 적도 부근이지만 연중 기온이 14℃ 안팎으로 낮고 연교차가 작다</span><span>② (가)는 6~8월에 강수량이 가장 많아 우기가 뚜렷하다</span><span>③ (가)는 강수량이 0mm인 달이 있어 건기가 매우 길다</span><span>④ (가)는 연평균 기온이 25℃ 이상으로 매우 덥다</span><span>⑤ (가)와 (나)는 모두 연 강수량이 1,000mm 이하이다</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 적도 부근 두 도시의 월별 기온(선) · 강수량(막대) 그래프, 그래프 아래의 연평균 값</li><li>묻는 것: (가) 도시에 대해 <span class="box">옳은 설명</span> 한 가지</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">기온 선 읽기</span>(가)의 선은 14℃ 근처에서 거의 평평하다 → <b>기온이 낮고 연교차가 작다</b>. 같은 적도 부근 (나)는 27℃ 안팎이다</li><li><span class="sh">강수량 막대 읽기</span>(가)의 6~8월 막대도 약 30mm 안팎 → 가장 많지 않고 0mm도 아니다 → ②, ③ 틀림</li><li><span class="sh">나머지 소거 → 정답</span>④는 (가) 기온이 14℃ 안팎이므로 틀림. ⑤는 (나)가 2,000mm 이상이라 틀림 → 정답 <b>①</b></li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">②나 ③을 많이 고릅니다. 그래프에서 <b>막대 = 강수량(오른쪽 mm 눈금), 선 = 기온(왼쪽 ℃ 눈금)</b>을 헷갈리면 안 됩니다. 또 적도 부근이라 <b>무조건 더운 것이 아닙니다</b>. 고도가 높으면 서늘합니다. 기온 선의 높이부터 읽으세요.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>고산 도시와 아마존 — 적도라도 높으면 서늘하다</b><span class="kf">적도 부근이라도 <b>고도(해발 높이)가 높으면 기온이 낮다</b> → 키토처럼 연중 봄 같은 기후(기온 연교차가 작다)</span><span class="kf"><b>아마존 열대 우림</b>: 연중 고온 · 다습, 강수량이 많다 → 벌목 · 목장 · 농경지 개발로 <b>삼림 파괴 → 생물 다양성 감소</b></span><span class="km">외우는 법 · '적도 = 덥다'가 아니라 '적도 + 높이 = 서늘'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 410.0 196.0" style="max-width:410px" xmlns="http://www.w3.org/2000/svg"><text class="tl" x="4.0" y="9.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(가)</text><rect x="34.0" y="34.0" width="137.0" height="120.0" rx="0" stroke="#9aa4b0" stroke-width="0.8" fill="#fff" fill-opacity="1"/><line class="" x1="34.0" y1="34.0" x2="171.0" y2="34.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="34.0" y1="64.0" x2="171.0" y2="64.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="34.0" y1="94.0" x2="171.0" y2="94.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="34.0" y1="124.0" x2="171.0" y2="124.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="34.0" y1="154.0" x2="171.0" y2="154.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><text class="tl" x="30.0" y="154.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">-10</text><text class="tl" x="30.0" y="124.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">0</text><text class="tl" x="30.0" y="94.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">10</text><text class="tl" x="30.0" y="64.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">20</text><text class="tl" x="30.0" y="34.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">30</text><text class="tl" x="175.0" y="154.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">0</text><text class="tl" x="175.0" y="124.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">100</text><text class="tl" x="175.0" y="94.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">200</text><text class="tl" x="175.0" y="64.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">300</text><text class="tl" x="175.0" y="34.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">400</text><text class="tl" x="32.0" y="26.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">(℃)</text><text class="tl" x="173.0" y="26.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">(mm)</text><line class="" x1="34.0" y1="124.0" x2="171.0" y2="124.0" stroke="#c9a9a5" stroke-width="0.7" stroke-dasharray="3 2" stroke-linecap="round"/><rect x="36.1" y="119.5" width="7.3" height="34.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="39.7" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">1</text><rect x="47.5" y="112.0" width="7.3" height="42.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="51.1" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">2</text><rect x="58.9" y="101.5" width="7.3" height="52.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="62.5" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">3</text><rect x="70.3" y="103.0" width="7.3" height="51.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="74.0" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">4</text><rect x="81.7" y="121.0" width="7.3" height="33.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="85.4" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">5</text><rect x="93.1" y="140.5" width="7.3" height="13.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="96.8" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">6</text><rect x="104.6" y="145.0" width="7.3" height="9.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="108.2" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">7</text><rect x="116.0" y="143.5" width="7.3" height="10.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="119.6" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">8</text><rect x="127.4" y="134.5" width="7.3" height="19.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="131.0" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">9</text><rect x="138.8" y="121.0" width="7.3" height="33.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="142.5" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">10</text><rect x="150.2" y="119.5" width="7.3" height="34.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="153.9" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">11</text><rect x="161.6" y="122.5" width="7.3" height="31.5" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="165.3" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">12</text><text class="tl" x="102.5" y="174.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#777" style="">(월)</text><polyline class="" points="39.7,82.0 51.1,81.7 62.5,81.4 74.0,81.7 85.4,82.0 96.8,83.2 108.2,83.8 119.6,83.2 131.0,82.0 142.5,81.4 153.9,81.7 165.3,82.0" stroke="#d63a2f" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="39.7" cy="82.0" r="2" fill="#d63a2f"/><circle cx="51.1" cy="81.7" r="2" fill="#d63a2f"/><circle cx="62.5" cy="81.4" r="2" fill="#d63a2f"/><circle cx="74.0" cy="81.7" r="2" fill="#d63a2f"/><circle cx="85.4" cy="82.0" r="2" fill="#d63a2f"/><circle cx="96.8" cy="83.2" r="2" fill="#d63a2f"/><circle cx="108.2" cy="83.8" r="2" fill="#d63a2f"/><circle cx="119.6" cy="83.2" r="2" fill="#d63a2f"/><circle cx="131.0" cy="82.0" r="2" fill="#d63a2f"/><circle cx="142.5" cy="81.4" r="2" fill="#d63a2f"/><circle cx="153.9" cy="81.7" r="2" fill="#d63a2f"/><circle cx="165.3" cy="82.0" r="2" fill="#d63a2f"/><text class="tl" x="102.5" y="187.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">연평균 기온 13.9℃ · 연 강수량 1,215mm</text><text class="tl" x="209.0" y="9.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="#111" style="font-weight:700;">(나)</text><rect x="239.0" y="34.0" width="137.0" height="120.0" rx="0" stroke="#9aa4b0" stroke-width="0.8" fill="#fff" fill-opacity="1"/><line class="" x1="239.0" y1="34.0" x2="376.0" y2="34.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="239.0" y1="64.0" x2="376.0" y2="64.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="239.0" y1="94.0" x2="376.0" y2="94.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="239.0" y1="124.0" x2="376.0" y2="124.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><line class="" x1="239.0" y1="154.0" x2="376.0" y2="154.0" stroke="#e2e6ea" stroke-width="0.6" stroke-linecap="round"/><text class="tl" x="235.0" y="154.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">-10</text><text class="tl" x="235.0" y="124.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">0</text><text class="tl" x="235.0" y="94.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">10</text><text class="tl" x="235.0" y="64.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">20</text><text class="tl" x="235.0" y="34.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">30</text><text class="tl" x="380.0" y="154.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">0</text><text class="tl" x="380.0" y="124.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">100</text><text class="tl" x="380.0" y="94.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">200</text><text class="tl" x="380.0" y="64.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">300</text><text class="tl" x="380.0" y="34.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">400</text><text class="tl" x="237.0" y="26.0" font-size="8.5" text-anchor="end" dominant-baseline="middle" fill="#c03a2b" style="">(℃)</text><text class="tl" x="378.0" y="26.0" font-size="8.5" text-anchor="start" dominant-baseline="middle" fill="#2f6fb0" style="">(mm)</text><line class="" x1="239.0" y1="124.0" x2="376.0" y2="124.0" stroke="#c9a9a5" stroke-width="0.7" stroke-dasharray="3 2" stroke-linecap="round"/><rect x="241.1" y="76.0" width="7.3" height="78.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="244.7" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">1</text><rect x="252.5" y="79.0" width="7.3" height="75.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="256.1" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">2</text><rect x="263.9" y="70.0" width="7.3" height="84.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="267.5" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">3</text><rect x="275.3" y="67.0" width="7.3" height="87.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="279.0" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">4</text><rect x="286.7" y="73.0" width="7.3" height="81.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="290.4" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">5</text><rect x="298.1" y="103.0" width="7.3" height="51.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="301.8" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">6</text><rect x="309.6" y="118.0" width="7.3" height="36.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="313.2" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">7</text><rect x="321.0" y="130.0" width="7.3" height="24.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="324.6" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">8</text><rect x="332.4" y="136.0" width="7.3" height="18.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="336.0" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">9</text><rect x="343.8" y="130.0" width="7.3" height="24.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="347.5" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">10</text><rect x="355.2" y="118.0" width="7.3" height="36.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="358.9" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">11</text><rect x="366.6" y="103.0" width="7.3" height="51.0" rx="0" stroke="none" stroke-width="0" fill="#78aee3" fill-opacity="1"/><text class="tl" x="370.3" y="163.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#555" style="">12</text><text class="tl" x="307.5" y="174.0" font-size="8" text-anchor="middle" dominant-baseline="middle" fill="#777" style="">(월)</text><polyline class="" points="244.7,43.3 256.1,43.0 267.5,42.7 279.0,43.0 290.4,43.0 301.8,43.6 313.2,43.3 324.6,41.5 336.0,39.4 347.5,38.5 358.9,39.7 370.3,41.8" stroke="#d63a2f" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="244.7" cy="43.3" r="2" fill="#d63a2f"/><circle cx="256.1" cy="43.0" r="2" fill="#d63a2f"/><circle cx="267.5" cy="42.7" r="2" fill="#d63a2f"/><circle cx="279.0" cy="43.0" r="2" fill="#d63a2f"/><circle cx="290.4" cy="43.0" r="2" fill="#d63a2f"/><circle cx="301.8" cy="43.6" r="2" fill="#d63a2f"/><circle cx="313.2" cy="43.3" r="2" fill="#d63a2f"/><circle cx="324.6" cy="41.5" r="2" fill="#d63a2f"/><circle cx="336.0" cy="39.4" r="2" fill="#d63a2f"/><circle cx="347.5" cy="38.5" r="2" fill="#d63a2f"/><circle cx="358.9" cy="39.7" r="2" fill="#d63a2f"/><circle cx="370.3" cy="41.8" r="2" fill="#d63a2f"/><text class="tl" x="307.5" y="187.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#333" style="">연평균 기온 27.4℃ · 연 강수량 2,150mm</text><g class="ov" data-s="1" data-a="fade"><text class="tl" x="38.0" y="9.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">키토</text></g><g class="ov" data-s="2" data-a="fade"><rect x="91.1" y="34.0" width="34.2" height="120.0" rx="0" stroke="#f0b400" stroke-width="1.2" fill="#ffe58a" fill-opacity="0.45"/><rect x="57.2" y="38.5" width="102.0" height="18.5" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="62.2" y="47.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">약 30mm · 0 아님</text></g><g class="ov" data-s="1" data-a="fade"><rect x="38.0" y="38.5" width="155.8" height="18.5" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="43.0" y="47.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">기온 14℃ 안팎 · 연교차 작음</text></g><g class="ov" data-s="1" data-a="fade"><text class="tl" x="243.0" y="9.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f6feb" style="font-weight:700;">마나우스</text></g><g class="ov" data-s="3" data-a="fade"><rect x="243.0" y="98.5" width="132.0" height="18.5" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="248.0" y="107.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">연 강수량 2,000mm 이상</text></g></svg></div></div></div><div class="ex" id="a5"><div class="exh">
+<div class="eh"><span class="no">5번</span><span class="tag">고산 도시 · 기온 차 원인 (쌍둥이)</span><span class="tag">5단원 · 기출유형</span><span class="tag">쌍둥이 · 같은 개념 다른 자료</span><span class="ok">정답 ② 해발 높이(고도)의 차이</span></div>
+<div class="qtext">다음 표는 적도 부근에 있는 두 도시 (가)와 (나)의 특징이다. 두 도시의 기온 차이를 가장 크게 만든 요인으로 옳은 것은?<div class="cho"><span>① 경도 차이로 생긴 시차</span><span>② 해발 높이(고도)의 차이</span><span>③ 북반구와 남반구에 위치한 차이</span><span>④ 중위도 지역에서 부는 편서풍의 영향</span><span>⑤ 본초 자오선으로부터 떨어진 거리</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 두 도시 모두 적도 부근, 표의 해발 높이 · 연평균 기온 · 연 강수량</li><li>묻는 것: 두 도시의 <span class="box">기온 차이</span>를 만든 가장 큰 요인</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">해발 높이 확인</span>(가)는 약 2,800m 고산 도시, (나)는 약 90m 저지대 → 고도 차이가 아주 크다</li><li><span class="sh">기온 차 확인 — 같은 적도 부근</span>두 도시 모두 적도 부근인데 (가)는 약 14℃, (나)는 약 27℃ → 위도가 아닌 <b>다른 요인</b>이 필요하다</li><li><span class="sh">원인 고르기 → ②</span>높이가 높을수록 기온이 낮아진다 → ② 해발 높이 차이. ① 시차는 경도가, ③은 두 도시가 모두 적도 부근이라 반구 차이가 원인이 아니라서, ④ 편서풍은 중위도 바람이라서, ⑤는 기온과 무관해서 틀림</li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①을 고르면 '경도 = 시간'이라는 1단원 내용을 기온에 잘못 옮긴 것입니다(함정 ④ 위도 ↔ 경도). ③을 고르면 두 도시가 모두 <b>적도 부근(저위도)</b>에 있어 반구 차이가 기온 차의 원인이 아니라는 점을 놓친 것입니다. 외우는 요령: <b>같은 적도 부근이라도 높이가 높으면 서늘하다</b> → '적도 = 덥다'를 버린다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>고산 도시와 아마존 — 적도라도 높으면 서늘하다</b><span class="kf">적도 부근이라도 <b>고도(해발 높이)가 높으면 기온이 낮다</b> → 키토처럼 연중 봄 같은 기후(기온 연교차가 작다)</span><span class="kf"><b>아마존 열대 우림</b>: 연중 고온 · 다습, 강수량이 많다 → 벌목 · 목장 · 농경지 개발로 <b>삼림 파괴 → 생물 다양성 감소</b></span><span class="km">외우는 법 · '적도 = 덥다'가 아니라 '적도 + 높이 = 서늘'</span></div></div>
+</div><div class="fx"><table class="dtab"><tr><th>구분</th><th>(가)</th><th>(나)</th></tr><tr><td>해발 높이(약)</td><td>2,800m<span class="ov dtm" data-s="1">고산</span><span class="ov dtm" data-s="3">원인 = 고도</span></td><td>90m<span class="ov dtm" data-s="1">저지대</span></td></tr><tr><td>연평균 기온(약)</td><td>14℃<span class="ov dtm" data-s="2">기온 낮음</span></td><td>27℃<span class="ov dtm" data-s="2">기온 높음</span></td></tr><tr><td>연 강수량(약)</td><td>1,200mm</td><td>2,150mm</td></tr></table></div></div></div><h2 class="ah">③ 쌍둥이 ② — 기출 원형 → 쌍둥이</h2><div class="ex" id="a6"><div class="exh">
+<div class="eh"><span class="no">6번</span><span class="tag">초국적 기업 · 공간적 분업 (원형)</span><span class="tag">5단원 · 기출유형</span><span class="tag">기출 원형</span><span class="ok">정답 ③ 개발도상국의 임금이 낮아 생산 비용을 줄일 수 있기 때문이다</span></div>
+<div class="qtext">그림은 한 초국적 기업의 활동 모습이다. 이 기업이 생산 공장을 개발도상국에 두는 가장 큰 이유로 옳은 것은?<div class="cho"><span>① 개발도상국의 기술 수준이 선진국보다 높기 때문이다</span><span>② 선진국에는 공장을 세울 땅이 전혀 없기 때문이다</span><span>③ 개발도상국의 임금이 낮아 생산 비용을 줄일 수 있기 때문이다</span><span>④ 개발도상국이 본사의 위치를 정해 달라고 요구했기 때문이다</span><span>⑤ 선진국에서는 공장에 필요한 원료를 전혀 구할 수 없기 때문이다</span></div></div></div>
+<div class="eb">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 본사 · 연구소 → 생산 공장 → 판매 시장으로 이어지는 기업 활동 그림</li><li>묻는 것: 생산 공장을 개발도상국에 둔 <span class="box">가장 큰 이유</span></li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">그림 읽기 — 기능을 나눈 배치</span>본사 · 연구소(설계)는 선진국, 생산 공장은 개발도상국 → 한 기업이 <b>기능별로 나라를 나눈 것</b>(공간적 분업)</li><li><span class="sh">공장을 옮긴 까닭</span>공장은 노동자의 <b>임금(인건비)</b>이 큰 비용이다 → 임금이 싼 곳에 두면 생산 비용을 줄일 수 있다</li><li><span class="sh">소거 후 정답</span>① 기술 수준은 보통 선진국이 높다 → 틀림 ② '전혀'는 극단어, 선진국에도 땅은 있다 → 틀림 ④ 본사 위치는 기업이 정한다 → 틀림 ⑤ 원료를 전혀 구할 수 없다는 말은 틀림 → <b>③</b></li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①, ②, ⑤는 '개발도상국 = 기술 없음' 같은 편견이거나, 극단어 '전혀'가 들어간 함정입니다. 외우는 요령: <b>본사를 선진국에 두는 이유 = 기술 · 정보 · 연구</b>, <b>공장을 개발도상국에 두는 이유 = 임금 · 생산비</b>. 따로 떼어 외우세요. '머리는 선진국, 손발은 개발도상국'.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>초국적 기업의 공간적 분업과 산업 공동화</b><span class="kf"><b>초국적 기업</b>: 여러 나라에 본사 · 공장 · 지사를 두고 활동하는 기업</span><span class="kf"><b>공간적 분업</b>: 본사 · 연구소(기술 · 정보가 모인 곳)는 <b>선진국</b>, 생산 공장(인건비가 중요)은 <b>개발도상국</b>에 두는 것</span><span class="kf"><b>산업 공동화</b>: 선진국의 공장이 해외로 빠져나가 제조업이 줄고 공장 지대가 비는 현상 → 선진국의 제조업 일자리 감소</span><span class="km">외우는 법 · '머리(본사 · 연구)는 선진국, 손발(공장)은 개발도상국'</span></div></div>
+</div><div class="fx"><svg class="fg " viewBox="0 0 400.0 130.0" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect x="17.3" y="37.2" width="89.5" height="35.5" rx="5" stroke="#5a6672" stroke-width="1.2" fill="#eef4ff" fill-opacity="1"/><text class="tl" x="62.0" y="48.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">본사 · 연구소</text><text class="tl" x="62.0" y="61.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(선진국)</text><rect x="158.7" y="37.2" width="82.6" height="35.5" rx="5" stroke="#5a6672" stroke-width="1.2" fill="#fff4d6" fill-opacity="1"/><text class="tl" x="200.0" y="48.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">생산 공장</text><text class="tl" x="200.0" y="61.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(개발도상국)</text><rect x="298.8" y="37.2" width="78.5" height="35.5" rx="5" stroke="#5a6672" stroke-width="1.2" fill="#eef4ff" fill-opacity="1"/><text class="tl" x="338.0" y="48.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">제품 판매</text><text class="tl" x="338.0" y="61.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#111" style="font-weight:700;">(세계 시장)</text><line class="" x1="109.7" y1="55.0" x2="150.1" y2="55.0" stroke="#3b4652" stroke-width="1.6" stroke-linecap="round"/><polygon class="" points="149.3,57.9 155.7,55.0 149.3,52.1" stroke="#3b4652" stroke-width="1" fill="#3b4652" fill-opacity="1" stroke-linejoin="round"/><text class="tl bgw" x="132.7" y="47.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#1f4fb3" style="font-weight:700;">기술 · 자본</text><line class="" x1="244.3" y1="55.0" x2="290.2" y2="55.0" stroke="#3b4652" stroke-width="1.6" stroke-linecap="round"/><polygon class="" points="289.4,57.9 295.8,55.0 289.4,52.1" stroke="#3b4652" stroke-width="1" fill="#3b4652" fill-opacity="1" stroke-linejoin="round"/><text class="tl bgw" x="270.0" y="47.0" font-size="9.5" text-anchor="middle" dominant-baseline="middle" fill="#1f4fb3" style="font-weight:700;">수출</text><g class="ov" data-s="1" data-a="fade"><rect x="15.3" y="35.2" width="93.5" height="39.5" rx="6" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="29.2" y="77.6" width="65.7" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="34.2" y="85.8" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">설계 · 연구</text></g><g class="ov" data-s="2" data-a="fade"><rect x="156.7" y="35.2" width="86.6" height="39.5" rx="6" stroke="#e5383b" stroke-width="2.2" fill="none" fill-opacity="1"/><rect x="168.3" y="77.6" width="63.4" height="17.9" rx="4" stroke="#e5383b" stroke-width="1" fill="#fff" fill-opacity="0.95"/><text class="tl" x="173.3" y="85.8" font-size="9.5" text-anchor="start" dominant-baseline="middle" fill="#e5383b" style="font-weight:700;">임금이 낮다</text></g></svg></div></div></div><div class="ex" id="a7"><div class="exh">
+<div class="eh"><span class="no">7번</span><span class="tag">초국적 기업 · 산업 공동화 (쌍둥이)</span><span class="tag">5단원 · 기출유형</span><span class="tag">쌍둥이 · 같은 개념 다른 자료</span><span class="ok">정답 ⑤ 선진국의 제조업이 줄어 산업 공동화가 나타났다</span></div>
+<div class="qtext">다음 자료에서 기업의 활동이 선진국에 가져온 변화로 옳은 것은?<div class="jaryo">한 기업은 본사와 연구소를 선진국의 대도시에 두고 제품을 설계한다. 생산 공장은 임금이 싼 개발도상국 여러 곳에 세웠다. 그 결과 이 기업의 옛 공장이 있던 선진국의 공업 지대에서는 공장이 하나둘 문을 닫고 제조업 일자리가 줄었다.</div><div class="cho"><span>① 선진국에서 제조업 일자리가 늘고 공장 지대가 확대되었다</span><span>② 개발도상국의 제조업 기반이 약해져 산업 공동화가 나타났다</span><span>③ 선진국이 필요한 원료를 모두 자급하게 되었다</span><span>④ 개발도상국의 임금이 선진국보다 비싸졌다</span><span>⑤ 선진국의 제조업이 줄어 산업 공동화가 나타났다</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 본사 · 연구소는 선진국, 공장은 개발도상국에 두고, 선진국 공장 지대가 문을 닫은 자료</li><li>묻는 것: 선진국에 나타난 <span class="box">변화</span></li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">자료 읽기 — 나누어 두기</span>본사 · 연구소 = 선진국 대도시, 공장 = 개발도상국 → 06번과 같은 <b>공간적 분업</b></li><li><span class="sh">그 결과 — 선진국</span>선진국의 공장이 하나둘 <b>문을 닫고 제조업 일자리가 줄었다</b> → 제조업이 빠져나가 빈 공업 지대 = <b>산업 공동화</b></li><li><span class="sh">소거 후 정답</span>① 일자리가 늘었다는 말은 자료와 반대 → 틀림 ② 방향이 거꾸로(개발도상국은 공장이 늘어 기반이 강해진다) → 틀림 ③ '모두 자급'은 극단어 → 틀림 ④ 자료에 없는 말 → 틀림 → <b>⑤</b></li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">①을 고르면 '공장이 해외로 나갔다 = 일자리가 늘었다'처럼 방향을 거꾸로 본 것입니다. 외우는 요령: <b>공장이 해외로 나감 → 선진국 공장 지대가 텅 빔 → 산업 공동화</b>. 개발도상국은 반대로 제조업이 늘어납니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>초국적 기업의 공간적 분업과 산업 공동화</b><span class="kf"><b>초국적 기업</b>: 여러 나라에 본사 · 공장 · 지사를 두고 활동하는 기업</span><span class="kf"><b>공간적 분업</b>: 본사 · 연구소(기술 · 정보가 모인 곳)는 <b>선진국</b>, 생산 공장(인건비가 중요)은 <b>개발도상국</b>에 두는 것</span><span class="kf"><b>산업 공동화</b>: 선진국의 공장이 해외로 빠져나가 제조업이 줄고 공장 지대가 비는 현상 → 선진국의 제조업 일자리 감소</span><span class="km">외우는 법 · '머리(본사 · 연구)는 선진국, 손발(공장)은 개발도상국'</span></div></div>
+</div></div></div><h2 class="ah">④ 복합 — [보기] · 부정 질문 3단계 소거법</h2><div class="ex" id="a8"><div class="exh">
+<div class="eh"><span class="no">8번</span><span class="tag">복합 · [보기] 3단계 소거법</span><span class="tag">5단원 · 기출유형</span><span class="tag">복합 · 3단계 소거법</span><span class="ok">정답 ④ ㄱ, ㄴ, ㄹ</span></div>
+<div class="qtext">앵글로아메리카, 라틴아메리카, 아마존 지역의 모습에 대한 설명 중 옳은 것만을 [보기]에서 있는 대로 고른 것은?<div class="bogi"><span class="bl">보기</span>ㄱ. 미국 중서부에서는 넓은 땅에 기계를 써서 옥수수 · 콩을 대규모로 기르는 기업적 농업이 발달하였다.<br>ㄴ. 라틴아메리카는 급속한 도시화로 도시에 인구가 몰리면서 주택 부족과 빈민가 같은 도시 문제가 나타났다.<br>ㄷ. 아마존 열대 우림 지역은 개발로 삼림이 파괴되어도 생물 다양성이 줄어드는 문제가 전혀 나타나지 않는다.<br>ㄹ. 라틴아메리카 대부분의 나라에서는 가톨릭 신자가 많고, 스페인어(브라질은 포르투갈어)를 주로 쓴다.</div><div class="cho"><span>① ㄱ, ㄴ</span><span>② ㄱ, ㄷ</span><span>③ ㄴ, ㄷ</span><span>④ ㄱ, ㄴ, ㄹ</span><span>⑤ ㄴ, ㄷ, ㄹ</span></div></div></div>
+<div class="eb nofig">
+<div class="ecol">
+<div class="blk-t u"><span class="ic">1</span>문제 이해 — 무엇이 주어지고 무엇을 묻나</div><ul><li>주어진 것: 앵글로아메리카 · 라틴아메리카 · 아마존 지역을 설명한 [보기] ㄱ ~ ㄹ</li><li>묻는 것: 옳은 것만 <span class="box">있는 대로</span> 고른 번호</li></ul>
+<div class="blk-t s"><span class="ic">2</span>단계별 풀이</div>
+<div class="ctrl"><button class="b-prev">◀ 이전</button><button class="b-next nx">다음 단계 ▶</button><button class="b-play">▶ 자동 재생</button><button class="b-all">전체 보기</button><button class="b-reset">↺ 처음</button><span class="cnt"></span></div>
+<ol class="steps"><li><span class="sh">질문 확인 — 옳은 것만</span>'옳은 것만을 있는 대로'는 O인 것을 모두 고르는 문제다. 선택지보다 먼저 ㄱ ~ ㄹ 옆에 <b>O / X</b>를 적는다</li><li><span class="sh">ㄱ · ㄴ · ㄹ 판정 → O</span>ㄱ 기업적 농업(넓은 땅 · 기계 · 대규모) → <b>O</b> · ㄴ 급속한 도시화 · 주택 부족 · 빈민가 → <b>O</b> · ㄹ 가톨릭 · 스페인어 · 포르투갈어(브라질) → <b>O</b></li><li><span class="sh">ㄷ 판정 → X, 고르기</span>'전혀'는 <b>극단어</b> → 아마존 개발은 생물 다양성 감소를 가져온다 → ㄷ <b>X</b>. O = ㄱ, ㄴ, ㄹ → <b>④</b></li></ol>
+<div class="blk-t w"><span class="ic">3</span>틀렸다면 여기! 재학습 가이드</div><div class="wbox2">⑤ ㄴ, ㄷ, ㄹ을 고르면 극단어 '전혀'를 놓친 것입니다(함정 ③). ①은 ㄹ을 빠뜨렸고, ②·③은 X인 ㄷ을 골랐습니다. 표를 다시 그려 보세요: 동그라미 → O/X → 극단어 의심. 외우는 요령: '전혀 · 모두 · 항상'이 보이면 먼저 의심합니다.</div>
+<div class="blk-t k"><span class="ic">4</span>여기서 쓴 핵심 개념</div><div class="kbox"><div><b>복합 문제 3단계 소거법</b><span class="kf">① 질문의 <b>부정어</b>(옳지 않은 · 아닌 · 모두 고른)에 동그라미</span><span class="kf">② [보기] ㄱ · ㄴ · ㄷ · ㄹ 옆에 하나씩 <b>O / X</b></span><span class="kf">③ <b>극단어</b>(모두 · 항상 · 전혀 · 반드시 · 오직)가 있는 문장은 의심하고 지우기</span><span class="km">외우는 법 · '동그라미 → OX → 극단어'</span></div><div><b>미국의 기업적 농업</b><span class="kf"><b>기업적 농업</b>: 넓은 땅 + <b>기계 · 화학 비료</b> + 자본을 가진 <b>기업</b>이 경영하며 옥수수 · 콩 · 밀을 대규모로 생산하고 수출</span><span class="kf"><b>자급적 농업</b>(가족이 먹을 만큼 소규모로 짓는 농업)과 대비된다</span><span class="km">외우는 법 · '넓은 땅 + 기계 + 기업 = 기업적 농업'</span></div><div><b>라틴아메리카의 급속한 도시화와 도시 문제</b><span class="kf"><b>급속한 도시화</b>: 농촌의 일자리 부족 → 도시로 이동하는 사람이 많아져 도시 인구가 빠르게 늘어남</span><span class="kf"><b>도시 문제</b>: 주택 부족 → 빈민가 형성, 교통 혼잡, 일자리 부족(실업), 환경 오염</span><span class="km">외우는 법 · '사람은 몰리고 집 · 길은 모자라다'</span></div><div><b>고산 도시와 아마존 — 적도라도 높으면 서늘하다</b><span class="kf">적도 부근이라도 <b>고도(해발 높이)가 높으면 기온이 낮다</b> → 키토처럼 연중 봄 같은 기후(기온 연교차가 작다)</span><span class="kf"><b>아마존 열대 우림</b>: 연중 고온 · 다습, 강수량이 많다 → 벌목 · 목장 · 농경지 개발로 <b>삼림 파괴 → 생물 다양성 감소</b></span><span class="km">외우는 법 · '적도 = 덥다'가 아니라 '적도 + 높이 = 서늘'</span></div><div><b>앵글로아메리카 · 라틴아메리카 — 리오그란데강으로 나누기</b><span class="kf"><b>리오그란데강</b>(미국과 멕시코의 국경)을 기준으로 <b>북쪽 = 앵글로아메리카</b>(미국 · 캐나다), <b>남쪽 = 라틴아메리카</b>(멕시코 이남)</span><span class="kf"><b>앵글로아메리카</b>: 주로 <b>영어 · 개신교</b> / <b>라틴아메리카</b>: 주로 <b>스페인어 · 포르투갈어</b>(브라질은 포르투갈어) · <b>가톨릭</b></span><span class="km">외우는 법 · '리오그란데 북 = 영어 · 개신교, 남 = 스페인어 · 가톨릭'</span></div></div>
+</div></div></div>
+<h2 class="ah" id="core-ans">핵심 개념 12 정답 — 매일 같은 내용</h2><table class="akey"><tr><th>번호</th><th>단원</th><th>묻는 것</th><th>정답</th></tr><tr><td>1</td><td>1단원</td><td style='text-align:left'>위도가 정하는 것 / 경도가 정하는 것</td><td style='text-align:left'><b>위도 → 기온 · 계절 / 경도 → 시간(15°마다 1시간, 동쪽이 빠르다)</b></td></tr><tr><td>2</td><td>1단원</td><td style='text-align:left'>세계 지역화란?</td><td style='text-align:left'><b>세계화 + 지역화 (세계적 기업이 지역 입맛 · 문화에 맞춘 상품)</b></td></tr><tr><td>3</td><td>2단원</td><td style='text-align:left'>여름 계절풍 / 겨울 계절풍의 방향</td><td style='text-align:left'><b>여름: 바다 → 대륙(고온 다습, 벼농사) / 겨울: 대륙 → 바다(한랭 건조)</b></td></tr><tr><td>4</td><td>2단원</td><td style='text-align:left'>힌두교 vs 이슬람교</td><td style='text-align:left'><b>힌두교: 인도, 소를 신성시 / 이슬람교: 돼지고기 · 술 금지, 메카 방향 기도, 라마단</b></td></tr><tr><td>5</td><td>3단원</td><td style='text-align:left'>서안 해양성 기후의 원인 · 특징</td><td style='text-align:left'><b>편서풍 + 북대서양 난류 → 겨울 온화 · 연중 고른 비 → 낙농업 · 혼합 농업</b></td></tr><tr><td>6</td><td>3단원</td><td style='text-align:left'>지중해성 기후의 특징 · 농업</td><td style='text-align:left'><b>여름 고온 건조 · 겨울 온난 습윤 → 올리브 · 포도 · 코르크(수목 농업)</b></td></tr><tr><td>7</td><td>4단원</td><td style='text-align:left'>아프리카 기후 배열</td><td style='text-align:left'><b>적도 중심 남북 대칭: 열대 우림 → 사바나 → 스텝 → 사막 → 지중해성</b></td></tr><tr><td>8</td><td>4단원</td><td style='text-align:left'>직선 국경선의 원인 · 결과</td><td style='text-align:left'><b>유럽 열강의 식민 지배(민족 · 문화 무시) → 민족 분쟁 · 난민</b></td></tr><tr><td>9</td><td>5단원</td><td style='text-align:left'>앵글로아메리카 vs 라틴아메리카</td><td style='text-align:left'><b>리오그란데강 기준 / 앵글로: 영어 · 개신교 / 라틴: 스페인어 · 포르투갈어(브라질) · 가톨릭</b></td></tr><tr><td>10</td><td>5단원</td><td style='text-align:left'>초국적 기업의 공간적 분업</td><td style='text-align:left'><b>본사 · 연구소 → 선진국 / 생산 공장 → 임금이 싼 개발도상국</b></td></tr><tr><td>11</td><td>6단원</td><td style='text-align:left'>오스트레일리아의 계절 · 자원</td><td style='text-align:left'><b>남반구 → 계절이 우리와 반대(12월이 여름) · 철광석 · 석탄 수출, 아시아와 무역</b></td></tr><tr><td>12</td><td>6단원</td><td style='text-align:left'>북극 vs 남극</td><td style='text-align:left'><b>북극: 바다(북극해) · 이누이트 · 북극 항로 / 남극: 대륙 · 원주민 없음 · 남극 조약(평화적 과학 연구)</b></td></tr></table>
+<h2 class="ah">오늘의 핵심 개념 카드 — 읽고, 가리고, 소리 내어 말하기</h2><div class="cards"><div class="card"><h4>앵글로아메리카 · 라틴아메리카 — 리오그란데강으로 나누기</h4><div class="kf"><b>리오그란데강</b>(미국과 멕시코의 국경)을 기준으로 <b>북쪽 = 앵글로아메리카</b>(미국 · 캐나다), <b>남쪽 = 라틴아메리카</b>(멕시코 이남)</div><div class="kf"><b>앵글로아메리카</b>: 주로 <b>영어 · 개신교</b> / <b>라틴아메리카</b>: 주로 <b>스페인어 · 포르투갈어</b>(브라질은 포르투갈어) · <b>가톨릭</b></div><div class="why">왜? 유럽에서 건너온 이주민과 식민 지배가 나라마다 쓰는 말과 믿는 종교를 정해 주었다.</div><div class="memo">외우는 법 · '리오그란데 북 = 영어 · 개신교, 남 = 스페인어 · 가톨릭'</div><div class="trap">함정 · 멕시코는 미국 남쪽이라 라틴아메리카에 속한다. 브라질은 스페인어가 아니라 포르투갈어를 쓴다.</div></div><div class="card"><h4>고산 도시와 아마존 — 적도라도 높으면 서늘하다</h4><div class="kf">적도 부근이라도 <b>고도(해발 높이)가 높으면 기온이 낮다</b> → 키토처럼 연중 봄 같은 기후(기온 연교차가 작다)</div><div class="kf"><b>아마존 열대 우림</b>: 연중 고온 · 다습, 강수량이 많다 → 벌목 · 목장 · 농경지 개발로 <b>삼림 파괴 → 생물 다양성 감소</b></div><div class="why">왜? 기온은 위도(햇빛을 받는 각도)와 고도(높이)가 함께 정한다. 높이 올라갈수록 대체로 기온이 낮아진다.</div><div class="memo">외우는 법 · '적도 = 덥다'가 아니라 '적도 + 높이 = 서늘'</div><div class="trap">함정 · 적도 부근 도시는 무조건 덥다고 생각하지 않는다. 고산 도시는 기온이 고도에 따라 낮아진다.</div></div><div class="card"><h4>초국적 기업의 공간적 분업과 산업 공동화</h4><div class="kf"><b>초국적 기업</b>: 여러 나라에 본사 · 공장 · 지사를 두고 활동하는 기업</div><div class="kf"><b>공간적 분업</b>: 본사 · 연구소(기술 · 정보가 모인 곳)는 <b>선진국</b>, 생산 공장(인건비가 중요)은 <b>개발도상국</b>에 두는 것</div><div class="kf"><b>산업 공동화</b>: 선진국의 공장이 해외로 빠져나가 제조업이 줄고 공장 지대가 비는 현상 → 선진국의 제조업 일자리 감소</div><div class="why">왜? 개발도상국은 임금이 낮아 생산 비용을 줄일 수 있고, 선진국은 자본 · 기술 · 정보가 모여 있어 본사 · 연구소에 유리하다.</div><div class="memo">외우는 법 · '머리(본사 · 연구)는 선진국, 손발(공장)은 개발도상국'</div><div class="trap">함정 · 공장이 개발도상국으로 가면 선진국에는 산업 공동화가, 개발도상국에는 제조업 성장이 나타난다. 방향을 바꿔 쓰지 않는다.</div></div><div class="card"><h4>복합 문제 3단계 소거법</h4><div class="kf">① 질문의 <b>부정어</b>(옳지 않은 · 아닌 · 모두 고른)에 동그라미</div><div class="kf">② [보기] ㄱ · ㄴ · ㄷ · ㄹ 옆에 하나씩 <b>O / X</b></div><div class="kf">③ <b>극단어</b>(모두 · 항상 · 전혀 · 반드시 · 오직)가 있는 문장은 의심하고 지우기</div><div class="why">왜? 복합 문제는 몰라서가 아니라 '한꺼번에 머릿속으로' 풀다가 틀린다. 문장을 하나씩 판정하면 쉬운 문제 여러 개가 된다.</div><div class="memo">외우는 법 · '동그라미 → OX → 극단어'</div><div class="trap">함정 · O/X를 다 적기 전에 선택지부터 보지 않는다. ㄱ만 보고 고르면 함정에 걸린다.</div></div><div class="card"><h4>미국의 기업적 농업</h4><div class="kf"><b>기업적 농업</b>: 넓은 땅 + <b>기계 · 화학 비료</b> + 자본을 가진 <b>기업</b>이 경영하며 옥수수 · 콩 · 밀을 대규모로 생산하고 수출</div><div class="kf"><b>자급적 농업</b>(가족이 먹을 만큼 소규모로 짓는 농업)과 대비된다</div><div class="why">왜? 넓은 땅과 기계화로 한 사람이 넓은 면적을 관리할 수 있어 대량 생산 · 수출이 가능하다.</div><div class="memo">외우는 법 · '넓은 땅 + 기계 + 기업 = 기업적 농업'</div><div class="trap">함정 · 미국 곡물 농업을 소규모 가족 농장으로 생각하면 틀린다.</div></div><div class="card"><h4>라틴아메리카의 급속한 도시화와 도시 문제</h4><div class="kf"><b>급속한 도시화</b>: 농촌의 일자리 부족 → 도시로 이동하는 사람이 많아져 도시 인구가 빠르게 늘어남</div><div class="kf"><b>도시 문제</b>: 주택 부족 → 빈민가 형성, 교통 혼잡, 일자리 부족(실업), 환경 오염</div><div class="why">왜? 도시에는 일자리와 편의 시설이 더 많지만, 집과 도로 같은 기반 시설이 인구 증가 속도를 따라가지 못한다.</div><div class="memo">외우는 법 · '사람은 몰리고 집 · 길은 모자라다'</div><div class="trap">함정 · 도시화가 많이 되었다고 도시가 살기 좋아진 것은 아니다. 도시화와 도시 문제는 함께 나타난다.</div></div></div>
+</div></div>
+<script>window.SHEET_CFG={"runHead": "중학교 1학년 사회 · Day 5 · 5단원 아메리카", "subtitle": "쉬운 확보 3 · 쌍둥이 2쌍 · 복합 1 (30분)", "footL": "사회 1학년", "openSteps": false};</script>
+<script></script>
+<script>(function () {
+  "use strict";
+  const CFG = window.SHEET_CFG || {};
+
+  /* ---------- 1. 문제지 A4 2단 배치 ---------- */
+  function paginate() {
+    const flow = document.getElementById("qflow");
+    const sheet = document.getElementById("sheet");
+    if (!flow || !sheet) return;
+    const blocks = Array.from(flow.children);
+    let pageNo = 0, page, cols, ci;
+    function newPage(first) {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      const head = first ? document.getElementById("ehead-tpl").innerHTML
+        : `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div>`;
+      page.innerHTML = head + '<div class="cols"><div class="col"></div><div class="col"></div></div>' +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      cols = page.querySelectorAll(".col");
+      ci = 0;
+    }
+    function newFull() {
+      pageNo += 1;
+      page = document.createElement("div");
+      page.className = "page";
+      page.innerHTML = `<div class="phead"><span>${CFG.runHead || ""}</span><span>${CFG.subtitle || ""}</span></div><div class="fullp"></div>` +
+        `<div class="pfoot"><span>${CFG.footL || "수학 1학년"}</span><span class="pn"></span></div>`;
+      sheet.appendChild(page);
+      return page.querySelector(".fullp");
+    }
+    let first = true;
+    blocks.forEach((b) => {
+      if (b.classList.contains("fullpage")) {
+        const fp = newFull();
+        fp.appendChild(b);
+        page = null;
+        return;
+      }
+      if (!page || !cols) { newPage(first); first = false; }
+      if (b.classList.contains("colbreak") && cols[ci].children.length) { advance(); }
+      if (b.classList.contains("pagebreak") && (cols[0].children.length || cols[1].children.length)) { newPage(false); }
+      let col = cols[ci];
+      col.appendChild(b);
+      if (col.scrollHeight > col.clientHeight + 2 && col.children.length > 1) {
+        col.removeChild(b);
+        const prev = col.lastElementChild;
+        const orphan = prev && prev.classList.contains("secb") && col.children.length > 1 ? prev : null;
+        if (orphan) col.removeChild(orphan);   // 섹션 제목이 단 끝에 홀로 남지 않게 함께 이동
+        advance();
+        if (orphan) cols[ci].appendChild(orphan);
+        cols[ci].appendChild(b);
+      }
+    });
+    function advance() {
+      if (ci === 0) ci = 1; else { newPage(false); }
+    }
+    const pages = sheet.querySelectorAll(".page");
+    pages.forEach((p, i) => { const pn = p.querySelector(".pn"); if (pn) pn.textContent = `${i + 1} / ${pages.length}`; });
+    flow.remove();
+  }
+
+  /* ---------- 2. 해설 단계 재생 ---------- */
+  function setupPlayers() {
+    document.querySelectorAll(".ex").forEach((card) => {
+      const steps = Array.from(card.querySelectorAll(".steps li"));
+      const ovs = Array.from(card.querySelectorAll("[data-s]"));
+      const blks = Array.from(card.querySelectorAll(".blk"));
+      const cnt = card.querySelector(".cnt");
+      const n = steps.length;
+      let k = CFG.openSteps ? n : 0;
+      let timer = null;
+      function render() {
+        steps.forEach((li, i) => { li.classList.toggle("hid", i >= k); li.classList.toggle("cur", i === k - 1); });
+        ovs.forEach((o) => { const on = +o.dataset.s <= k; if (on && !o.classList.contains("on")) { o.classList.add("on"); } else if (!on) o.classList.remove("on"); });
+        const sortOn = ovs.some((o) => o.dataset.a === "sort" && +o.dataset.s <= k);
+        blks.forEach((g) => { g.style.transform = sortOn ? `translateX(${g.dataset.dx}px)` : "translateX(0px)"; });
+        if (cnt) cnt.textContent = `${k} / ${n} 단계`;
+      }
+      card.querySelector(".b-next")?.addEventListener("click", () => { if (k < n) { k++; render(); } });
+      card.querySelector(".b-prev")?.addEventListener("click", () => { if (k > 0) { k--; render(); } });
+      card.querySelector(".b-all")?.addEventListener("click", () => { k = n; render(); });
+      card.querySelector(".b-reset")?.addEventListener("click", () => { k = 0; ovs.forEach((o) => o.classList.remove("on")); render(); });
+      card.querySelector(".b-play")?.addEventListener("click", () => {
+        if (timer) { clearInterval(timer); timer = null; return; }
+        k = 0; ovs.forEach((o) => o.classList.remove("on")); render();
+        timer = setInterval(() => { if (k >= n) { clearInterval(timer); timer = null; return; } k++; render(); }, 2200);
+      });
+      card._all = () => { k = n; render(); };
+      render();
+    });
+  }
+
+  /* ---------- 3. 인쇄 ---------- */
+  function setupPrint() {
+    const all = () => document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+    document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => {
+      document.body.classList.remove("print-q", "print-a");
+      if (b.dataset.print !== "all") document.body.classList.add("print-" + b.dataset.print);
+      all();
+      setTimeout(() => window.print(), 300);
+    }));
+    window.addEventListener("afterprint", () => document.body.classList.remove("print-q", "print-a"));
+    window.addEventListener("beforeprint", all);
+    document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => {
+      document.getElementById(b.dataset.goto)?.scrollIntoView({ behavior: "smooth" });
+    }));
+  }
+
+  /* ---------- 3-1. PDF 메뉴 · 저장 안내 ---------- */
+  function setupPdf() {
+    const m = document.querySelector(".pdfm"), modal = document.getElementById("pdf-modal");
+    if (!m) return;
+    m.querySelector(".pdf-toggle").addEventListener("click", (e) => { e.stopPropagation(); m.classList.toggle("open"); });
+    document.addEventListener("click", () => m.classList.remove("open"));
+    let kind = "all";
+    m.querySelectorAll("[data-pdfsave]").forEach((b) => b.addEventListener("click", () => { kind = b.dataset.pdfsave; modal.classList.add("show"); }));
+    modal.querySelector(".cancel").addEventListener("click", () => modal.classList.remove("show"));
+    modal.querySelector(".go").addEventListener("click", () => {
+      modal.classList.remove("show");
+      document.body.classList.remove("print-q", "print-a");
+      if (kind !== "all") document.body.classList.add("print-" + kind);
+      document.querySelectorAll(".ex").forEach((c) => c._all && c._all());
+      const old = document.title;
+      document.title = old.split(" — ")[0] + (kind === "q" ? " 문제지" : kind === "a" ? " 해설지" : " 전체");
+      setTimeout(() => { window.print(); document.title = old; }, 350);
+    });
+    // 미리 만든 PDF가 없으면(파일로 열었을 때 확인 불가) 링크는 그대로 둔다
+  }
+
+  /* ---------- 4. 타이머 ---------- */
+  function setupTimer() {
+    const box = document.querySelector(".timer");
+    if (!box) return;
+    const tv = box.querySelector(".tv");
+    let total = (+box.dataset.min || 45) * 60, left = total, h = null;
+    const show = () => { const m = Math.floor(left / 60), s = left % 60; tv.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; box.classList.toggle("warn", left <= 300 && left > 0); };
+    box.querySelector(".t-go").addEventListener("click", (e) => {
+      if (h) { clearInterval(h); h = null; e.target.textContent = "시작"; return; }
+      e.target.textContent = "멈춤";
+      h = setInterval(() => { if (left > 0) { left--; show(); } else { clearInterval(h); h = null; tv.textContent = "종료!"; } }, 1000);
+    });
+    box.querySelector(".t-rs").addEventListener("click", () => { clearInterval(h); h = null; left = total; box.querySelector(".t-go").textContent = "시작"; show(); });
+    show();
+  }
+
+  function init() {
+    paginate();
+    setupPlayers();
+    setupPrint();
+    setupPdf();
+    setupTimer();
+    if (window.SHEET_EXTRA) window.SHEET_EXTRA();
+  }
+  const go = () => (document.fonts && document.fonts.ready ? document.fonts.ready.then(init) : init());
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+</body></html>
